@@ -52,11 +52,10 @@ export default defineConfig((): UserConfig => ({
     ? path.join(TRAINING_ROOT, 'public')
     : false,
   plugins: [trainingAlias(), react(), tailwindcss()],
-  // Standalone AI Studio apps sometimes reference a bare `process.env`; keep them safe.
+  // Some standalone exports reference a bare `process.env`; keep that safe. No API key is
+  // injected: GRCALL has no model-provider dependency and needs no credentials to build.
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production'),
-    'process.env.GEMINI_API_KEY': JSON.stringify(process.env.GEMINI_API_KEY ?? ''),
-    'process.env.API_KEY': JSON.stringify(process.env.API_KEY ?? process.env.GEMINI_API_KEY ?? ''),
   },
   build: {
     outDir: OUT_DIR,

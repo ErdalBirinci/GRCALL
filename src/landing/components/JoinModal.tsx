@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, CheckCircle2 } from 'lucide-react';
+import { navigate } from '../../lib/router';
 
 interface JoinModalProps {
   isOpen: boolean;
@@ -53,7 +54,7 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
     if (step === 'success') {
       const timer = setTimeout(() => {
         if (onSuccess) onSuccess();
-        window.location.href = 'https://grchub-eu.ai.studio/';
+        navigate('/trainings');
       }, 3000);
       return () => clearTimeout(timer);
     }
@@ -534,16 +535,16 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
                   </div>
                   <h3 className="text-3xl font-black text-black uppercase mb-4">Welcome Aboard!</h3>
                   <p className="text-gray-600 font-medium mb-8">
-                    Your subscription has been activated successfully. You will be redirected to the dashboard in a few seconds...
+                    Your subscription has been activated successfully. You will be taken to the training hub in a few seconds...
                   </p>
                   <button
                     onClick={() => {
                       if (onSuccess) onSuccess();
-                      window.location.href = 'https://grchub-eu.ai.studio/';
+                      navigate('/trainings');
                     }}
                     className="w-full py-4 bg-black text-white font-black uppercase rounded-xl border-2 border-black hover:bg-gray-800 transition-colors"
                   >
-                    Go to Dashboard
+                    Go to Training Hub
                   </button>
                 </motion.div>
               )}

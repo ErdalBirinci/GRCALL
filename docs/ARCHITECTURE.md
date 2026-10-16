@@ -122,14 +122,18 @@ Two layers, both looking at the system the way it is actually used:
 
 ## Known limitations
 
-- **AI-backed features.** A few trainings import `@google/genai`. Their non-AI flows work;
-  anything calling Gemini needs `GEMINI_API_KEY` supplied at build time.
+- **No model provider.** Nothing in GRCALL imports `@google/genai` or calls a hosted model
+  API, and the build injects no API key — every training is a self-contained offline
+  simulation. The dependency and the `GEMINI_API_KEY`/`API_KEY` build-time defines were
+  removed so the system builds and runs with no credentials at all.
 - **External assets.** Trainings still reference Unsplash images and Google Fonts, which
   require network access. The landing page's own broken noise texture (a
   `grainy-gradients.vercel.app` URL that now returns 402) was replaced with a local
   `public/noise.svg`.
-- **Legacy hosts.** Every `upstreamUrl` in the catalog points at a dead `*.ai.studio`
-  host and is retained only for provenance. GRCALL never links to it.
+- **Legacy hosts.** The standalone Google AI Studio deployments the trainings were first
+  published to no longer exist. Their addresses survive only in `data/upstream-catalog.json`,
+  the extraction input that supplied the curated categories and tags; the catalog, the shell
+  and the training bundles reference none of them.
 - **Two frameworks with no training.** The landing page glossary lists `KYC` and `SOX`;
   no repository in the organization covers them, so they appear in no training's
   `landingTerms`. Closing that gap means building two new trainings.

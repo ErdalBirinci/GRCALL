@@ -18,8 +18,6 @@ export interface Training {
   landingTerms: string[];
   theme: string;
   badge: string | null;
-  /** Legacy grchub.eu ai.studio link, kept for provenance only (those hosts are gone). */
-  upstreamUrl: string | null;
   /** Absolute path of the built training bundle. */
   href: string;
   /** In-app route that opens the training inside the GRCALL shell. */
@@ -68,7 +66,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": null,
-    "upstreamUrl": "https://certif-ai-ed.ai.studio",
     "available": true,
     "href": "/t/Certif-AI-ed/",
     "route": "/trainings/Certif-AI-ed"
@@ -91,7 +88,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://coreguard-the-prompt-defender.ai.studio",
     "available": true,
     "href": "/t/CoreGuard-The-Prompt-Defender/",
     "route": "/trainings/CoreGuard-The-Prompt-Defender"
@@ -118,7 +114,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://cyberlaw-academy-it-act-dpdp-mastery.ai.studio",
     "available": true,
     "href": "/t/CyberLaw-Academy-IT-Act-DPDP-Mastery/",
     "route": "/trainings/CyberLaw-Academy-IT-Act-DPDP-Mastery"
@@ -147,7 +142,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://digital-guardians-eu-ai-act-protocol.ai.studio",
     "available": true,
     "href": "/t/Digital-Guardians-EU-AI-Act-Protocol/",
     "route": "/trainings/Digital-Guardians-EU-AI-Act-Protocol"
@@ -174,7 +168,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://dpdp-act-2023.ai.studio",
     "available": true,
     "href": "/t/DPDP-Act-2023-India---Training-Simulation/",
     "route": "/trainings/DPDP-Act-2023-India---Training-Simulation"
@@ -200,7 +193,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": null,
-    "upstreamUrl": "https://dpo-calypse-now.ai.studio",
     "available": true,
     "href": "/t/DPO-calypse-Now/",
     "route": "/trainings/DPO-calypse-Now"
@@ -225,7 +217,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://equitas-the-data-auditor.ai.studio",
     "available": true,
     "href": "/t/Equitas-The-Data-Auditor/",
     "route": "/trainings/Equitas-The-Data-Auditor"
@@ -254,7 +245,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://eu-ai-act-compliance1.ai.studio",
     "available": true,
     "href": "/t/EU-AI-Act-Compliance-Classification-Simulation/",
     "route": "/trainings/EU-AI-Act-Compliance-Classification-Simulation"
@@ -281,7 +271,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://gdpr-comic-quest.ai.studio",
     "available": true,
     "href": "/t/GDPR-Comic-Quest/",
     "route": "/trainings/GDPR-Comic-Quest"
@@ -308,7 +297,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://golden-state-data-guardian.ai.studio",
     "available": true,
     "href": "/t/Golden-State-Data-Guardian/",
     "route": "/trainings/Golden-State-Data-Guardian"
@@ -337,7 +325,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-27701.ai.studio",
     "available": true,
     "href": "/t/ISO-27701-Master---Privacy-Training-Simulation/",
     "route": "/trainings/ISO-27701-Master---Privacy-Training-Simulation"
@@ -365,7 +352,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-29151-2026.ai.studio",
     "available": true,
     "href": "/t/ISO-29151-2026-Privacy-Protection-Simulator/",
     "route": "/trainings/ISO-29151-2026-Privacy-Protection-Simulator"
@@ -391,7 +377,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-42001-aims.ai.studio",
     "available": true,
     "href": "/t/ISO-42001-AIMS/",
     "route": "/trainings/ISO-42001-AIMS"
@@ -419,7 +404,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://k-isms-isms-p.ai.studio",
     "available": true,
     "href": "/t/K-ISMS-ISMS-P-Masterclass-Simulation/",
     "route": "/trainings/K-ISMS-ISMS-P-Masterclass-Simulation"
@@ -445,7 +429,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://l-ai-wful-good.ai.studio",
     "available": true,
     "href": "/t/L-AI-wful-Good/",
     "route": "/trainings/L-AI-wful-Good"
@@ -472,7 +455,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://lgpd-hero-brazil-data-protection-quest.ai.studio",
     "available": true,
     "href": "/t/LGPD-Hero-Brazil-Data-Protection-Quest/",
     "route": "/trainings/LGPD-Hero-Brazil-Data-Protection-Quest"
@@ -499,7 +481,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://neural-net-worth.ai.studio",
     "available": true,
     "href": "/t/Neural-Net-Worth/",
     "route": "/trainings/Neural-Net-Worth"
@@ -524,7 +505,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://nova-the-cra-blueprint.ai.studio",
     "available": true,
     "href": "/t/Nova-The-CRA-Blueprint/",
     "route": "/trainings/Nova-The-CRA-Blueprint"
@@ -551,7 +531,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://pdpa-master-singapore.ai.studio",
     "available": true,
     "href": "/t/PDPA-Master-Singapore-Data-Protection-Simulation/",
     "route": "/trainings/PDPA-Master-Singapore-Data-Protection-Simulation"
@@ -578,7 +557,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://pdpl-saudi-arabia.ai.studio",
     "available": true,
     "href": "/t/PDPL-Saudi-Arabia-Training-Simulator/",
     "route": "/trainings/PDPL-Saudi-Arabia-Training-Simulator"
@@ -606,7 +584,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://pipeda.ai.studio",
     "available": true,
     "href": "/t/PIPEDA-Guardian/",
     "route": "/trainings/PIPEDA-Guardian"
@@ -633,7 +610,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://pipl-compliance982.ai.studio",
     "available": true,
     "href": "/t/PIPL-Compliance-Quest/",
     "route": "/trainings/PIPL-Compliance-Quest"
@@ -660,7 +636,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://audit-defense-evidence-gathering.ai.studio",
     "available": true,
     "href": "/t/Audit-Defense-Evidence-Gathering/",
     "route": "/trainings/Audit-Defense-Evidence-Gathering"
@@ -687,7 +662,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": "NEW",
-    "upstreamUrl": "https://auditready-isms.ai.studio",
     "available": true,
     "href": "/t/AuditReady-ISMS/",
     "route": "/trainings/AuditReady-ISMS"
@@ -712,7 +686,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": null,
-    "upstreamUrl": "https://crisis-protocol-rto-zero.ai.studio",
     "available": true,
     "href": "/t/Crisis-Protocol-RTO-Zero/",
     "route": "/trainings/Crisis-Protocol-RTO-Zero"
@@ -740,7 +713,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://iec-62443.ai.studio",
     "available": true,
     "href": "/t/IEC-62443-Cyber-Guardian-Simulation/",
     "route": "/trainings/IEC-62443-Cyber-Guardian-Simulation"
@@ -766,7 +738,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://irap-ism.ai.studio",
     "available": true,
     "href": "/t/IRAP-ISM-Cyber-Assessor-Training-Simulator/",
     "route": "/trainings/IRAP-ISM-Cyber-Assessor-Training-Simulator"
@@ -791,7 +762,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-20000-1-simulation.ai.studio",
     "available": true,
     "href": "/t/ISO-20000-1-Simulation/",
     "route": "/trainings/ISO-20000-1-Simulation"
@@ -818,7 +788,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-27001-chronicles.ai.studio",
     "available": true,
     "href": "/t/ISO-27001-Chronicles/",
     "route": "/trainings/ISO-27001-Chronicles"
@@ -846,7 +815,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-27017-27018.ai.studio",
     "available": true,
     "href": "/t/ISO-27017-27018-Master-Training-Simulation/",
     "route": "/trainings/ISO-27017-27018-Master-Training-Simulation"
@@ -872,7 +840,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": "NEW",
-    "upstreamUrl": "https://katakri-enigma.ai.studio",
     "available": true,
     "href": "/t/Katakri-Enigma/",
     "route": "/trainings/Katakri-Enigma"
@@ -898,7 +865,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://katakri-ops.ai.studio",
     "available": true,
     "href": "/t/Katakri-Ops/",
     "route": "/trainings/Katakri-Ops"
@@ -925,7 +891,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://lumina-the-isms-architect.ai.studio",
     "available": true,
     "href": "/t/Lumina-The-ISMS-Architect/",
     "route": "/trainings/Lumina-The-ISMS-Architect"
@@ -952,7 +917,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://mission-in-pos-sible.ai.studio",
     "available": true,
     "href": "/t/Mission-In-POS-sible/",
     "route": "/trainings/Mission-In-POS-sible"
@@ -978,7 +942,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://prisma-the-attribute-architect.ai.studio",
     "available": true,
     "href": "/t/Prisma-The-Attribute-Architect/",
     "route": "/trainings/Prisma-The-Attribute-Architect"
@@ -1006,7 +969,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": null,
-    "upstreamUrl": "https://splendid-iso-lation.ai.studio",
     "available": true,
     "href": "/t/Splendid-ISO-lation/",
     "route": "/trainings/Splendid-ISO-lation"
@@ -1032,7 +994,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "HOT",
-    "upstreamUrl": "https://boardroom-firewall.ai.studio",
     "available": true,
     "href": "/t/Boardroom-Firewall/",
     "route": "/trainings/Boardroom-Firewall"
@@ -1058,7 +1019,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://clause-for-alarm.ai.studio",
     "available": true,
     "href": "/t/Clause-for-Alarm/",
     "route": "/trainings/Clause-for-Alarm"
@@ -1086,7 +1046,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://cloudcomply-the-grc-sandboxx.ai.studio",
     "available": true,
     "href": "/t/CloudComply-The-GRC-Sandbox/",
     "route": "/trainings/CloudComply-The-GRC-Sandbox"
@@ -1112,7 +1071,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://cluedit.ai.studio",
     "available": true,
     "href": "/t/Cluedit/",
     "route": "/trainings/Cluedit"
@@ -1139,7 +1097,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://dora-the-operational-resilience-protocol.ai.studio",
     "available": true,
     "href": "/t/DORA-The-Operational-Resilience-Protocol/",
     "route": "/trainings/DORA-The-Operational-Resilience-Protocol"
@@ -1166,7 +1123,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://fedramp.ai.studio",
     "available": true,
     "href": "/t/FedRAMP-Guardian/",
     "route": "/trainings/FedRAMP-Guardian"
@@ -1193,7 +1149,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://master-of-risk.ai.studio",
     "available": true,
     "href": "/t/Master-Of-Risk/",
     "route": "/trainings/Master-Of-Risk"
@@ -1220,7 +1175,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://nesa-uae.ai.studio",
     "available": true,
     "href": "/t/NESA-UAE-Cybersecurity-Training-Simulator/",
     "route": "/trainings/NESA-UAE-Cybersecurity-Training-Simulator"
@@ -1247,7 +1201,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://nexus-principled-performance.ai.studio",
     "available": true,
     "href": "/t/Nexus-Principled-Performance/",
     "route": "/trainings/Nexus-Principled-Performance"
@@ -1273,7 +1226,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://nis2-comic-simulator.ai.studio",
     "available": true,
     "href": "/t/NIS2-Comic-Simulator/",
     "route": "/trainings/NIS2-Comic-Simulator"
@@ -1300,7 +1252,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://nis2-directive-simulation.ai.studio",
     "available": true,
     "href": "/t/NIS2-Directive-Simulation/",
     "route": "/trainings/NIS2-Directive-Simulation"
@@ -1323,7 +1274,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "yellow",
     "badge": "TRENDING",
-    "upstreamUrl": "https://nis2-meet-you.ai.studio",
     "available": true,
     "href": "/t/NIS2-MEET-YOU/",
     "route": "/trainings/NIS2-MEET-YOU"
@@ -1349,7 +1299,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": null,
-    "upstreamUrl": "https://no-rest-for-the-compliant.ai.studio",
     "available": true,
     "href": "/t/No-Rest-for-the-Compliant/",
     "route": "/trainings/No-Rest-for-the-Compliant"
@@ -1374,7 +1323,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://pan-dora-s-box.ai.studio",
     "available": true,
     "href": "/t/Pan-DORAs-Box/",
     "route": "/trainings/Pan-DORAs-Box"
@@ -1400,7 +1348,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://pci-dss-adventure.ai.studio",
     "available": true,
     "href": "/t/PCI-DSS-The-Compliance-Chronicles/",
     "route": "/trainings/PCI-DSS-The-Compliance-Chronicles"
@@ -1428,7 +1375,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": "NEW",
-    "upstreamUrl": "https://policy-exception-business-unit-conflict-managemen.ai.studio",
     "available": true,
     "href": "/t/Policy-Exception-Business-Unit-Conflict-Management/",
     "route": "/trainings/Policy-Exception-Business-Unit-Conflict-Management"
@@ -1456,7 +1402,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://quantitative-risk-analyst-boardroom-defense.ai.studio",
     "available": true,
     "href": "/t/Quantitative-Risk-Analyst-Boardroom-Defense/",
     "route": "/trainings/Quantitative-Risk-Analyst-Boardroom-Defense"
@@ -1482,7 +1427,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": null,
-    "upstreamUrl": "https://red-tape-hospital.ai.studio",
     "available": true,
     "href": "/t/Red-Tape-Hospital/",
     "route": "/trainings/Red-Tape-Hospital"
@@ -1510,7 +1454,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://sanity-check.ai.studio",
     "available": true,
     "href": "/t/Sanity-Check/",
     "route": "/trainings/Sanity-Check"
@@ -1536,7 +1479,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": null,
-    "upstreamUrl": "https://terms-of-in-securityy.ai.studio",
     "available": true,
     "href": "/t/Terms-of-In-security/",
     "route": "/trainings/Terms-of-In-security"
@@ -1564,7 +1506,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://the-ai-shadow-it-dilemma.ai.studio",
     "available": true,
     "href": "/t/The-AI-Shadow-IT-Dilemma/",
     "route": "/trainings/The-AI-Shadow-IT-Dilemma"
@@ -1591,7 +1532,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://tprm-third-party-vendor-risk-assessment.ai.studio",
     "available": true,
     "href": "/t/TPRM-Third-Party-Vendor-Risk-Assessment/",
     "route": "/trainings/TPRM-Third-Party-Vendor-Risk-Assessment"
@@ -1617,7 +1557,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://trustguard-soc-2-mastery.ai.studio",
     "available": true,
     "href": "/t/TrustGuard-SOC-2-Mastery/",
     "route": "/trainings/TrustGuard-SOC-2-Mastery"
@@ -1642,7 +1581,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://aura-the-att-ck-navigator.ai.studio",
     "available": true,
     "href": "/t/Aura-The-ATT-CK-Navigator/",
     "route": "/trainings/Aura-The-ATT-CK-Navigator"
@@ -1668,7 +1606,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": null,
-    "upstreamUrl": "https://cyber-breach-simulator.ai.studio",
     "available": true,
     "href": "/t/Cyber-Breach-Simulator/",
     "route": "/trainings/Cyber-Breach-Simulator"
@@ -1691,7 +1628,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://data-flow-pipeline.ai.studio",
     "available": true,
     "href": "/t/Data-Flow-Pipeline/",
     "route": "/trainings/Data-Flow-Pipeline"
@@ -1714,7 +1650,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://incident-node-defender.ai.studio",
     "available": true,
     "href": "/t/Incident-Node-Defender/",
     "route": "/trainings/Incident-Node-Defender"
@@ -1737,7 +1672,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://lord-of-the-pings.ai.studio",
     "available": true,
     "href": "/t/Lord-of-The-Pings/",
     "route": "/trainings/Lord-of-The-Pings"
@@ -1762,7 +1696,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://m365security.ai.studio",
     "available": true,
     "href": "/t/M365-Security-Simulator/",
     "route": "/trainings/M365-Security-Simulator"
@@ -1788,7 +1721,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://mitre-att-ck-comic-simulator.ai.studio",
     "available": true,
     "href": "/t/MITRE-ATT-CK-Comic-Simulator/",
     "route": "/trainings/MITRE-ATT-CK-Comic-Simulator"
@@ -1811,7 +1743,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://patch-22.ai.studio",
     "available": true,
     "href": "/t/Patch-22/",
     "route": "/trainings/Patch-22"
@@ -1834,7 +1765,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "yellow",
     "badge": null,
-    "upstreamUrl": "https://polp-fiction.ai.studio",
     "available": true,
     "href": "/t/PoLP-Fiction/",
     "route": "/trainings/PoLP-Fiction"
@@ -1860,7 +1790,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://rbac-quest-nist-defender.ai.studio",
     "available": true,
     "href": "/t/RBAC-Quest-NIST-Defender/",
     "route": "/trainings/RBAC-Quest-NIST-Defender"
@@ -1886,7 +1815,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://red-vs-blue-tactical-scrimmage.ai.studio",
     "available": true,
     "href": "/t/Red-vs.-Blue-Tactical-Scrimmage/",
     "route": "/trainings/Red-vs.-Blue-Tactical-Scrimmage"
@@ -1912,7 +1840,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": null,
-    "upstreamUrl": "https://soc-it-to-em.ai.studio",
     "available": true,
     "href": "/t/SOC-It-To-Em/",
     "route": "/trainings/SOC-It-To-Em"
@@ -1937,7 +1864,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": null,
-    "upstreamUrl": "https://termiknowledgy.ai.studio",
     "available": true,
     "href": "/t/TermiKnowledgy/",
     "route": "/trainings/TermiKnowledgy"
@@ -1962,7 +1888,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://the-clean-desk.ai.studio",
     "available": true,
     "href": "/t/The-Clean-Desk/",
     "route": "/trainings/The-Clean-Desk"
@@ -1986,7 +1911,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://wazuh-comic-defender-simulation.ai.studio",
     "available": true,
     "href": "/t/Wazuh-Comic-Defender-Simulation/",
     "route": "/trainings/Wazuh-Comic-Defender-Simulation"
@@ -2011,7 +1935,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://the-wazuh-warden-zero-trust-protocol.ai.studio",
     "available": true,
     "href": "/t/Wazuh-Warden/",
     "route": "/trainings/Wazuh-Warden"
@@ -2034,7 +1957,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://cyber-playbook.ai.studio",
     "available": true,
     "href": "/t/Cyber-Playbook/",
     "route": "/trainings/Cyber-Playbook"
@@ -2060,7 +1982,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://incident-response.ai.studio",
     "available": true,
     "href": "/t/Incident-Response-Regulatory-Notification/",
     "route": "/trainings/Incident-Response-Regulatory-Notification"
@@ -2078,7 +1999,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://iso-21434.ai.studio",
     "available": true,
     "href": "/t/ISO-21434-Academy/",
     "route": "/trainings/ISO-21434-Academy"
@@ -2104,7 +2024,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://microsoft-sc-900-simulator.ai.studio",
     "available": true,
     "href": "/t/Microsoft-SC-900-Simulator/",
     "route": "/trainings/Microsoft-SC-900-Simulator"
@@ -2128,7 +2047,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://the-ceo-s-urgent-audio-request.ai.studio",
     "available": true,
     "href": "/t/The-CEO-s-Urgent-Audio-Request/",
     "route": "/trainings/The-CEO-s-Urgent-Audio-Request"
@@ -2154,7 +2072,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://the-cissp-chronicles.ai.studio",
     "available": true,
     "href": "/t/The-CISSP-Chronicles/",
     "route": "/trainings/The-CISSP-Chronicles"
@@ -2170,7 +2087,6 @@ export const TRAININGS: readonly Training[] = [
     "landingTerms": [],
     "theme": "teal",
     "badge": null,
-    "upstreamUrl": "https://endless-career-simulator.ai.studio",
     "available": true,
     "href": "/t/To-Be-A/",
     "route": "/trainings/To-Be-A"
@@ -2195,7 +2111,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-14001.ai.studio",
     "available": true,
     "href": "/t/ISO-14001-Academy/",
     "route": "/trainings/ISO-14001-Academy"
@@ -2220,7 +2135,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-14064.ai.studio",
     "available": true,
     "href": "/t/ISO-14064-Training-Simulator/",
     "route": "/trainings/ISO-14064-Training-Simulator"
@@ -2246,7 +2160,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-22301.ai.studio",
     "available": true,
     "href": "/t/ISO-22301-Resilience-Heroes-Training-Simulation/",
     "route": "/trainings/ISO-22301-Resilience-Heroes-Training-Simulation"
@@ -2271,7 +2184,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "teal",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-26001.ai.studio",
     "available": true,
     "href": "/t/ISO-26001-Academy/",
     "route": "/trainings/ISO-26001-Academy"
@@ -2296,7 +2208,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "violet",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-30415.ai.studio",
     "available": true,
     "href": "/t/ISO-30415-Storybook-Academy/",
     "route": "/trainings/ISO-30415-Storybook-Academy"
@@ -2323,7 +2234,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "red",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-31000.ai.studio",
     "available": true,
     "href": "/t/ISO-31000-Risk-Academy/",
     "route": "/trainings/ISO-31000-Risk-Academy"
@@ -2350,7 +2260,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "orange",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-37001.ai.studio",
     "available": true,
     "href": "/t/ISO-37001-Illustrated-Compliance-Masterclass/",
     "route": "/trainings/ISO-37001-Illustrated-Compliance-Masterclass"
@@ -2376,7 +2285,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-37301.ai.studio",
     "available": true,
     "href": "/t/ISO-37301-Compliance-Academy/",
     "route": "/trainings/ISO-37301-Compliance-Academy"
@@ -2401,7 +2309,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-45001.ai.studio",
     "available": true,
     "href": "/t/ISO-45001-OH-S-Master-Simulator/",
     "route": "/trainings/ISO-45001-OH-S-Master-Simulator"
@@ -2426,7 +2333,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "blue",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-55001.ai.studio",
     "available": true,
     "href": "/t/ISO-55001-Simulation-Academy/",
     "route": "/trainings/ISO-55001-Simulation-Academy"
@@ -2453,7 +2359,6 @@ export const TRAININGS: readonly Training[] = [
     ],
     "theme": "yellow",
     "badge": "NEW",
-    "upstreamUrl": "https://iso-9001.ai.studio",
     "available": true,
     "href": "/t/ISO-9001-Quality-Mastery-Simulation/",
     "route": "/trainings/ISO-9001-Quality-Mastery-Simulation"
@@ -2461,7 +2366,7 @@ export const TRAININGS: readonly Training[] = [
 ];
 
 export const CATALOG_SUMMARY: CatalogSummary = {
-  "generatedAt": "2026-10-16T18:41:09.611Z",
+  "generatedAt": "2026-10-16T22:02:13.875Z",
   "trainingCount": 93,
   "categoryCount": 6,
   "categories": [

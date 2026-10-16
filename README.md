@@ -95,6 +95,10 @@ GRCALL has no backend. The shell is a static bundle and learner state — starte
 completed and favourite trainings — is stored in the browser under a single
 `grcall:library:v1` localStorage key. No account, no cookie, no server-side storage.
 
+It also has no model provider. Nothing in the system calls Gemini or any other hosted AI
+API, and no API key is needed to install, build or run it — every training is a
+self-contained offline simulation.
+
 ## Attribution and licenses
 
 The shell, the landing page and all 93 training applications originate from the

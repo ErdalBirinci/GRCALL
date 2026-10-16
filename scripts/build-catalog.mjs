@@ -211,7 +211,6 @@ const catalog = [...bySlug.values()].map(({ slug, curated: c }) => {
     landingTerms,
     theme: c?.colorTheme || 'teal',
     badge: c?.badge || null,
-    upstreamUrl: c?.url || null,
   };
 });
 
@@ -266,8 +265,6 @@ export interface Training {
   landingTerms: string[];
   theme: string;
   badge: string | null;
-  /** Legacy grchub.eu ai.studio link, kept for provenance only (those hosts are gone). */
-  upstreamUrl: string | null;
   /** Absolute path of the built training bundle. */
   href: string;
   /** In-app route that opens the training inside the GRCALL shell. */
