@@ -2366,7 +2366,7 @@ export const TRAININGS: readonly Training[] = [
 ];
 
 export const CATALOG_SUMMARY: CatalogSummary = {
-  "generatedAt": "2026-10-16T22:02:13.875Z",
+  "generatedAt": "2026-10-16T22:14:36.185Z",
   "trainingCount": 93,
   "categoryCount": 6,
   "categories": [

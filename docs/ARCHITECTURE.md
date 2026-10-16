@@ -87,6 +87,15 @@ installs a small middleware in both `configureServer` and `configurePreviewServe
 rewrites `/t/<slug>/` to `/t/<slug>/index.html`. `scripts/verify.mjs` asserts this
 explicitly: it fails if a training document ever contains the shell's title.
 
+### Titles the editor left behind
+
+46 of the exports still carried the editor's placeholder `<title>` ("My Google AI Studio
+App"). Inside the shell's iframe it is invisible — the runner renders the catalog title —
+but it becomes the tab title when a training is opened full screen, so
+`training.vite.config.mts` rewrites it at build time to the training's own name. Doing it
+in the build, rather than editing the vendored files, means `npm run vendor` cannot bring
+the placeholder back.
+
 ## The catalog: matching trainings to the landing page
 
 The landing page names ten frameworks in its glossary (GDPR, ERM, ESG, AML, KYC, SOX,

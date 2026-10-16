@@ -45,13 +45,48 @@ function trainingAlias(): Plugin {
   };
 }
 
+/**
+ * 46 of the exports still carry the editor's placeholder `<title>` ("My Google AI Studio
+ * App"). In the shell's iframe it is invisible — the runner shows the catalog title — but
+ * it becomes the document title of the tab that "open full screen" creates, so rewrite it
+ * to the training's own name: the catalog title when available, otherwise the directory
+ * name. Done at build time deliberately, so `npm run vendor` cannot reintroduce it.
+ */
+function trainingTitle(): Plugin {
+  const slug = path.basename(TRAINING_ROOT);
+  const repoRoot = path.resolve(TRAINING_ROOT, '..', '..');
+  const catalogFile = path.join(repoRoot, 'data', 'catalog.json');
+
+  let title: string | null = null;
+  if (fs.existsSync(catalogFile)) {
+    try {
+      const entries = JSON.parse(fs.readFileSync(catalogFile, 'utf8')) as { slug: string; title?: string }[];
+      title = entries.find((entry) => entry.slug === slug)?.title ?? null;
+    } catch {
+      title = null;
+    }
+  }
+  title ??= slug.replace(/-+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  return {
+    name: 'grcall-training-title',
+    transformIndexHtml(html) {
+      return html.replace(
+        /<title>\s*My Google AI Studio App\s*<\/title>/i,
+        `<title>${safeTitle}</title>`
+      );
+    },
+  };
+}
+
 export default defineConfig((): UserConfig => ({
   root: TRAINING_ROOT,
   base: BASE,
   publicDir: fs.existsSync(path.join(TRAINING_ROOT, 'public'))
     ? path.join(TRAINING_ROOT, 'public')
     : false,
-  plugins: [trainingAlias(), react(), tailwindcss()],
+  plugins: [trainingAlias(), trainingTitle(), react(), tailwindcss()],
   // Some standalone exports reference a bare `process.env`; keep that safe. No API key is
   // injected: GRCALL has no model-provider dependency and needs no credentials to build.
   define: {
