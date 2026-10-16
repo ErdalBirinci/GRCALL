@@ -84,13 +84,13 @@ export function WhyGrc() {
           </p>
           <div className="mt-auto flex -space-x-3">
             <div className="w-12 h-12 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative z-30">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="User" />
+              <img src="/images/avatar-1.jpg" alt="User" />
             </div>
             <div className="w-12 h-12 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative z-20">
-              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100&h=100" alt="User" />
+              <img src="/images/avatar-2.jpg" alt="User" />
             </div>
             <div className="w-12 h-12 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative z-10">
-              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100&h=100" alt="User" />
+              <img src="/images/avatar-3.jpg" alt="User" />
             </div>
             <div className="w-12 h-12 rounded-full border-2 border-black bg-[#ffdc58] flex items-center justify-center text-sm font-black text-black relative z-0">
               +2k

@@ -96,6 +96,47 @@ but it becomes the tab title when a training is opened full screen, so
 in the build, rather than editing the vendored files, means `npm run vendor` cannot bring
 the placeholder back.
 
+## Nothing loaded from a third party
+
+The exports were written for a browser with internet access, and between them they reached
+for a lot of hosts: Google Fonts, `api.dicebear.com` avatars, Tailwind's Play CDN, two cdnjs
+globals, Unsplash photographs, three `actions.google.com` sound effects, an AI image endpoint
+and a broken noise texture. On a platform about GDPR compliance that is the wrong default —
+every reader's address reaches a dozen third parties, and the typography and avatars break
+the moment the network is gone.
+
+All of it is now in the repository:
+
+```
+public/fonts/     17 families, 189 WOFF2 files
+public/avatars/   18 speaker avatars drawn from api.dicebear.com
+public/remote/    the Tailwind Play CDN builds, html2pdf 0.10.1, PDFObject 2.1.1,
+                  one sound effect, one generated background
+public/images/    four Unsplash photographs
+```
+
+Each kind has one script (`vendor:fonts`, `vendor:avatars`, `vendor:remote`) that downloads
+what the sources name, and one rewrite in `build/training.vite.config.mts` that replaces the
+URL. Doing it in the build rather than in the vendored files means `npm run vendor` cannot
+reintroduce a remote URL, and the rewrites are enforced rather than assumed:
+
+- `tests/vendored-assets.test.mjs` scans the sources for constructs that **load** something
+  and fails on any host without a rewrite, checks that every vendored file a source names
+  exists, and checks that no vendored file is named after a template expression. Scanning for
+  loading constructs rather than for hostnames is deliberate: citations, mock API responses
+  and documentation URLs inside bundled libraries cost nothing at runtime, and flagging them
+  would train reviewers to ignore the check.
+- `scripts/verify.mjs` scans the **served** documents and their stylesheets and scripts for
+  third-party hosts, for fetch-capable sinks in JavaScript (an injected `<script src>`,
+  `fetch()`, a dynamic `import()`), and for the self-hosted font sheet's presence. Comments are
+  stripped first, so a licence banner that merely mentions a host is not a finding.
+
+Two of the assets could not be taken from upstream and are recorded as substitutions rather
+than silently replaced: two sound effects Google has retired (both HTTP 404, both mapped to the
+sound that is still published) and one AI-generated image, for which the script falls back to a
+locally drawn tiling SVG if the endpoint does not answer. Details, licences and the attribution
+the CC BY 4.0 avatars require are in [../THIRD-PARTY.md](../THIRD-PARTY.md).
+
 ## The catalog: matching trainings to the landing page
 
 The landing page names ten frameworks in its glossary (GDPR, ERM, ESG, AML, KYC, SOX,
@@ -123,11 +164,20 @@ same data as a typed module; `docs/TRAINING-MAP.md` is the human-readable table.
 
 Two layers, both looking at the system the way it is actually used:
 
+- `npm test` — the invariants that hold without running anything: no first-party source may
+  load a host the build does not rewrite, every `@font-face` must point at a file in the
+  repository, every avatar and script a source names must be vendored, and no vendored
+  avatar may be named after a template expression.
 - `npm run typecheck` — strict `tsc` over the shell and the vendored landing page.
 - `npm run verify --base=<url>` — over HTTP: every shell route returns the SPA document,
-  every `/t/<slug>/` returns that training's **own** document (not the fallback), and every
-  asset that document references resolves with a plausible content-type and a
-  non-trivial body. Run against both the dev server and the production build.
+  every `/t/<slug>/` returns that training's **own** document (not the fallback), every
+  asset that document references resolves with a plausible content-type and a non-trivial
+  body, a slug with no bundle answers **404** rather than the landing page, and neither a
+  document nor any asset it loads names a third-party host. Run against both the dev server
+  and the production build.
+
+All three run in CI against the build CI itself produced,
+[.github/workflows/ci.yml](../.github/workflows/ci.yml).
 
 ## Known limitations
 
@@ -135,10 +185,15 @@ Two layers, both looking at the system the way it is actually used:
   API, and the build injects no API key — every training is a self-contained offline
   simulation. The dependency and the `GEMINI_API_KEY`/`API_KEY` build-time defines were
   removed so the system builds and runs with no credentials at all.
-- **External assets.** Trainings still reference Unsplash images and Google Fonts, which
-  require network access. The landing page's own broken noise texture (a
-  `grainy-gradients.vercel.app` URL that now returns 402) was replaced with a local
-  `public/noise.svg`.
+- **Two substituted assets.** Two of the three sound effects the trainings request were
+  retired upstream (HTTP 404) and now play a different sound; the AI-generated background is
+  one sample from a service that can be unavailable. Both are documented in
+  [../THIRD-PARTY.md](../THIRD-PARTY.md) rather than presented as the originals.
+- **Rendering is verified by hand, not in CI.** `verify` asserts that every document and
+  asset is served correctly and loads nothing remote, and the pages were checked in a browser
+  (document title, mounted root, fonts loaded from `/fonts/`, avatars from `/avatars/`,
+  console and network clean). Nothing in CI renders a training to confirm it *draws* — a
+  simulation whose logic throws on mount still passes.
 - **Legacy hosts.** The standalone Google AI Studio deployments the trainings were first
   published to no longer exist. Their addresses survive only in `data/upstream-catalog.json`,
   the extraction input that supplied the curated categories and tags; the catalog, the shell

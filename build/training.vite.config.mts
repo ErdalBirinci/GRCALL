@@ -80,13 +80,177 @@ function trainingTitle(): Plugin {
   };
 }
 
+/**
+ * Point every training at the self-hosted font stylesheet instead of Google's.
+ *
+ * The exported documents linked `fonts.googleapis.com` and preconnected to `gstatic.com`,
+ * which sent each reader's IP address to Google — on a platform whose subject is GDPR — and
+ * left the typography broken with no network. `scripts/vendor-fonts.mjs` downloads the
+ * files once; this rewrites the tags at build time so `npm run vendor` cannot undo it.
+ */
+function localFonts(): Plugin {
+  const LOCAL_LINK = '<link rel="stylesheet" href="/fonts/fonts.css" />';
+  // A whole `@import url('https://fonts.googleapis.com/css2?...')` statement, as it appears
+  // in a stylesheet.
+  const GOOGLE_IMPORT = /@import\s+(?:url\()?["']?https:\/\/fonts\.googleapis\.com\/css2\?[^"')]+["']?\)?\s*;?/g;
+  // Just the url(...) part, as it appears inside a JS template string that injects CSS into
+  // a report or print window (TPRM does exactly this).
+  const GOOGLE_IMPORT_URL = /url\(["']?https:\/\/fonts\.googleapis\.com\/css2\?[^"')]+["']?\)/g;
+
+  return {
+    name: 'grcall-local-fonts',
+    // Run ahead of Vite's CSS pipeline so the third-party @import is gone before it is resolved.
+    enforce: 'pre',
+    transform(code, id) {
+      if (!code.includes('fonts.googleapis.com')) return null;
+      // Stylesheets drop the import entirely — the document links the local sheet.
+      if (/\.css(?:$|\?)/.test(id)) return code.replace(GOOGLE_IMPORT, '');
+      // Code that builds CSS as a string keeps a valid statement, pointed at the local sheet.
+      if (/\.[cm]?[jt]sx?(?:$|\?)/.test(id)) return code.replace(GOOGLE_IMPORT_URL, "url('/fonts/fonts.css')");
+      return null;
+    },
+    transformIndexHtml(html) {
+      const stripped = html.replace(/<link\b[^>]*>/gi, (tag) =>
+        /fonts\.(?:googleapis|gstatic)\.com/.test(tag) ? '' : tag
+      );
+      // Link the local sheet unconditionally: almost half the trainings only reference the
+      // fonts from their stylesheet, so "did index.html link Google?" is the wrong test.
+      if (stripped.includes('/fonts/fonts.css')) return stripped;
+      return stripped.replace(/<\/head>/i, `  ${LOCAL_LINK}\n  </head>`);
+    },
+  };
+}
+
+/** Deterministic, offline avatar used where the dicebear seed cannot be known at build time. */
+const AVATAR_MODULE = 'virtual:grcall-avatar';
+const AVATAR_ID = `\0${AVATAR_MODULE}`;
+const AVATAR_SOURCE = `
+/**
+ * A flat, deterministic avatar for any seed.
+ *
+ * Most trainings name their speakers in the source, so scripts/vendor-avatars.mjs downloads
+ * their real avatars. "To Be A" instead seeds its avatar with the player's own name, which
+ * cannot be enumerated ahead of time — pointing that at a static file would 404 for every
+ * reader who types something new. This draws a stable stand-in instead, so the avatar is
+ * always present, always offline, and still personal.
+ */
+export function grcallAvatar(style, seed) {
+  const text = String(seed ?? 'Player');
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  const hue = hash % 360;
+  const label = (text.trim().slice(0, 2) || 'P').toUpperCase();
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+    '<rect width="100" height="100" fill="hsl(' + hue + ',62%,74%)"/>' +
+    '<circle cx="50" cy="37" r="18" fill="hsl(' + hue + ',42%,30%)"/>' +
+    '<path d="M11 100c0-21 18-33 39-33s39 12 39 33z" fill="hsl(' + hue + ',42%,30%)"/>' +
+    '<text x="50" y="57" text-anchor="middle" font-family="system-ui,sans-serif" ' +
+    'font-size="26" font-weight="700" fill="#fff">' + label + '</text>' +
+    '</svg>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+`;
+
+/**
+ * Serve the dicebear avatars the trainings use from this origin.
+ *
+ * Two shapes have to be handled, and they need different answers:
+ *
+ *   - `...?seed=Sarah` and `...?seed=${seed}` where `seed` is a local const — the possible
+ *     values are finite and scripts/vendor-avatars.mjs downloaded them all, so the URL is
+ *     simply rewritten to `/avatars/<style>/<seed>.svg` and the original artwork is kept;
+ *   - `...?seed=${playerName}` — the seed is whatever the reader typed, so no file can cover
+ *     it. Those are pointed at the inline generator above.
+ */
+function localAvatars(): Plugin {
+  const TEMPLATE_URL = /https:\/\/api\.dicebear\.com\/[0-9.]+x\/([a-z-]+)\/svg\?seed=\$\{([^}]+)\}(?:&[^`"']*)?/g;
+  const STATIC_URL = /https:\/\/api\.dicebear\.com\/[0-9.]+x\/([a-z-]+)\/svg\?seed=([^&"'`\s]+)(?:&[^"'`\s]*)?/g;
+  const SIMPLE_IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
+
+  return {
+    name: 'grcall-local-avatars',
+    enforce: 'pre',
+    resolveId(id) {
+      return id === AVATAR_MODULE ? AVATAR_ID : null;
+    },
+    load(id) {
+      return id === AVATAR_ID ? AVATAR_SOURCE : null;
+    },
+    transform(code, id) {
+      if (!/\.[cm]?[jt]sx?(?:$|\?)/.test(id)) return null;
+      if (!code.includes('api.dicebear.com')) return null;
+
+      let needsHelper = false;
+      let out = code.replace(TEMPLATE_URL, (_whole, style: string, expression: string) => {
+        const expr = expression.trim();
+        if (SIMPLE_IDENTIFIER.test(expr)) return `/avatars/${style}/\${${expr}}.svg`;
+        needsHelper = true;
+        return `\${__grcallAvatar('${style}', ${expr})}`;
+      });
+      out = out.replace(STATIC_URL, (_whole, style: string, seed: string) => `/avatars/${style}/${seed}.svg`);
+
+      // Only reached for the unbounded case, so trainings that need nothing stay untouched.
+      return needsHelper ? `import { grcallAvatar as __grcallAvatar } from '${AVATAR_MODULE}';\n${out}` : out;
+    },
+  };
+}
+
+/**
+ * Repoint every remote runtime asset at its vendored copy.
+ *
+ * The mapping comes from `data/remote-assets.json`, written by
+ * `scripts/vendor-remote-assets.mjs`, so the build keeps no list of its own. It covers
+ * Tailwind's Play CDN (which AuditReady-ISMS injects into its document-export popup), three
+ * sound effects, an AI image endpoint, and the two cdnjs scripts Cluedit and Clause-for-Alarm
+ * call as globals — each replaced by the exact published file, since the html2pdf in
+ * node_modules is a different line (0.14) than the 0.10.1 they were written against.
+ */
+function remoteAssets(): Plugin {
+  const manifestFile = path.join(path.resolve(TRAINING_ROOT, '..', '..'), 'data', 'remote-assets.json');
+  const manifest: Record<string, string> = fs.existsSync(manifestFile)
+    ? (JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as Record<string, string>)
+    : {};
+  // Longest URL first: the pollinations address shares a prefix with nothing, but Tailwind's
+  // `?plugins=typography` variant starts with the bare one and must win.
+  const entries = Object.entries(manifest).sort((a, b) => b[0].length - a[0].length);
+
+  const rewrite = (text: string) => {
+    let out = text;
+    for (const [remote, local] of entries) out = out.split(remote).join(local);
+    return out;
+  };
+
+  return {
+    name: 'grcall-remote-assets',
+    enforce: 'pre',
+    transform(code, id) {
+      if (entries.length === 0) return null;
+      if (!/\.(css|[cm]?[jt]sx?)(?:$|\?)/.test(id) || !code.includes('http')) return null;
+      const next = rewrite(code);
+      return next === code ? null : next;
+    },
+    transformIndexHtml(html) {
+      return entries.length ? rewrite(html) : html;
+    },
+  };
+}
+
 export default defineConfig((): UserConfig => ({
   root: TRAINING_ROOT,
   base: BASE,
   publicDir: fs.existsSync(path.join(TRAINING_ROOT, 'public'))
     ? path.join(TRAINING_ROOT, 'public')
     : false,
-  plugins: [trainingAlias(), trainingTitle(), react(), tailwindcss()],
+  plugins: [
+    trainingAlias(),
+    trainingTitle(),
+    localFonts(),
+    localAvatars(),
+    remoteAssets(),
+    react(),
+    tailwindcss(),
+  ],
   // Some standalone exports reference a bare `process.env`; keep that safe. No API key is
   // injected: GRCALL has no model-provider dependency and needs no credentials to build.
   define: {

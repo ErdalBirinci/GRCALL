@@ -11,7 +11,10 @@ underneath it — same origin, same navigation, same catalog, one build.
 - **Training runner** — `/trainings/<slug>`: launches any simulation inside the platform
   with shell chrome, progress and previous/next navigation.
 
-Everything is served from a single deployment. Nothing links out to a third-party host.
+Everything is served from a single deployment, and a reader's browser contacts no third
+party — no font host, no CDN, no avatar service, no analytics. See
+[Offline by construction](#offline-by-construction) for how that is enforced rather than
+trusted.
 
 ---
 
@@ -30,7 +33,11 @@ npm run build     # catalog -> 93 training bundles -> shell bundle, all into dis
 npm run preview   # serve the built system
 npm run verify    # check every route and bundle over HTTP against a running server
 npm run typecheck # tsc over the shell (and the vendored landing page)
+npm test          # node --test: the asset and third-party invariants
 ```
+
+CI runs exactly these, in this order, and then runs `verify` against the build it just
+made — see [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ---
 
@@ -89,6 +96,39 @@ The catalog records whether each training's bundle exists, so `build:catalog` mu
 **after** `build:trainings` — which is the order both `npm run dev` and `npm run build`
 use. Running the catalog step first marks every training unavailable.
 
+## Offline by construction
+
+The exported trainings assumed a browser with internet access: they linked Google Fonts,
+drew avatars from `api.dicebear.com`, loaded Tailwind's Play CDN, called two cdnjs globals,
+pulled photographs from Unsplash, played three sound effects from `actions.google.com` and
+painted a background from an AI image endpoint. On a platform whose subject is GDPR, that
+sent every reader's address to a dozen third parties — and left the typography broken and
+the avatars missing wherever the network was not available.
+
+GRCALL vendors all of it. One script per kind of asset downloads what the sources name, the
+build rewrites every URL to the local copy, and the result is committed:
+
+```bash
+npm run vendor:fonts     # 17 families, 189 WOFF2 files  -> public/fonts/
+npm run vendor:avatars   # 18 speaker avatars             -> public/avatars/
+npm run vendor:remote    # scripts, sounds, one image     -> public/remote/, data/remote-assets.json
+```
+
+Three things keep it that way:
+
+- `npm test` fails when a first-party source starts *loading* something the build does not
+  rewrite, or when a vendored asset a source names is missing from the repository. It checks
+  loading, not the presence of a hostname, so documentation links and mock API responses do
+  not register as dependencies;
+- `npm run verify` checks the running server: every training document must be its own, every
+  asset it references must resolve with a sensible content type, nothing may name a
+  third-party host, and each document must link the self-hosted font sheet;
+- a missing bundle answers **404**. Without that, the shell's history fallback served the
+  landing page for any `/t/<slug>/`, and a broken link looked exactly like a working one.
+
+What is vendored, and under which licence, is inventoried in
+[THIRD-PARTY.md](THIRD-PARTY.md).
+
 ## Progress and data
 
 GRCALL has no backend. The shell is a static bundle and learner state — started,
@@ -105,3 +145,7 @@ The shell, the landing page and all 93 training applications originate from the
 `GRCHUB-NATION` organization. GRCALL is an integration layer over that work; each
 training's own license and authorship continue to apply. Upstream repository names are
 preserved as the directory names in `trainings/` and recorded per entry in the catalog.
+
+Bundled third-party assets — fonts, avatars, scripts, sounds and photographs — are
+inventoried with their licences in [THIRD-PARTY.md](THIRD-PARTY.md). One of them requires
+visible attribution (the Micah avatars are CC BY 4.0), which the site footer provides.

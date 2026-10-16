@@ -59,6 +59,7 @@ export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
               <UserProfilePreview />
               <button 
                 onClick={onLogout}
+                aria-label="Sign out"
                 className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-black bg-white hover:bg-gray-100 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all"
                 title="Logout"
               >
@@ -77,6 +78,10 @@ export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="grcall-mobile-nav"
           className="md:hidden p-2 bg-white border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-black"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -88,6 +93,7 @@ export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="grcall-mobile-nav"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}

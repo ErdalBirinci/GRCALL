@@ -1,0 +1,67 @@
+name: CI
+
+# GRCALL is 94 applications built from one tree, and the most dangerous failure is silent:
+# the shell's history fallback answering for a training bundle that was never built, so every
+# simulation 404s into the landing page and nothing looks broken from the build log. The
+# verify step below is what actually catches that, by asking a running server.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Fails if a first-party source starts loading something the build does not rewrite,
+      # or if a vendored asset a training names is missing from the repository.
+      - name: Tests
+        run: npm test
+
+      # Builds all 93 training bundles and the shell. Offline by design: the vendored
+      # fonts, avatars and scripts are in the repository, so this must not need the network.
+      - name: Build
+        run: npm run build
+
+      - name: Serve the build
+        run: |
+          npx vite preview --port 5199 --host 127.0.0.1 > /tmp/preview.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -fsS -o /dev/null "http://127.0.0.1:5199/"; then
+              echo "preview is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "preview did not answer within 60s"
+          cat /tmp/preview.log
+          exit 1
+
+      # Every training document must be its own, every asset it references must resolve with
+      # the right content type, a missing bundle must 404, and nothing may reach a third party.
+      - name: Verify the served system
+        run: node scripts/verify.mjs --base=http://127.0.0.1:5199
+
+      - name: Preview log on failure
+        if: failure()
+        run: tail -50 /tmp/preview.log || true

@@ -45,6 +45,33 @@ const newestMtime = (dir) => {
   return newest;
 };
 
+/** Text formats where a font reference can hide. Binary assets are copied untouched. */
+const TEXT_EXT = new Set(['.css', '.html', '.htm', '.js']);
+
+const GOOGLE_FONT_TAG = /<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>/gi;
+const GOOGLE_FONT_IMPORT =
+  /@import\s+(?:url\()?["']?https:\/\/fonts\.googleapis\.com\/css2\?[^"')]+["']?\)?\s*;?/g;
+
+/**
+ * Rewrite third-party font references in a copied static file.
+ *
+ * Files copied here never pass through Vite, so the plugins in
+ * build/training.vite.config.mts cannot see them — and a bare `<link>` to Google Fonts was
+ * surviving into the bundle through exactly this path (Aura's `style.css`, Incident Node
+ * Defender's `dialogue-demo.html`). Sanitising at copy time keeps the offline guarantee
+ * true for every asset, not just the ones Vite compiles.
+ */
+function localizeFonts(text, isHtml) {
+  if (!/fonts\.(?:googleapis|gstatic)\.com/.test(text)) return text;
+  const out = text
+    .replace(GOOGLE_FONT_TAG, '')
+    .replace(GOOGLE_FONT_IMPORT, "@import url('/fonts/fonts.css');");
+  if (isHtml && !out.includes('/fonts/fonts.css')) {
+    return out.replace(/<\/head>/i, '  <link rel="stylesheet" href="/fonts/fonts.css" />\n</head>');
+  }
+  return out;
+}
+
 /** index.html sometimes links root-level files (service workers, manifests) that Vite does not copy. */
 function copyReferencedRootFiles(trainingDir, outDir) {
   const htmlFile = path.join(trainingDir, 'index.html');
@@ -56,11 +83,53 @@ function copyReferencedRootFiles(trainingDir, outDir) {
     if (rel.startsWith('src/') || rel.includes('..')) continue;
     const src = path.join(trainingDir, rel);
     if (!fs.existsSync(src) || !fs.statSync(src).isFile()) continue;
-    if (!STATIC_EXT.has(path.extname(src).toLowerCase())) continue;
+    const ext = path.extname(src).toLowerCase();
+    if (!STATIC_EXT.has(ext)) continue;
     const dst = path.join(outDir, rel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.copyFileSync(src, dst);
   }
+}
+
+/**
+ * Final sweep over a finished bundle, removing any third-party reference that survived.
+ *
+ * Vite copies a training's `publicDir` verbatim and hands it to no plugin, so references
+ * hide there — Incident Node Defender keeps `dialogue-demo.html` in `public/`, which baked a
+ * Google Fonts `<link>` straight into the bundle. Sweeping the output directory catches
+ * every path, whether the file was compiled, copied or shipped as a public asset.
+ */
+/** Remote asset map written by scripts/vendor-remote-assets.mjs. Longest URL first. */
+const REMOTE_ASSETS = (() => {
+  const file = path.join(ROOT, 'data', 'remote-assets.json');
+  if (!fs.existsSync(file)) return [];
+  return Object.entries(JSON.parse(fs.readFileSync(file, 'utf8'))).sort((a, b) => b[0].length - a[0].length);
+})();
+
+/** Point any remaining remote runtime asset at its vendored copy. */
+function localizeRemoteAssets(text) {
+  let out = text;
+  for (const [remote, local] of REMOTE_ASSETS) out = out.split(remote).join(local);
+  return out;
+}
+
+function sanitizeBundle(outDir) {
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(p);
+        continue;
+      }
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!TEXT_EXT.has(ext)) continue;
+      if (fs.statSync(p).size > 5 * 1024 * 1024) continue;
+      const raw = fs.readFileSync(p, 'utf8');
+      const next = localizeRemoteAssets(localizeFonts(raw, ext === '.html' || ext === '.htm'));
+      if (next !== raw) fs.writeFileSync(p, next);
+    }
+  };
+  walk(outDir);
 }
 
 function buildOne(slug) {
@@ -89,8 +158,9 @@ function buildOne(slug) {
       if (code === 0) {
         try {
           copyReferencedRootFiles(trainingDir, outDir);
+          sanitizeBundle(outDir);
         } catch (err) {
-          output += `\nstatic-file copy failed: ${err}`;
+          output += `\npost-build step failed: ${err}`;
         }
       }
       resolve({
@@ -162,16 +232,16 @@ async function main() {
   results.sort((a, b) => a.slug.localeCompare(b.slug));
   const failed = results.filter((r) => !r.ok);
 
+  // The report describes build *outcomes* only. No timestamps and no timings: those vary
+  // on every run, and a file that changes on every build makes the working tree dirty for
+  // no reason. `failed` is the field the catalog and the shell actually consume.
   fs.writeFileSync(
     path.join(ROOT, 'data', 'build-report.json'),
     `${JSON.stringify(
       {
-        generatedAt: new Date().toISOString(),
         total: results.length,
-        built: results.filter((r) => r.ok && !r.cached).length,
-        cached: results.filter((r) => r.cached).length,
         failed: failed.map((f) => ({ slug: f.slug, error: f.error })),
-        results,
+        results: results.map((r) => ({ slug: r.slug, ok: r.ok, error: r.error })),
       },
       null,
       2

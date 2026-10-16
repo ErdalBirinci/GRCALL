@@ -3,9 +3,14 @@ import { motion } from 'motion/react';
 import { Send, Mail, MapPin } from 'lucide-react';
 
 export function Contact() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert('Message sent successfully!');
+    // There is no backend, so the honest thing is to hand the message to the reader's own
+    // mail client rather than pretend it was delivered.
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`GRCALL enquiry from ${data.get('name') || 'the website'}`);
+    const body = encodeURIComponent(String(data.get('message') || ''));
+    window.location.href = `mailto:support@grchub.eu?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -68,7 +73,7 @@ export function Contact() {
                 required
                 type="text"
                 className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-bold"
-                placeholder="Jane Doe"
+                name="name" placeholder="Jane Doe"
               />
             </div>
             <div>
@@ -77,7 +82,7 @@ export function Contact() {
                 required
                 type="email"
                 className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-bold"
-                placeholder="jane@example.com"
+                name="email" placeholder="jane@example.com"
               />
             </div>
             <div>
@@ -86,14 +91,14 @@ export function Contact() {
                 required
                 rows={4}
                 className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-bold resize-none"
-                placeholder="How can we help you?"
+                name="message" placeholder="How can we help you?"
               ></textarea>
             </div>
             <button
               type="submit"
               className="w-full py-4 bg-[#7c3aed] text-white font-black uppercase rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none transition-all flex items-center justify-center gap-2"
             >
-              Send Message
+              Open in your mail app
               <Send className="w-5 h-5" />
             </button>
           </form>

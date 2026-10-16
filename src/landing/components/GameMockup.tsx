@@ -2,7 +2,12 @@ import { Shield, Settings, Save, Users, BarChart3, FileText } from 'lucide-react
 
 export function GameMockup() {
   return (
-    <div className="w-full bg-[#fcfbf9] text-left font-sans flex flex-col relative overflow-hidden" style={{ height: '600px' }}>
+    <div
+      role="img"
+      aria-label="Screenshot of a GRCALL training: the roadmap header, operational metrics sidebar and a policy document step of the OCEG GRCP simulation."
+      className="w-full bg-[#fcfbf9] text-left font-sans flex flex-col relative overflow-hidden"
+      style={{ height: '600px' }}
+    >
       
       {/* Top Header */}
       <div className="h-20 border-b border-gray-200 bg-[#fcfbf9] flex items-center justify-between px-6 shrink-0 relative z-10">
@@ -56,24 +61,24 @@ export function GameMockup() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2">
-            <button className="h-9 px-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm">
+            <div className="h-9 px-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm">
               <BarChart3 className="w-4 h-4 text-indigo-500" />
               Performance Trend
-            </button>
-            <button className="h-9 px-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm">
+            </div>
+            <div className="h-9 px-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm">
               <Users className="w-4 h-4 text-blue-500" />
               Stakeholders
-            </button>
-            <button className="h-9 px-4 bg-orange-50 border border-orange-200 text-orange-700 rounded-lg flex items-center gap-2 text-xs font-bold hover:bg-orange-100 transition-colors">
+            </div>
+            <div className="h-9 px-4 bg-orange-50 border border-orange-200 text-orange-700 rounded-lg flex items-center gap-2 text-xs font-bold hover:bg-orange-100 transition-colors">
               Skip to Step 4
-            </button>
-            <button className="w-9 h-9 bg-white border border-gray-200 rounded-lg flex items-center justify-center text-gray-500 hover:bg-gray-50 transition-colors shadow-sm">
+            </div>
+            <div className="w-9 h-9 bg-white border border-gray-200 rounded-lg flex items-center justify-center text-gray-500 hover:bg-gray-50 transition-colors shadow-sm">
               <Settings className="w-4 h-4" />
-            </button>
-            <button className="h-9 px-4 bg-teal-500 text-white rounded-lg flex items-center gap-2 text-xs font-bold hover:bg-teal-600 transition-colors shadow-sm">
+            </div>
+            <div className="h-9 px-4 bg-teal-500 text-white rounded-lg flex items-center gap-2 text-xs font-bold hover:bg-teal-600 transition-colors shadow-sm">
               <Save className="w-4 h-4" />
               Save
-            </button>
+            </div>
           </div>
 
           {/* Status block */}
@@ -185,8 +190,8 @@ export function GameMockup() {
           {/* Bottom Tabs */}
           <div className="p-4 border-t border-gray-200 bg-[#f8f7f4]">
             <div className="flex bg-gray-200 p-0.5 rounded-lg">
-              <button className="flex-1 bg-teal-400 text-white text-[11px] font-bold py-2 rounded-md shadow-sm">MAP</button>
-              <button className="flex-1 text-gray-500 text-[11px] font-bold py-2 rounded-md hover:bg-gray-100 transition-colors">CONTROLS</button>
+              <div className="flex-1 bg-teal-400 text-white text-[11px] font-bold py-2 rounded-md shadow-sm">MAP</div>
+              <div className="flex-1 text-gray-500 text-[11px] font-bold py-2 rounded-md hover:bg-gray-100 transition-colors">CONTROLS</div>
             </div>
             
             <div className="mt-4 flex items-center gap-3 bg-white p-2 rounded-lg border border-gray-200 shadow-sm cursor-pointer hover:border-gray-300 transition-colors">
@@ -211,11 +216,11 @@ export function GameMockup() {
                <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm w-full relative">
                   <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider mb-2 block">Phase Progress</span>
                   <p className="text-sm text-gray-700 font-medium">Follow the instructions and choose the best approach for this step.</p>
-                  <button className="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
+                  <div className="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M9 3L3 9M3 3L9 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                  </button>
+                  </div>
                </div>
             </div>
 
@@ -233,12 +238,12 @@ export function GameMockup() {
             <div className="mt-6 flex flex-col gap-0">
               {/* Document Tabs */}
               <div className="flex gap-8 border-b border-gray-200 px-2">
-                <button className="pb-3 border-b-2 border-teal-500 text-teal-600 font-bold text-sm tracking-wide uppercase">
+                <div className="pb-3 border-b-2 border-teal-500 text-teal-600 font-bold text-sm tracking-wide uppercase">
                   Draft Document
-                </button>
-                <button className="pb-3 border-b-2 border-transparent text-gray-400 hover:text-gray-600 font-bold text-sm tracking-wide uppercase flex items-center gap-1.5">
+                </div>
+                <div className="pb-3 border-b-2 border-transparent text-gray-400 hover:text-gray-600 font-bold text-sm tracking-wide uppercase flex items-center gap-1.5">
                   <Shield className="w-4 h-4" /> Risk Mitigation
-                </button>
+                </div>
               </div>
 
               {/* Document View */}

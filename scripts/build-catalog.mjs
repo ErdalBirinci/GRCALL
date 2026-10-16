@@ -235,7 +235,6 @@ fs.writeFileSync(path.join(ROOT, 'data', 'catalog.json'), `${JSON.stringify(cata
 
 const glossary = landingGlossaryAcronyms();
 const summary = {
-  generatedAt: new Date().toISOString(),
   trainingCount: catalog.length,
   categoryCount: categories.length,
   categories,
@@ -274,7 +273,6 @@ export interface Training {
 }
 
 export interface CatalogSummary {
-  generatedAt: string;
   trainingCount: number;
   categoryCount: number;
   categories: string[];

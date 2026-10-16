@@ -20,10 +20,10 @@ export function Footer() {
             
             <div>
               <h4 className="text-black font-black uppercase mb-3 text-sm">Join our newsletter</h4>
-              <form className="flex gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); alert('Subscribed successfully!'); }}>
+              <form className="flex gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); const email = String(new FormData(e.currentTarget).get('email') || ''); window.location.href = `mailto:hello@grchub.eu?subject=${encodeURIComponent('Newsletter signup')}&body=${encodeURIComponent(email)}`; }}>
                 <input 
                   type="email" 
-                  placeholder="Enter your email" 
+                  name="email" placeholder="Enter your email" 
                   className="flex-1 px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-bold placeholder:text-gray-400 placeholder:font-bold"
                   required
                 />
@@ -49,19 +49,51 @@ export function Footer() {
           <div className="bg-white border-4 border-black p-8 rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] -rotate-1">
             <h4 className="text-black font-black mb-6 text-xl uppercase bg-[#7c3aed] text-white px-3 py-1 rounded-lg border-2 border-black inline-block w-fit">Contact</h4>
             <ul className="space-y-4">
-              <li><a href="#" className="text-lg text-gray-800 font-bold hover:text-[#2dd4bf] transition-colors hover:underline decoration-4 underline-offset-4">hello@grchub.eu</a></li>
-              <li><a href="#" className="text-lg text-gray-800 font-bold hover:text-[#2dd4bf] transition-colors hover:underline decoration-4 underline-offset-4">Support Center</a></li>
+              <li><a href="mailto:hello@grchub.eu" className="text-lg text-gray-800 font-bold hover:text-[#2dd4bf] transition-colors hover:underline decoration-4 underline-offset-4">hello@grchub.eu</a></li>
+              <li><a href="mailto:support@grchub.eu" className="text-lg text-gray-800 font-bold hover:text-[#2dd4bf] transition-colors hover:underline decoration-4 underline-offset-4">support@grchub.eu</a></li>
             </ul>
           </div>
         </div>
         
         <div className="border-t-4 border-black pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-sm font-black text-black uppercase bg-white p-6 rounded-2xl border-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
           <p>© {new Date().getFullYear()} GRCHub.eu. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-[#ff6b6b] transition-colors hover:underline decoration-4 underline-offset-4">Privacy Policy</a>
-            <a href="#" className="hover:text-[#ff6b6b] transition-colors hover:underline decoration-4 underline-offset-4">Terms of Service</a>
-          </div>
+          {/* These pointed at href="#": nothing behind them. Rather than link to pages that do
+              not exist, say so — a compliance platform should not ship fake legal links. */}
+          <p className="normal-case font-bold text-black/70 max-w-sm md:text-right">
+            Privacy policy and terms of service are not published yet. Write to{' '}
+            <a href="mailto:hello@grchub.eu" className="underline decoration-4 underline-offset-4">
+              hello@grchub.eu
+            </a>{' '}
+            for either.
+          </p>
         </div>
+
+        {/* The Micah avatars the trainings use are CC BY 4.0, which requires attribution where
+            the work appears — not merely in the repository. Kept to one factual line; the full
+            inventory with licences is THIRD-PARTY.md. */}
+        <p className="mt-6 text-xs font-bold text-black/60 normal-case leading-relaxed max-w-4xl">
+          Speaker avatars by{' '}
+          <a
+            href="https://www.dicebear.com/styles/micah/"
+            className="underline decoration-2 underline-offset-2"
+            rel="noreferrer noopener"
+            target="_blank"
+          >
+            DiceBear
+          </a>
+          : “Avatar Illustration System” by Micah Lanier, licensed{' '}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            className="underline decoration-2 underline-offset-2"
+            rel="noreferrer noopener"
+            target="_blank"
+          >
+            CC BY 4.0
+          </a>
+          , and Avataaars by Pablo Stanley. Typefaces from Google Fonts under the SIL Open Font
+          License and Apache 2.0; photographs from Unsplash. Every one of these is served from
+          this site — the trainings load nothing from a third party.
+        </p>
       </div>
     </footer>
   );

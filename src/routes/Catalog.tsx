@@ -56,7 +56,7 @@ export function Catalog() {
 
         <div className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t-4 border-black pt-6">
           <p className="text-xs font-bold text-black/60 max-w-2xl">
-            Progress is stored in this browser only ({CATALOG_SUMMARY.generatedAt.slice(0, 10)} catalog).
+            Progress is stored in this browser only — no account, no server, no cookie.
             Every training was built from its own upstream repository in the GRCHUB-NATION organization.
           </p>
           <button

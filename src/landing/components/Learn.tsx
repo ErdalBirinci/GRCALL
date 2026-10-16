@@ -42,7 +42,7 @@ export function Learn({ onJoinClick }: { onJoinClick: () => void }) {
           </div>
           
           <div className="relative bg-[#ffdc58] lg:border-l-4 border-black min-h-[400px] border-t-4 lg:border-t-0 p-8 flex items-center justify-center">
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=2070')] bg-cover bg-center opacity-40 grayscale mix-blend-multiply"></div>
+            <div className="absolute inset-0 bg-[url('/images/learn-bg.jpg')] bg-cover bg-center opacity-40 grayscale mix-blend-multiply"></div>
             
             <div className="w-full max-w-sm relative z-10">
               <motion.div 

@@ -23,7 +23,6 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
   const [verificationError, setVerificationError] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'annual'>('monthly');
 
-  const [validDate, setValidDate] = useState('');
 
   const handlePersonalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +85,6 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
       setVerificationCode('');
       setVerificationError(false);
       setSelectedPlan('monthly');
-      setValidDate('');
     }, 300);
   };
 
@@ -116,6 +114,10 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
             </button>
 
             <div className="p-8 overflow-y-auto">
+              {/* Say plainly what this flow is, so no step can imply a real account. */}
+              <p className="mb-5 text-[11px] font-black uppercase tracking-widest bg-[#ffdc58] border-2 border-black rounded-lg px-3 py-2">
+                Preview only — no account is created and nothing is sent to a server.
+              </p>
               {step === 'initial' && (
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
@@ -358,7 +360,7 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
                   exit={{ opacity: 0, x: 20 }}
                 >
                   <h3 className="text-2xl font-black text-black uppercase mb-2">Choose Plan</h3>
-                  <p className="text-gray-600 font-medium mb-6">Select your subscription to complete registration.</p>
+                  <p className="text-gray-600 font-medium mb-6">This is a preview of the pricing step — nothing here is charged.</p>
                   
                   <form onSubmit={handleSubscriptionSubmit} className="space-y-4">
                     
@@ -441,90 +443,52 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
                       type="submit"
                       className="w-full mt-6 py-4 bg-[#ff6b6b] text-white font-black uppercase rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none transition-all"
                     >
-                      Proceed to Payment
+                      Continue (no payment)
                     </button>
                   </form>
                 </motion.div>
               )}
 
-              {step === 'payment' && (
+                            {step === 'payment' && (
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
                 >
-                  <h3 className="text-2xl font-black text-black uppercase mb-2">Payment Details</h3>
-                  <p className="text-gray-600 font-medium mb-6">Enter your card information to complete the purchase.</p>
-                  
-                  <form onSubmit={handlePaymentSubmit} className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-bold text-black uppercase mb-1">Card Holder Name</label>
-                      <input
-                        required
-                        type="text"
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-medium"
-                        placeholder="John Doe"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-bold text-black uppercase mb-1">Card Number</label>
-                      <input
-                        required
-                        type="text"
-                        maxLength={19}
-                        className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-medium font-mono"
-                        placeholder="0000 0000 0000 0000"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-bold text-black uppercase mb-1">Valid Date</label>
-                        <input
-                          required
-                          type="text"
-                          maxLength={5}
-                          value={validDate}
-                          onChange={(e) => {
-                            let val = e.target.value.replace(/\D/g, '');
-                            if (val.length > 2) {
-                              val = `${val.slice(0, 2)}/${val.slice(2, 4)}`;
-                            }
-                            setValidDate(val);
-                          }}
-                          className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-medium font-mono"
-                          placeholder="MM/YY"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-black uppercase mb-1">CVV</label>
-                        <input
-                          required
-                          type="text"
-                          maxLength={4}
-                          className="w-full px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-medium font-mono"
-                          placeholder="123"
-                        />
-                      </div>
-                    </div>
-                    
+                  <h3 className="text-2xl font-black text-black uppercase mb-2">Nothing to pay</h3>
+                  <p className="text-gray-600 font-medium mb-6">
+                    This step used to ask for a card number, expiry date and CVV — and then
+                    throw them away, because there is no payment provider behind it. Asking
+                    for card details that go nowhere is worse than having no checkout, so the
+                    fields are gone.
+                  </p>
+
+                  <div className="border-4 border-black rounded-2xl bg-[#ffdc58] p-5 mb-6">
+                    <p className="font-bold text-black">
+                      To sell access for real, connect a payment provider (Stripe, for
+                      example) and replace this step with its own hosted checkout. No card
+                      data should ever be typed into a form this application controls.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handlePaymentSubmit} className="space-y-3">
                     <button
                       type="submit"
-                      className="w-full mt-6 py-4 bg-[#ff6b6b] text-white font-black uppercase rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none transition-all"
+                      className="w-full py-4 bg-[#2dd4bf] text-black font-black uppercase rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
                     >
-                      Complete Payment
+                      Continue without paying
                     </button>
                     <button
                       type="button"
                       onClick={() => setStep('subscription')}
-                      className="w-full mt-2 py-3 text-gray-500 font-bold hover:text-black transition-colors"
+                      className="w-full py-3 bg-white text-black font-black uppercase rounded-xl border-2 border-black hover:bg-gray-100 transition-colors"
                     >
                       Back
                     </button>
                   </form>
                 </motion.div>
               )}
-
-              {step === 'success' && (
+{step === 'success' && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -533,9 +497,9 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
                   <div className="w-16 h-16 bg-[#2dd4bf] border-2 border-black rounded-full flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                     <CheckCircle2 className="w-8 h-8 text-black" />
                   </div>
-                  <h3 className="text-3xl font-black text-black uppercase mb-4">Welcome Aboard!</h3>
+                  <h3 className="text-3xl font-black text-black uppercase mb-4">Preview complete</h3>
                   <p className="text-gray-600 font-medium mb-8">
-                    Your subscription has been activated successfully. You will be taken to the training hub in a few seconds...
+                    No account was created and nothing was charged — this whole flow runs in your browser with no server. Taking you to the training hub.
                   </p>
                   <button
                     onClick={() => {
@@ -544,7 +508,7 @@ export function JoinModal({ isOpen, onClose, onSuccess }: JoinModalProps) {
                     }}
                     className="w-full py-4 bg-black text-white font-black uppercase rounded-xl border-2 border-black hover:bg-gray-800 transition-colors"
                   >
-                    Go to Training Hub
+                    Go to the training hub
                   </button>
                 </motion.div>
               )}
