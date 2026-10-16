@@ -1,0 +1,22 @@
+--- src/components/Dashboard.tsx
++++ src/components/Dashboard.tsx
+@@ -10,7 +10,6 @@
+ import { UserProfile } from './UserProfile';
+ import { PerformanceOverview } from './PerformanceOverview';
+ import { jsPDF } from "jspdf";
+-import { ProficiencyRadar } from './ProficiencyRadar';
+ import { CyberNews } from './CyberNews';
+ 
+ interface DashboardProps {
+@@ -187,10 +186,7 @@
+ 
+       <SecurityRadar data={data} progress={progress} />
+       
+-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mt-6">
+-        <PerformanceOverview data={data} moduleStats={moduleStats} />
+-        <ProficiencyRadar data={data} moduleStats={moduleStats} />
+-      </div>
++      <PerformanceOverview data={data} moduleStats={moduleStats} />
+ 
+       <main className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+         {data.modules.map((mod, index) => {

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-bangers: "Bangers", system-ui, sans-serif;
+  --font-comic: "Comic Neue", cursive;
+}
+
+body {
+  font-family: var(--font-comic);
+}
+
+.bg-halftone {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.12) 2px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+
+.bg-stripes {
+  background-image: linear-gradient(45deg, rgba(255,255,255,0.4) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.4) 75%, transparent 75%, transparent);
+  background-size: 20px 20px;
+  animation: moveStripes 1s linear infinite;
+}
+
+@keyframes moveStripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 20px 0; }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.comic-burst-shape {
+  clip-path: polygon(50% 0%, 65% 25%, 100% 20%, 75% 50%, 90% 90%, 50% 70%, 10% 90%, 25% 50%, 0% 20%, 35% 25%);
+}
+
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-certificate {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 9999;
+  }
+}

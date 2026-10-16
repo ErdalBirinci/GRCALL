@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .border-3 {
+    border-width: 3px;
+  }
+  .border-4 {
+    border-width: 4px;
+  }
+  .border-5 {
+    border-width: 5px;
+  }
+  .shadow-pop {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  .shadow-pop-lg {
+    box-shadow: 7px 7px 0px 0px #000000;
+  }
+  .shadow-pop-xl {
+    box-shadow: 10px 10px 0px 0px #000000;
+  }
+  .shadow-pop-sm {
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+}
+
+/* Halftone background effect */
+.bg-dots {
+  background-color: #fefce8;
+  background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px), radial-gradient(#cbd5e1 1.5px, #fefce8 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.bg-theme-yellow {
+  background-color: #fff066;
+  background-image: radial-gradient(#eab308 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.bg-theme-cyan {
+  background-color: #e0f2fe;
+  background-image: radial-gradient(#0284c7 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Speech Bubble Tails */
+.speech-bubble-left {
+  position: relative;
+}
+.speech-bubble-left::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -14px;
+  border-style: solid;
+  border-width: 10px 14px 10px 0;
+  border-color: transparent #000000 transparent transparent;
+}
+.speech-bubble-left::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: -10px;
+  border-style: solid;
+  border-width: 8px 11px 8px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+/* Action Sound Effect Text Animation */
+@keyframes heroPop {
+  0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+  50% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.animate-hero-pop {
+  animation: heroPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Print CSS for Certificate */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-certificate, #printable-certificate * {
+    visibility: visible;
+  }
+  #printable-certificate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

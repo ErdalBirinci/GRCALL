@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-bangers {
+    font-family: 'Bangers', cursive, system-ui;
+    letter-spacing: 0.05em;
+  }
+  .font-body {
+    font-family: 'Nunito', sans-serif;
+  }
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  
+  /* Hard Pop-Art Shadows */
+  .shadow-bold {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  .shadow-bold-sm {
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+  .shadow-bold-md {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  .shadow-bold-lg {
+    box-shadow: 7px 7px 0px 0px #000000;
+  }
+  .shadow-bold-xl {
+    box-shadow: 10px 10px 0px 0px #000000;
+  }
+  .shadow-bold-cyan {
+    box-shadow: 5px 5px 0px 0px #06b6d4, 5px 5px 0px 2px #000000;
+  }
+  .shadow-bold-pink {
+    box-shadow: 5px 5px 0px 0px #ec4899, 5px 5px 0px 2px #000000;
+  }
+  
+  /* Halftone Dot Pattern Background */
+  .bg-halftone {
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .bg-halftone-yellow {
+    background-image: radial-gradient(#eab308 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .bg-halftone-cyan {
+    background-image: radial-gradient(#06b6d4 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+}
+
+/* Speech Bubble Tails */
+.speech-bubble-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 32px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid #ffffff;
+}
+.speech-bubble-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 17px solid #000000;
+}
+
+.speech-bubble-left::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 24px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 14px solid #ffffff;
+}
+.speech-bubble-left::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 22px;
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 17px solid #000000;
+}
+
+/* Custom bold styled scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+  border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* Print styles for PDF Cheat Sheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  .printable-cheat-sheet,
+  .printable-cheat-sheet * {
+    visibility: visible !important;
+  }
+  .printable-cheat-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+    padding: 1rem !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

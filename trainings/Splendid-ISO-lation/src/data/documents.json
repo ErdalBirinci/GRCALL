@@ -1,0 +1,337 @@
+[
+  {
+    "id": "doc_1",
+    "documentName": "Information Security Policy v1.0",
+    "contentSnippet": "This policy outlines the high-level security objectives of TechCorp. It was approved by the Board of Directors on March 12, 2018. The policy is communicated to all staff via the intranet. It mandates that all employees must protect company data.",
+    "correctClause": "5.1",
+    "hasFlaw": true,
+    "flawDescription": "The policy has not been reviewed or updated since 2018. ISO 27001 requires policies to be reviewed at planned intervals or if significant changes occur.",
+    "playerOptions": [
+      { "id": "opt_1_1", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_1_2",
+        "text": "Raise Minor NC: Policy not reviewed at planned intervals",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_1_3",
+        "text": "Raise Major NC: No policy exists",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_2",
+    "documentName": "Asset Management Procedure",
+    "contentSnippet": "All information assets, including hardware, software, and data, must be recorded in the centralized IT Asset Register. The register tracks the asset ID, location, and purchase date. IT support is responsible for updating the register annually.",
+    "correctClause": "5.9",
+    "hasFlaw": true,
+    "flawDescription": "The asset register does not identify an 'owner' for the assets, which is a specific requirement of the standard.",
+    "playerOptions": [
+      {
+        "id": "opt_2_1",
+        "text": "Raise Minor NC: Assets do not have an identified owner",
+        "action": "minorNC"
+      },
+      { "id": "opt_2_2", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_2_3",
+        "text": "Raise Major NC: IT support shouldn't update the register",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_3",
+    "documentName": "Acceptable Use Policy",
+    "contentSnippet": "Employees are provided with corporate devices for business purposes. Limited personal use is permitted provided it does not interfere with productivity or involve illegal activities. Users must not attempt to bypass security controls or install unauthorized software.",
+    "correctClause": "5.10",
+    "hasFlaw": false,
+    "flawDescription": "None. This is a standard and acceptable use policy.",
+    "playerOptions": [
+      {
+        "id": "opt_3_1",
+        "text": "Raise Minor NC: Personal use should be strictly forbidden",
+        "action": "minorNC"
+      },
+      { "id": "opt_3_2", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_3_3",
+        "text": "Raise Major NC: Missing signature from CEO",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_4",
+    "documentName": "Access Control Policy",
+    "contentSnippet": "Access to corporate systems is granted based on the principle of least privilege. Line managers must submit an IT ticket to provision access for new hires. When an employee leaves, HR notifies IT to revoke access within 24 hours.",
+    "correctClause": "5.15",
+    "hasFlaw": true,
+    "flawDescription": "There is no mention of periodic reviews of user access rights. ISO 27001 requires access rights to be reviewed at regular intervals.",
+    "playerOptions": [
+      { "id": "opt_4_1", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_4_2",
+        "text": "Raise Minor NC: Revocation should be within 1 hour",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_4_3",
+        "text": "Raise Minor NC: No process for periodic review of access rights",
+        "action": "minorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_5",
+    "documentName": "Incident Response Plan",
+    "contentSnippet": "In the event of a suspected security breach, employees must immediately contact the IT Helpdesk. The IT Helpdesk will triage the incident and escalate to the Security Team if necessary. The Security Team will follow the containment, eradication, and recovery playbook. Post-incident reviews are mandatory for all critical incidents.",
+    "correctClause": "5.24",
+    "hasFlaw": false,
+    "flawDescription": "None. The plan is well-structured and includes reporting, response, and post-incident review.",
+    "playerOptions": [
+      { "id": "opt_5_1", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_5_2",
+        "text": "Raise Minor NC: Post-incident reviews must be for all incidents, not just critical",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_5_3",
+        "text": "Raise Major NC: IT Helpdesk is not qualified to triage",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_6",
+    "documentName": "Employment Contracts Template",
+    "contentSnippet": "This contract outlines your working hours, compensation, and benefits. You are expected to adhere to the company code of conduct. Termination of employment requires a 2-week notice period. Non-disclosure agreements (NDAs) are signed separately.",
+    "correctClause": "6.2",
+    "hasFlaw": true,
+    "flawDescription": "The terms and conditions of employment do not state the employee's and the organization's responsibilities for information security.",
+    "playerOptions": [
+      {
+        "id": "opt_6_1",
+        "text": "Raise Minor NC: Information security responsibilities are not stated",
+        "action": "minorNC"
+      },
+      { "id": "opt_6_2", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_6_3",
+        "text": "Raise Major NC: NDAs must be in the same document",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_7",
+    "documentName": "Security Awareness Training Log",
+    "contentSnippet": "All new hires are required to complete the 'InfoSec 101' online training module during their first week of onboarding. The HR department tracks completion rates. The current completion rate for new hires in Q3 is 98%.",
+    "correctClause": "6.3",
+    "hasFlaw": true,
+    "flawDescription": "There is no evidence of ongoing or regular awareness training for existing employees. Training is only provided at onboarding.",
+    "playerOptions": [
+      {
+        "id": "opt_7_1",
+        "text": "Raise Minor NC: Completion rate is not 100%",
+        "action": "minorNC"
+      },
+      { "id": "opt_7_2", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_7_3",
+        "text": "Raise Minor NC: Lack of ongoing security awareness training",
+        "action": "minorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_8",
+    "documentName": "Physical Security Policy",
+    "contentSnippet": "The corporate headquarters is protected by a secure perimeter. Entry requires a valid badge. Visitors must sign in at reception, receive a temporary visitor badge, and be escorted by an employee at all times.",
+    "correctClause": "7.1",
+    "hasFlaw": false,
+    "flawDescription": "None. Standard physical access controls are defined.",
+    "playerOptions": [
+      {
+        "id": "opt_8_1",
+        "text": "Raise Minor NC: Visitors must undergo background checks",
+        "action": "minorNC"
+      },
+      { "id": "opt_8_2", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_8_3",
+        "text": "Raise Major NC: Perimeter is not defined clearly enough",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_9",
+    "documentName": "CCTV Monitoring Standard",
+    "contentSnippet": "CCTV cameras are installed at all external entrances, server room doors, and loading docks. The footage is monitored by the security guard station. To save storage space, footage is overwritten every 24 hours.",
+    "correctClause": "7.4",
+    "hasFlaw": true,
+    "flawDescription": "24 hours is typically insufficient for incident investigation. While ISO doesn't dictate a specific time, 24 hours is not reasonably aligned with typical risk profiles for physical security monitoring.",
+    "playerOptions": [
+      { "id": "opt_9_1", "text": "Mark as Conformity", "action": "conformity" },
+      {
+        "id": "opt_9_2",
+        "text": "Raise Minor NC: 24 hours retention is insufficient for investigations",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_9_3",
+        "text": "Raise Major NC: CCTV must cover all internal office areas",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_10",
+    "documentName": "Bring Your Own Device (BYOD) Policy",
+    "contentSnippet": "Employees are permitted to use personal smartphones to access corporate emails and Teams. To do so, they must connect to the guest Wi-Fi. No specific software installation or device registration is required by the IT department.",
+    "correctClause": "8.1",
+    "hasFlaw": true,
+    "flawDescription": "Allowing access to corporate data on personal devices without any controls (like MDM, containerization, or registration) poses a significant risk and lacks proper endpoint device management.",
+    "playerOptions": [
+      {
+        "id": "opt_10_1",
+        "text": "Raise Minor NC: Guest Wi-Fi shouldn't be used for corporate email",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_10_2",
+        "text": "Raise Major NC: Uncontrolled access to corporate data on personal devices",
+        "action": "majorNC"
+      },
+      { "id": "opt_10_3", "text": "Mark as Conformity", "action": "conformity" }
+    ]
+  },
+  {
+    "id": "doc_11",
+    "documentName": "Server Configuration Baseline",
+    "contentSnippet": "All new Linux servers must be provisioned using the standard corporate Ansible playbook. This playbook disables root SSH login, configures chrony for NTP synchronization, enforces key-based authentication, and installs the corporate EDR agent.",
+    "correctClause": "8.9",
+    "hasFlaw": false,
+    "flawDescription": "None. Good practice for configuration management.",
+    "playerOptions": [
+      {
+        "id": "opt_11_1",
+        "text": "Raise Minor NC: Root SSH login must be enabled for emergencies",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_11_2",
+        "text": "Mark as Conformity",
+        "action": "conformity"
+      },
+      {
+        "id": "opt_11_3",
+        "text": "Raise Major NC: Ansible is not an approved ISO tool",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_12",
+    "documentName": "Data Leakage Prevention (DLP) Strategy",
+    "contentSnippet": "To prevent unauthorized data exfiltration, the organization has implemented a cloud-based DLP solution for all outbound emails. The system scans for credit card numbers and blocks the email. Use of USB mass storage devices is currently unrestricted for all users.",
+    "correctClause": "8.12",
+    "hasFlaw": true,
+    "flawDescription": "Unrestricted USB access combined with only email DLP means there is a massive unmitigated vector for data leakage.",
+    "playerOptions": [
+      {
+        "id": "opt_12_1",
+        "text": "Mark as Conformity",
+        "action": "conformity"
+      },
+      {
+        "id": "opt_12_2",
+        "text": "Raise Minor NC: Email DLP should also scan for personally identifiable information (PII)",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_12_3",
+        "text": "Raise Major NC: Unrestricted USB access contradicts data leakage prevention objectives",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_13",
+    "documentName": "Software Installation Policy",
+    "contentSnippet": "To encourage developer productivity, all engineers are granted local administrator rights on their workstations. This allows them to download and install any development tools, libraries, or applications they need without waiting for IT approval.",
+    "correctClause": "8.19",
+    "hasFlaw": true,
+    "flawDescription": "Allowing unrestricted software installation by users (even engineers) violates the principle of controlling software installation on operational systems.",
+    "playerOptions": [
+      {
+        "id": "opt_13_1",
+        "text": "Raise Major NC: Uncontrolled software installation on endpoints",
+        "action": "majorNC"
+      },
+      {
+        "id": "opt_13_2",
+        "text": "Mark as Conformity",
+        "action": "conformity"
+      },
+      {
+        "id": "opt_13_3",
+        "text": "Raise Minor NC: IT should be notified after installation",
+        "action": "minorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_14",
+    "documentName": "Network Segmentation Diagram",
+    "contentSnippet": "The corporate network is segmented using firewalls. The production server environment, corporate user workstations, and guest Wi-Fi are placed in separate VLANs. Traffic between VLANs is restricted by strict access control lists (ACLs) defaulting to deny-all.",
+    "correctClause": "8.20",
+    "hasFlaw": false,
+    "flawDescription": "None. The network design properly implements segmentation.",
+    "playerOptions": [
+      {
+        "id": "opt_14_1",
+        "text": "Mark as Conformity",
+        "action": "conformity"
+      },
+      {
+        "id": "opt_14_2",
+        "text": "Raise Minor NC: Guest Wi-Fi shouldn't exist",
+        "action": "minorNC"
+      },
+      {
+        "id": "opt_14_3",
+        "text": "Raise Major NC: Firewalls must be hardware, not software",
+        "action": "majorNC"
+      }
+    ]
+  },
+  {
+    "id": "doc_15",
+    "documentName": "Cryptography Standard",
+    "contentSnippet": "All sensitive data at rest must be encrypted using AES-256. Data in transit must be protected using TLS 1.2 or higher. User passwords for internal legacy applications are hashed using the MD5 algorithm before being stored in the database.",
+    "correctClause": "8.24",
+    "hasFlaw": true,
+    "flawDescription": "MD5 is a broken and cryptographically insecure hashing algorithm and should not be used for storing passwords.",
+    "playerOptions": [
+      {
+        "id": "opt_15_1",
+        "text": "Mark as Conformity",
+        "action": "conformity"
+      },
+      {
+        "id": "opt_15_2",
+        "text": "Raise Major NC: MD5 is not a secure hashing algorithm",
+        "action": "majorNC"
+      },
+      {
+        "id": "opt_15_3",
+        "text": "Raise Minor NC: TLS 1.3 should be mandated, TLS 1.2 is too old",
+        "action": "minorNC"
+      }
+    ]
+  }
+]

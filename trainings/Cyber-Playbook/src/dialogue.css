@@ -1,0 +1,239 @@
+/* src/dialogue.css */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+.dialogue-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  /* Comic style halftone background */
+  background-color: rgba(0, 0, 0, 0.4);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+  background-size: 12px 12px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  user-select: none;
+  font-family: 'Comic Neue', cursive;
+}
+
+.dialogue-overlay.fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dialogue-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 8px 16px;
+  background-color: #fff;
+  border: 3px solid #000;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px rgba(0,0,0,1);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  z-index: 10000;
+  text-transform: uppercase;
+}
+
+.dialogue-skip-btn:hover {
+  background-color: #fbbf24;
+}
+
+.dialogue-skip-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px rgba(0,0,0,1);
+}
+
+.dialogue-avatars {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15%;
+  box-sizing: border-box;
+}
+
+.dialogue-avatar {
+  width: 250px;
+  height: 350px;
+  background-color: #fff;
+  border-radius: 125px 125px 0 0;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 1);
+  position: absolute;
+  bottom: 150px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom center;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-inner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 125px 125px 0 0;
+}
+
+.dialogue-avatar.left {
+  left: 15%;
+}
+
+.dialogue-avatar.right {
+  right: 15%;
+  background-color: #fff;
+}
+
+.dialogue-avatar.active {
+  opacity: 1;
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+.dialogue-avatar.inactive {
+  opacity: 0.5;
+  transform: scale(1);
+  z-index: 0;
+}
+
+.dialogue-box-container {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 800px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.dialogue-box {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 32px 40px;
+  min-height: 160px;
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 1);
+  position: relative;
+  border: 4px solid #000;
+  box-sizing: border-box;
+  transition: transform 0.1s ease;
+}
+
+/* Comic tails */
+.dialogue-box::after, .dialogue-box::before {
+  content: '';
+  position: absolute;
+  display: none;
+}
+
+.dialogue-box.left-tail::after {
+  display: block;
+  bottom: -24px;
+  left: 20%;
+  border-width: 24px 24px 0 0;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  z-index: 2;
+}
+
+.dialogue-box.left-tail::before {
+  display: block;
+  bottom: -32px;
+  left: calc(20% - 2px);
+  border-width: 28px 28px 0 0;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+  z-index: 1;
+}
+
+.dialogue-box.right-tail::after {
+  display: block;
+  bottom: -24px;
+  right: 20%;
+  border-width: 24px 0 0 24px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  z-index: 2;
+}
+
+.dialogue-box.right-tail::before {
+  display: block;
+  bottom: -32px;
+  right: calc(20% - 2px);
+  border-width: 28px 0 0 28px;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+  z-index: 1;
+}
+
+
+.dialogue-name-badge {
+  position: absolute;
+  top: -24px;
+  left: 40px;
+  padding: 6px 24px;
+  border-radius: 8px;
+  color: #000;
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
+  border: 3px solid #000;
+  transition: background-color 0.3s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dialogue-name-badge.left {
+  background-color: #38bdf8; /* Light blue */
+}
+
+.dialogue-name-badge.right {
+  background-color: #fbbf24; /* Yellow */
+}
+
+.dialogue-text {
+  color: #000;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 0;
+  margin-top: 8px;
+}
+
+.dialogue-next-indicator {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  color: #000;
+  animation: dialogue-bounce 1s infinite;
+  display: none;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.dialogue-next-indicator.visible {
+  display: block;
+}
+
+@keyframes dialogue-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25%); }
+}

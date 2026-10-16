@@ -1,0 +1,171 @@
+/* src/dialogue.css */
+/* Visual Novel Dialogue Overlay */
+.dialogue-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.4);
+  background-image: radial-gradient(#000 15%, transparent 16%), radial-gradient(#000 15%, transparent 16%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  font-family: 'Comic Neue', cursive;
+}
+
+.dialogue-overlay.visible {
+  opacity: 1;
+}
+
+.dialogue-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #ff3b30;
+  border: 4px solid #000;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Bangers', cursive;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #fff;
+  transition: all 0.2s ease;
+  z-index: 10000;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.dialogue-skip-btn:hover {
+  background: #ff453a;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.dialogue-avatars {
+  position: absolute;
+  bottom: 140px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15%;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.dialogue-avatar {
+  width: 220px;
+  height: 320px;
+  background: #fff;
+  border: 4px solid #000;
+  border-bottom: none;
+  opacity: 0.5;
+  transform: scale(0.95);
+  transform-origin: bottom center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 20px;
+  font-weight: bold;
+  overflow: hidden;
+  box-shadow: 8px 0 0 -4px #000, -8px 0 0 -4px #000;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.dialogue-avatar.active {
+  opacity: 1;
+  transform: scale(1.05);
+  z-index: 10;
+  box-shadow: 12px 0 0 -4px #000, -12px 0 0 -4px #000;
+}
+
+.dialogue-box-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 40px;
+  z-index: 10000;
+}
+
+.dialogue-box {
+  width: 80%;
+  max-width: 800px;
+  background: #fff;
+  border: 4px solid #000;
+  padding: 32px 40px;
+  box-shadow: 8px 8px 0px 0px #000;
+  position: relative;
+  min-height: 140px;
+  cursor: pointer;
+}
+
+.dialogue-box::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 24px 24px 0;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+  z-index: 0;
+}
+
+.dialogue-box::before {
+  content: '';
+  position: absolute;
+  bottom: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 18px 18px 0;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  z-index: 1;
+}
+
+.dialogue-name-badge {
+  position: absolute;
+  top: -24px;
+  left: 40px;
+  background: #FFD700;
+  color: #000;
+  border: 4px solid #000;
+  padding: 6px 20px;
+  font-family: 'Bangers', cursive;
+  font-size: 24px;
+  letter-spacing: 2px;
+  box-shadow: 4px 4px 0px 0px #000;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  transform: rotate(-3deg);
+}
+
+.dialogue-name-badge.right {
+  left: auto;
+  right: 40px;
+  background: #00e5ff;
+  transform: rotate(3deg);
+}
+
+.dialogue-text {
+  color: #000;
+  font-size: 24px;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 700;
+  min-height: 64px;
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Fredoka", cursive, sans-serif;
+  --font-display: "Bangers", "Luckiest Guy", cursive, sans-serif;
+  --font-comic: "Bangers", "Luckiest Guy", cursive, sans-serif;
+  --font-caps: "Bebas Neue", "Bangers", cursive, sans-serif;
+  --font-body: "Comic Neue", cursive, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FEF9C3;
+  color: #121212;
+  /* Ben-Day Halftone Dot Pattern */
+  background-image: radial-gradient(#000000 12%, transparent 13%), radial-gradient(#000000 12%, transparent 13%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  background-attachment: fixed;
+}
+
+/* Comic Utility Classes */
+.font-comic {
+  font-family: var(--font-comic);
+  letter-spacing: 0.05em;
+}
+
+.font-caps {
+  font-family: var(--font-caps);
+  letter-spacing: 0.08em;
+}
+
+.comic-border {
+  border: 3.5px solid #000000;
+}
+
+.comic-border-lg {
+  border: 5px solid #000000;
+}
+
+.comic-shadow {
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+.comic-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+
+.comic-shadow-sm {
+  box-shadow: 3px 3px 0px 0px #000000;
+}
+
+.comic-shadow-yellow {
+  box-shadow: 6px 6px 0px 0px #FFE600, 6px 6px 0px 3.5px #000000;
+}
+
+.comic-shadow-cyan {
+  box-shadow: 6px 6px 0px 0px #00E5FF, 6px 6px 0px 3.5px #000000;
+}
+
+.comic-button {
+  border: 3.5px solid #000000;
+  box-shadow: 4px 4px 0px 0px #000000;
+  transition: all 0.15s ease-in-out;
+}
+
+.comic-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+.comic-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+/* Comic Text Stroke Effects */
+.comic-text-stroke {
+  -webkit-text-stroke: 1.5px #000000;
+}
+
+.comic-text-stroke-lg {
+  -webkit-text-stroke: 2.5px #000000;
+}
+
+/* Speech Bubble Tail */
+.speech-bubble {
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 28px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 16px 16px 0 0;
+  border-color: #ffffff transparent transparent transparent;
+  filter: drop-shadow(0px 3.5px 0px #000);
+}
+
+.speech-bubble-left::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 24px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 12px 16px 12px 0;
+  border-color: transparent #ffffff transparent transparent;
+  filter: drop-shadow(-3.5px 0px 0px #000);
+}
+
+/* Halftone Overlay Backgrounds */
+.bg-halftone-yellow {
+  background-color: #FEF08A;
+  background-image: radial-gradient(#CA8A04 20%, transparent 20%);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-cyan {
+  background-color: #A5F3FC;
+  background-image: radial-gradient(#0284C7 20%, transparent 20%);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-pink {
+  background-color: #FBCFE8;
+  background-image: radial-gradient(#DB2777 20%, transparent 20%);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-white {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#E5E7EB 25%, transparent 25%);
+  background-size: 14px 14px;
+}
+
+/* Scrollbar Comic Style */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #FFFBEB;
+  border-left: 2px solid #000000;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #000000;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+

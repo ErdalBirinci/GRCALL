@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", cursive, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bangers", cursive;
+}
+
+body {
+  background-color: #fef08a; /* Bright yellow */
+  background-image: radial-gradient(#fbbf24 20%, transparent 20%), radial-gradient(#fbbf24 20%, transparent 20%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  font-family: var(--font-sans);
+}
+
+/* Comic UI Components */
+.comic-panel {
+  background: white;
+  border: 4px solid black;
+  box-shadow: 8px 8px 0px black;
+  border-radius: 4px;
+}
+
+.comic-panel-header {
+  border-bottom: 4px solid black;
+  background: #fcd34d;
+}
+
+.comic-button {
+  background: white;
+  border: 3px solid black;
+  box-shadow: 4px 4px 0px black;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  transition: all 0.1s;
+  text-transform: uppercase;
+}
+
+.comic-button:active {
+  box-shadow: 0px 0px 0px black;
+  transform: translate(4px, 4px);
+}
+
+.comic-button-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.comic-button-danger {
+  background: #ef4444;
+  color: white;
+}
+
+.comic-heading {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-shadow: 2px 2px 0px black;
+  color: white;
+}
+.comic-heading-dark {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: black;
+}
+
+/* Network Graph Visual States - Comic Style */
+.node-healthy {
+  fill: #ffffff;
+  stroke: #000;
+}
+
+.node-infected {
+  fill: #ef4444;
+  stroke: #000;
+}
+
+.node-isolated {
+  fill: #94a3b8;
+  stroke: #000;
+  stroke-dasharray: 4;
+}
+
+.edge-active {
+  stroke: #000;
+  stroke-width: 3px;
+}
+
+.edge-compromised {
+  stroke: #ef4444;
+  stroke-width: 4px;
+  stroke-dasharray: 8 4;
+}
+
+.edge-cut {
+  stroke: #94a3b8;
+  stroke-dasharray: 4 4;
+  opacity: 0.4;
+  stroke-width: 2px;
+}
+
+.node-critical-glow {
+  filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 1));
+}
+

@@ -1,0 +1,494 @@
+[
+  {
+    "id": "int_1",
+    "employeeName": "Sarah Jenkins",
+    "role": "HR Manager",
+    "correctSeverity": "majorNC",
+    "correctClause": "5.15",
+    "nodes": {
+      "start": {
+        "text": "Hi, welcome to HR. We take confidentiality very seriously here. What can I help you with?",
+        "options": [
+          {
+            "text": "Can you explain the offboarding process?",
+            "nextId": "offboarding"
+          },
+          {
+            "text": "How do you handle background checks?",
+            "nextId": "background"
+          }
+        ]
+      },
+      "offboarding": {
+        "text": "When someone leaves, we send an email to IT to disable their accounts.",
+        "options": [
+          {
+            "text": "Do you verify the accounts are actually disabled?",
+            "nextId": "offboarding_probe"
+          },
+          {
+            "text": "That sounds sufficient.",
+            "action": "conformity",
+            "nextId": "end"
+          }
+        ]
+      },
+      "offboarding_probe": {
+        "text": "(Sweats slightly) Well, sometimes IT is busy. I actually noticed a fired employee still had Slack access a month later...",
+        "options": [
+          {
+            "text": "Raise Major NC: Access not revoked upon termination",
+            "action": "majorNC",
+            "nextId": "end"
+          },
+          { "text": "Raise Minor NC", "action": "minorNC", "nextId": "end" }
+        ]
+      },
+      "background": {
+        "text": "We do standard criminal checks for everyone upon hiring.",
+        "options": [
+          {
+            "text": "Do you repeat them periodically?",
+            "nextId": "background_probe"
+          },
+          {
+            "text": "Mark as Conformity",
+            "action": "conformity",
+            "nextId": "end"
+          }
+        ]
+      },
+      "background_probe": {
+        "text": "No, just at hiring. Should we?",
+        "options": [
+          {
+            "text": "Raise Minor NC: No ongoing screening",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Thank you for your time.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_2",
+    "employeeName": "Marcus Thorne",
+    "role": "CISO",
+    "correctSeverity": "majorNC",
+    "correctClause": "5.1",
+    "nodes": {
+      "start": {
+        "text": "Welcome. I've been looking forward to this audit. Our ISMS is rock solid.",
+        "options": [
+          {
+            "text": "How is management review conducted?",
+            "nextId": "mgmt_review"
+          },
+          { "text": "Show me your risk treatment plan.", "nextId": "rtp" }
+        ]
+      },
+      "mgmt_review": {
+        "text": "We meet annually. The CEO is always there.",
+        "options": [
+          {
+            "text": "Can I see the minutes from the last meeting?",
+            "nextId": "mgmt_minutes"
+          }
+        ]
+      },
+      "mgmt_minutes": {
+        "text": "Ah... we don't take formal minutes. We just discuss it over lunch.",
+        "options": [
+          {
+            "text": "Raise Major NC: No documented information of management reviews",
+            "action": "majorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "rtp": {
+        "text": "Here is the spreadsheet. We've accepted some high risks due to budget.",
+        "options": [
+          {
+            "text": "Who approved these risk acceptances?",
+            "nextId": "rtp_probe"
+          }
+        ]
+      },
+      "rtp_probe": {
+        "text": "I did. The CEO doesn't understand the technical details anyway.",
+        "options": [
+          {
+            "text": "Raise Major NC: Risk owner did not approve",
+            "action": "majorNC",
+            "nextId": "end"
+          },
+          { "text": "Raise Minor NC", "action": "minorNC", "nextId": "end" }
+        ]
+      },
+      "end": {
+        "text": "We'll get that fixed right away.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_3",
+    "employeeName": "Elena Rostova",
+    "role": "Lead Developer",
+    "correctSeverity": "majorNC",
+    "correctClause": "5.15",
+    "nodes": {
+      "start": {
+        "text": "Make it quick, we're pushing to production in an hour.",
+        "options": [
+          {
+            "text": "How do you manage source code access?",
+            "nextId": "source_code"
+          },
+          {
+            "text": "Tell me about your secure coding training.",
+            "nextId": "training"
+          }
+        ]
+      },
+      "source_code": {
+        "text": "Everyone in engineering has full admin access to the GitHub org. It's faster that way.",
+        "options": [
+          { "text": "What about contractors?", "nextId": "source_contractors" }
+        ]
+      },
+      "source_contractors": {
+        "text": "Yeah, them too. We trust our guys.",
+        "options": [
+          {
+            "text": "Raise Major NC: Lack of access control / least privilege",
+            "action": "majorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "training": {
+        "text": "We read the OWASP Top 10 once a year.",
+        "options": [
+          {
+            "text": "Do you have evidence of this?",
+            "nextId": "training_evidence"
+          }
+        ]
+      },
+      "training_evidence": {
+        "text": "No, it's just expected. We don't track it.",
+        "options": [
+          {
+            "text": "Raise Minor NC: No evidence of secure coding training",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "I need to get back to my code now.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_4",
+    "employeeName": "David Lin",
+    "role": "IT Helpdesk",
+    "correctSeverity": "minorNC",
+    "correctClause": "5.15",
+    "nodes": {
+      "start": {
+        "text": "Hi. Is my internet connection working for you?",
+        "options": [
+          {
+            "text": "How do you handle password resets?",
+            "nextId": "password"
+          },
+          { "text": "How do you track IT assets?", "nextId": "assets" }
+        ]
+      },
+      "password": {
+        "text": "Users call me, I verify their employee ID, and I reset it.",
+        "options": [
+          {
+            "text": "How do you verify the ID is actually them?",
+            "nextId": "password_verify"
+          }
+        ]
+      },
+      "password_verify": {
+        "text": "I mean, I look up their ID in the system. If they know the ID, it's them.",
+        "options": [
+          {
+            "text": "Raise Minor NC: Weak identity verification for password resets",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "assets": {
+        "text": "We have a Snipe-IT database. Very thorough.",
+        "options": [
+          {
+            "text": "Mark as Conformity",
+            "action": "conformity",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Let me know if you need a new mouse.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_5",
+    "employeeName": "Bob Vance",
+    "role": "Facilities Manager",
+    "correctSeverity": "minorNC",
+    "correctClause": "7.4",
+    "nodes": {
+      "start": {
+        "text": "Need a lightbulb changed?",
+        "options": [
+          { "text": "How do you secure the server room?", "nextId": "server" },
+          {
+            "text": "Who has access to the building after hours?",
+            "nextId": "afterhours"
+          }
+        ]
+      },
+      "server": {
+        "text": "It's got a keycard lock. Only IT and myself can get in.",
+        "options": [
+          { "text": "Can I see the access log?", "nextId": "server_log" }
+        ]
+      },
+      "server_log": {
+        "text": "Sure. Oh... it looks like the log hasn't been recording since last month.",
+        "options": [
+          {
+            "text": "Raise Minor NC: Access logs not maintained",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "afterhours": {
+        "text": "We have a security guard. He checks badges.",
+        "options": [
+          {
+            "text": "Mark as Conformity",
+            "action": "conformity",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "See you around.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_6",
+    "employeeName": "Chloe Adams",
+    "role": "Sales Director",
+    "correctSeverity": "majorNC",
+    "correctClause": "5.10",
+    "nodes": {
+      "start": {
+        "text": "I've got a client call in 5. What's up?",
+        "options": [
+          {
+            "text": "How do you share sensitive documents with clients?",
+            "nextId": "sharing"
+          }
+        ]
+      },
+      "sharing": {
+        "text": "We just email them. If it's too big, I use my personal Dropbox.",
+        "options": [
+          {
+            "text": "Is personal Dropbox approved by IT?",
+            "nextId": "sharing_probe"
+          }
+        ]
+      },
+      "sharing_probe": {
+        "text": "No, but IT's tools are too slow. Sales has to move fast to close deals.",
+        "options": [
+          {
+            "text": "Raise Major NC: Use of unapproved Shadow IT for sensitive data",
+            "action": "majorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Gotta go, closing a deal!",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_7",
+    "employeeName": "Anita Desai",
+    "role": "Data Protection Officer",
+    "correctSeverity": "conformity",
+    "correctClause": "4.1",
+    "nodes": {
+      "start": {
+        "text": "Welcome. I oversee our GDPR and privacy compliance.",
+        "options": [
+          {
+            "text": "How do you handle data subject access requests (DSARs)?",
+            "nextId": "dsar"
+          }
+        ]
+      },
+      "dsar": {
+        "text": "We have a portal. Requests are logged, verified, and fulfilled within 30 days.",
+        "options": [
+          { "text": "Can you show me the log?", "nextId": "dsar_log" }
+        ]
+      },
+      "dsar_log": {
+        "text": "Yes, here. All 15 requests this year were completed on time.",
+        "options": [
+          {
+            "text": "Mark as Conformity",
+            "action": "conformity",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Privacy is paramount.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_8",
+    "employeeName": "Tom Baker",
+    "role": "Junior Developer",
+    "correctSeverity": "majorNC",
+    "correctClause": "8.24",
+    "nodes": {
+      "start": {
+        "text": "Uh, hi. Am I in trouble?",
+        "options": [
+          {
+            "text": "No. Just wondering how you handle API keys.",
+            "nextId": "apikeys"
+          }
+        ]
+      },
+      "apikeys": {
+        "text": "We use AWS Secrets Manager. But sometimes for local testing I hardcode them in a `.env` file.",
+        "options": [
+          {
+            "text": "Do you ever commit the .env file to Git?",
+            "nextId": "apikeys_probe"
+          }
+        ]
+      },
+      "apikeys_probe": {
+        "text": "(Turns pale) ...I think I might have pushed it to the public repo yesterday by accident.",
+        "options": [
+          {
+            "text": "Raise Major NC: Sensitive secrets exposed in source code",
+            "action": "majorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "I'm going to go delete that repo now...",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_9",
+    "employeeName": "Frank Castle",
+    "role": "External Contractor",
+    "correctSeverity": "minorNC",
+    "correctClause": "6.2",
+    "nodes": {
+      "start": {
+        "text": "I just work here on Tuesdays.",
+        "options": [
+          {
+            "text": "Did you sign a Non-Disclosure Agreement?",
+            "nextId": "nda"
+          }
+        ]
+      },
+      "nda": {
+        "text": "NDA? No, my agency just sent me over.",
+        "options": [
+          {
+            "text": "Raise Minor NC: Contractor lacks confidentiality agreement",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Talk to my boss.",
+        "options": []
+      }
+    }
+  },
+  {
+    "id": "int_10",
+    "employeeName": "Lisa Ray",
+    "role": "Marketing Executive",
+    "correctSeverity": "minorNC",
+    "correctClause": "5.15",
+    "nodes": {
+      "start": {
+        "text": "Hello! Check out our new branding.",
+        "options": [
+          {
+            "text": "How do you manage social media accounts?",
+            "nextId": "social"
+          }
+        ]
+      },
+      "social": {
+        "text": "We share the Twitter password among the 5 people on the team.",
+        "options": [
+          {
+            "text": "Do you use multi-factor authentication (MFA)?",
+            "nextId": "social_probe"
+          }
+        ]
+      },
+      "social_probe": {
+        "text": "No, it's too annoying to text the code to someone else every time we log in.",
+        "options": [
+          {
+            "text": "Raise Minor NC: Lack of MFA and shared accounts",
+            "action": "minorNC",
+            "nextId": "end"
+          }
+        ]
+      },
+      "end": {
+        "text": "Got a tweet to post, bye!",
+        "options": []
+      }
+    }
+  }
+]

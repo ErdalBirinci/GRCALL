@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Comic Neue", cursive, sans-serif;
+  --font-display: "Bangers", cursive, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    color: #000;
+    background-color: #fef08a !important; /* Comic yellow background */
+    background-image: radial-gradient(#fbbf24 2.5px, transparent 2.5px) !important;
+    background-size: 20px 20px !important;
+  }
+
+  /* Make headings use Bangers */
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display) !important;
+    letter-spacing: 0.05em !important;
+    font-weight: normal !important;
+    text-transform: uppercase !important;
+    text-shadow: 2px 2px 0px #000;
+    color: #fff;
+  }
+  
+  /* For darker text headers, give them a different shadow */
+  .text-slate-800.font-display, .text-slate-900.font-display, 
+  h1.text-slate-800, h2.text-slate-800, h3.text-slate-800,
+  h1.text-slate-900, h2.text-slate-900, h3.text-slate-900 {
+    color: #000 !important;
+    text-shadow: 2px 2px 0px #fff, -1px -1px 0px #fff, 1px -1px 0px #fff, -1px 1px 0px #fff, 1px 1px 0px #fff;
+  }
+
+  /* Make sure header doesn't get messed up if it uses bg-white */
+  header {
+    border-bottom: 4px solid #000 !important;
+    background-color: #ef4444 !important; /* Red header */
+    color: #fff !important;
+  }
+  
+  header h1, header h2, header span, header div {
+    color: #fff !important;
+  }
+  
+  header h1 {
+    text-shadow: 2px 2px 0px #000 !important;
+  }
+
+  aside {
+    border-right: 4px solid #000 !important;
+    background-color: #3b82f6 !important; /* Bright blue sidebar */
+  }
+  
+  aside a, aside button, aside div, aside span {
+    color: #fff !important;
+  }
+  
+  aside .hover\:bg-slate-800\/50:hover {
+    background-color: #2563eb !important;
+  }
+  
+  aside .bg-slate-800\/50 {
+    background-color: #1e3a8a !important; /* Active item */
+    border: 2px solid #000 !important;
+    box-shadow: 2px 2px 0px 0px #000 !important;
+  }
+
+  /* Target main cards and containers safely */
+  main > div > div > div.bg-white,
+  main > div > div > div.bg-white\/80,
+  main > div > div.bg-white,
+  main > div > div.bg-white\/80,
+  .bg-white.border {
+    border: 3px solid #000 !important;
+    box-shadow: 6px 6px 0px 0px #000 !important;
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    opacity: 1 !important;
+  }
+
+  /* Buttons - more targeted */
+  button {
+    border: 3px solid #000 !important;
+    box-shadow: 4px 4px 0px 0px #000 !important;
+    border-radius: 6px !important;
+    font-family: var(--font-display) !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+    font-size: 1.1em !important;
+  }
+  
+  button:active {
+    box-shadow: 0px 0px 0px 0px #000 !important;
+    transform: translate(4px, 4px) !important;
+  }
+
+  /* Inputs */
+  input, select, textarea {
+    border: 3px solid #000 !important;
+    box-shadow: 3px 3px 0px 0px #000 !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+  }
+  
+  input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: 0px 0px 0px 0px #000 !important;
+    transform: translate(3px, 3px) !important;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 3px solid #000 !important;
+    border-radius: 8px !important;
+    box-shadow: 6px 6px 0px 0px #000 !important;
+    overflow: hidden !important;
+    background-color: #fff !important;
+  }
+  
+  th, td {
+    border-bottom: 2px solid #000 !important;
+    border-right: 2px solid #000 !important;
+    font-weight: 700 !important;
+    color: #000;
+  }
+  
+  th:last-child, td:last-child {
+    border-right: none !important;
+  }
+  
+  tr:last-child td {
+    border-bottom: none !important;
+  }
+  
+  th {
+    background-color: #93c5fd !important;
+    font-family: var(--font-display) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-size: 1rem !important;
+    color: #000 !important;
+  }
+
+  /* Badges / Pills */
+  .px-2.py-1.rounded-full,
+  .px-2.py-0\.5.rounded-full,
+  .px-3.py-1.rounded-full {
+    border: 2px solid #000 !important;
+    box-shadow: 2px 2px 0px 0px #000 !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+  }
+  
+  /* Reset SVG borders */
+  svg {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  .absolute.inset-0, .absolute.inset-y-0 {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Text readability */
+  .text-white { color: #fff !important; }
+  .text-slate-500 { color: #334155 !important; }
+  .text-slate-400 { color: #475569 !important; }
+  .text-slate-900, .text-slate-800 { color: #0f172a !important; }
+  
+  /* Remove gradient backgrounds that interfere */
+  .bg-gradient-to-br, .bg-gradient-to-b {
+    background: none;
+  }
+
+  /* Make sure icons inside buttons are visible */
+  button svg {
+    stroke-width: 3px !important;
+  }
+  
+  /* Make sure text inside buttons is clearly visible */
+  button.bg-slate-900, button.bg-blue-600, button.bg-indigo-600, button.bg-emerald-600, button.bg-rose-600 {
+    color: #fff !important;
+  }
+  
+  button.bg-white {
+    color: #000 !important;
+  }
+  
+  /* Fun badge colors */
+  .bg-red-100 { background-color: #fca5a5 !important; color: #7f1d1d !important; }
+  .bg-amber-100 { background-color: #fcd34d !important; color: #78350f !important; }
+  .bg-green-100 { background-color: #86efac !important; color: #14532d !important; }
+  .bg-blue-100 { background-color: #93c5fd !important; color: #1e3a8a !important; }
+  .bg-purple-100 { background-color: #d8b4fe !important; color: #581c87 !important; }
+  .bg-rose-100 { background-color: #fda4af !important; color: #881337 !important; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff;
+  border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border: 2px solid #fff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+@layer utilities {
+  /* Halftone dot pattern background */
+  .comic-halftone {
+    background-image: radial-gradient(circle, #000 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+    background-color: transparent;
+  }
+  
+  .comic-halftone-blue {
+    background-image: radial-gradient(circle, #2563eb 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+  }
+  
+  .comic-halftone-red {
+    background-image: radial-gradient(circle, #ef4444 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+  }
+
+  /* Starburst effect for badges */
+  .comic-burst {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    background-color: #fbbf24;
+    border: none !important;
+  }
+  
+  /* Slightly skewed comic panels */
+  .comic-panel-tilt-left {
+    transform: rotate(-1deg);
+    transition: transform 0.2s ease;
+  }
+  .comic-panel-tilt-left:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  
+  .comic-panel-tilt-right {
+    transform: rotate(1deg);
+    transition: transform 0.2s ease;
+  }
+  .comic-panel-tilt-right:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+  
+  /* Speech bubble */
+  .comic-speech {
+    position: relative;
+    border: 3px solid #000;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .comic-speech::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    border-width: 15px 15px 0;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+    display: block;
+    width: 0;
+  }
+  .comic-speech::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 22px;
+    border-width: 12px 12px 0;
+    border-style: solid;
+    border-color: #fff transparent transparent transparent;
+    display: block;
+    width: 0;
+    z-index: 1;
+  }
+  
+  /* Speed lines background */
+  .comic-speed-lines {
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 10px,
+      rgba(0,0,0,0.05) 10px,
+      rgba(0,0,0,0.05) 12px
+    );
+  }
+}
+
+@layer base {
+  /* Enhance hover states for table rows to pop out more like comic panels */
+  tbody tr {
+    transition: all 0.2s ease;
+  }
+  tbody tr:hover {
+    background-color: #fef9c3 !important;
+    transform: scale(1.01) translate(-2px, -2px);
+    box-shadow: 4px 4px 0px 0px #000;
+    z-index: 10;
+    position: relative;
+  }
+  
+  /* Make primary headers pop more */
+  h1, h2, h3 {
+    -webkit-text-stroke: 1px #000; /* Add text outline */
+  }
+  
+  /* Make cards look slightly un-even like hand-drawn panels */
+  .bg-white.border {
+    border-radius: 2px 8px 3px 6px !important;
+  }
+}
+

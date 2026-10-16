@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bangers", cursive, sans-serif;
+
+  --animate-marquee: marquee 45s linear infinite;
+  
+  @keyframes marquee {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+@layer utilities {
+  .game-box {
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0px #111;
+    background-color: #fff;
+  }
+  .game-box-yellow {
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0px #111;
+    background-color: #fef08a;
+  }
+  .game-box-cyan {
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0px #111;
+    background-color: #cffafe;
+  }
+  .game-box-pink {
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0px #111;
+    background-color: #ffe4e6;
+  }
+  .game-box-green {
+    border: 3px solid #111;
+    box-shadow: 4px 4px 0px #111;
+    background-color: #bbf7d0;
+  }
+  .game-button {
+    border: 3px solid #111;
+    box-shadow: 3px 3px 0px #111;
+    transition: all 0.1s ease;
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.05em;
+  }
+  .game-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px #111;
+  }
+  .game-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #111;
+  }
+  .game-title {
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.08em;
+    text-shadow: 2px 2px 0px #111;
+  }
+  .game-title-lg {
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.08em;
+    text-shadow: 3px 3px 0px #111;
+  }
+  .halftone-bg {
+    background-image: radial-gradient(#111 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    background-color: #fef3c7;
+  }
+  .halftone-bg-light {
+    background-image: radial-gradient(#94a3b8 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .speech-bubble {
+    position: relative;
+    background: #ffffff;
+    border: 3px solid #111;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0px #111;
+  }
+  .game-badge {
+    border: 2px solid #111;
+    box-shadow: 2px 2px 0px #111;
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 40 30% 96%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222.2 84% 4.9%;
+    --input: 222.2 84% 4.9%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[#111];
+  }
+  body {
+    @apply bg-[#FFFBEB] text-slate-900 font-sans;
+  }
+}

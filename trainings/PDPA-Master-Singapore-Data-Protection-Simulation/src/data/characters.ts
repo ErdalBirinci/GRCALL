@@ -1,0 +1,60 @@
+import { Character } from '../types';
+
+export const CHARACTERS: Record<string, Character> = {
+  commanderShield: {
+    id: 'commanderShield',
+    name: 'Commander Shield',
+    role: 'Chief Compliance Superhero & PDPA Mentor',
+    avatarBg: 'bg-amber-400',
+    avatarIcon: 'Shield',
+    borderColor: 'border-amber-600',
+  },
+  cyberSentinel: {
+    id: 'cyberSentinel',
+    name: 'Cyber Sentinel',
+    role: 'Autonomous PDPA Compliance Bot',
+    avatarBg: 'bg-cyan-400',
+    avatarIcon: 'Bot',
+    borderColor: 'border-cyan-600',
+  },
+  mayaTan: {
+    id: 'mayaTan',
+    name: 'Maya Tan (You)',
+    role: 'Junior DPO Trainee at Lion City Tech',
+    avatarBg: 'bg-emerald-400',
+    avatarIcon: 'UserCheck',
+    borderColor: 'border-emerald-600',
+  },
+  leakMaster: {
+    id: 'leakMaster',
+    name: 'The Leak Master',
+    role: 'Rogue Data Hoarder & Unsecured Cloud Operator',
+    avatarBg: 'bg-rose-500 text-white',
+    avatarIcon: 'Skull',
+    borderColor: 'border-rose-700',
+  },
+  spamSpectre: {
+    id: 'spamSpectre',
+    name: 'Spam Spectre',
+    role: 'Illegal Telemarketer & DNC Ignorer',
+    avatarBg: 'bg-purple-500 text-white',
+    avatarIcon: 'PhoneOff',
+    borderColor: 'border-purple-800',
+  },
+  phantomExfiltrator: {
+    id: 'phantomExfiltrator',
+    name: 'Phantom Exfiltrator',
+    role: 'Unlawful Cross-Border Data Exporter',
+    avatarBg: 'bg-indigo-600 text-white',
+    avatarIcon: 'Globe',
+    borderColor: 'border-indigo-900',
+  },
+  inspectorLee: {
+    id: 'inspectorLee',
+    name: 'Inspector Lee',
+    role: 'PDPC Singapore Enforcement Director',
+    avatarBg: 'bg-blue-600 text-white',
+    avatarIcon: 'Scale',
+    borderColor: 'border-blue-800',
+  },
+};

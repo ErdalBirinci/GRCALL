@@ -1,0 +1,1335 @@
+[
+  {
+    "name": "Cybersecurity Operations & Threat Defense",
+    "games": [
+      {
+        "title": "Aura: The ATT&CK Navigator",
+        "description": "Navigate the MITRE ATT&CK framework. Understand adversary tactics, techniques, and procedures to strengthen your defense strategies.",
+        "url": "https://aura-the-att-ck-navigator.ai.studio",
+        "tags": [
+          "Cybersecurity",
+          "MITRE ATT&CK",
+          "Threat Intelligence",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "Wazuh Warden",
+        "description": "Master security monitoring and incident response with Wazuh. Defend your network against threats and ensure compliance.",
+        "url": "https://the-wazuh-warden-zero-trust-protocol.ai.studio",
+        "tags": [
+          "SIEM",
+          "Wazuh",
+          "Security",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "Incident Node Defender",
+        "description": "Defend critical nodes from security incidents and attacks in real-time.",
+        "url": "https://incident-node-defender.ai.studio",
+        "tags": [
+          "Security",
+          "Operations",
+          "Incident Response",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "Red vs. Blue: Tactical Scrimmage",
+        "description": "Participate in tactical exercises engaging both offensive and defensive cybersecurity strategies.",
+        "url": "https://red-vs-blue-tactical-scrimmage.ai.studio",
+        "tags": [
+          "Security",
+          "Operations",
+          "Red Team",
+          "Blue Team",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Wazuh Comic Defender Simulation",
+        "description": "Interactive security operations game simulating defense scenarios using Wazuh.",
+        "url": "https://wazuh-comic-defender-simulation.ai.studio",
+        "tags": [
+          "Security",
+          "Operations",
+          "Simulation",
+          "Wazuh",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "MITRE ATT&CK Comic Simulator",
+        "description": "Learn about the MITRE ATT&CK framework and adversarial tactics in this interactive comic simulator.",
+        "url": "https://mitre-att-ck-comic-simulator.ai.studio",
+        "tags": [
+          "MITRE ATT&CK",
+          "Security",
+          "Operations",
+          "Simulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "Cyber Breach Simulator",
+        "description": "Step into the role of a Certified in Risk and Information Systems Control professional. Manage enterprise IT risk and implement effective controls.",
+        "url": "https://cyber-breach-simulator.ai.studio",
+        "tags": [
+          "Risk",
+          "CRISC",
+          "Control",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "violet"
+      },
+      {
+        "title": "SOC It To 'Em",
+        "description": "Navigate the complexities of a SOC 2 audit. Ensure data security, manage controls, address findings, and achieve compliance for your organization.",
+        "url": "https://soc-it-to-em.ai.studio",
+        "tags": [
+          "Audit",
+          "SOC 2",
+          "Compliance",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet"
+      },
+      {
+        "title": "Data Flow Pipeline",
+        "description": "Manage and secure data flow pipelines to ensure data integrity and confidentiality.",
+        "url": "https://data-flow-pipeline.ai.studio",
+        "tags": [
+          "Security",
+          "Data",
+          "Pipeline",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "The Clean Desk",
+        "description": "Learn the importance of maintaining a clean desk to protect sensitive information in the workplace.",
+        "url": "https://the-clean-desk.ai.studio",
+        "tags": [
+          "Security",
+          "Operations",
+          "Privacy",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "RBAC Quest: NIST Defender",
+        "description": "Implement Role-Based Access Control and defend against unauthorized access in this interactive NIST compliance scenario.",
+        "url": "https://rbac-quest-nist-defender.ai.studio",
+        "tags": [
+          "RBAC",
+          "NIST",
+          "Security",
+          "Operations",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "M365 Security Simulator",
+        "description": "Master Microsoft 365 security and compliance features in this interactive simulator.",
+        "url": "https://m365security.ai.studio",
+        "tags": [
+          "M365",
+          "Security",
+          "Operations",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "Patch-22",
+        "description": "Manage security operations and handle incidents within a simulated Microsoft 365 tenant environment. Enhance your cloud defense skills.",
+        "url": "https://patch-22.ai.studio",
+        "tags": [
+          "SecOps",
+          "M365",
+          "Simulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal"
+      },
+      {
+        "title": "PoLP Fiction",
+        "description": "Master Role-Based Access Control and permissions architecture. Assign user rights, group policies, and manage secure functional access efficiently.",
+        "url": "https://polp-fiction.ai.studio",
+        "tags": [
+          "Access Control",
+          "Security",
+          "IAM",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "yellow"
+      },
+      {
+        "title": "Lord of The Pings",
+        "description": "Design and implement a robust Zero Trust Architecture. Continuously authenticate, authorize, and validate every access request in your network.",
+        "url": "https://lord-of-the-pings.ai.studio",
+        "tags": [
+          "Zero Trust",
+          "Cybersecurity",
+          "Architecture",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal"
+      },
+      {
+        "title": "TermiKnowledgy",
+        "description": "Learn the core principles of information security: Confidentiality, Integrity, and Availability. Balance security controls to protect vital assets.",
+        "url": "https://termiknowledgy.ai.studio",
+        "tags": [
+          "Fundamentals",
+          "Security",
+          "CIA Triad",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "red"
+      }
+    ]
+  },
+  {
+    "name": "AI Governance & Data Privacy",
+    "games": [
+      {
+        "title": "Equitas: The Data Auditor",
+        "description": "Audit AI training datasets for bias, ensure fairness, and uphold ethical data practices in your machine learning models.",
+        "url": "https://equitas-the-data-auditor.ai.studio",
+        "tags": [
+          "AI",
+          "Audit",
+          "Ethics",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Core Guard: The Prompt Defender",
+        "description": "Defend your AI systems against adversarial prompt injection attacks and malicious inputs. Secure your LLM applications in this interactive simulator.",
+        "url": "https://coreguard-the-prompt-defender.ai.studio",
+        "tags": [
+          "AI",
+          "Security",
+          "LLM",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Neural Net-Worth",
+        "description": "Navigate the NIST Risk Management Framework for AI. Assess, manage, and mitigate AI risks to build trustworthy and secure systems.",
+        "url": "https://neural-net-worth.ai.studio",
+        "tags": [
+          "AI",
+          "NIST",
+          "Risk Management",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Certif-AI-ed",
+        "description": "Build and manage a compliant Artificial Intelligence Management System (AIMS) from the ground up. Balance innovation with ISO standard requirements.",
+        "url": "https://certif-ai-ed.ai.studio",
+        "tags": [
+          "AI",
+          "ISO Standards",
+          "Simulation",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "orange"
+      },
+      {
+        "title": "L-AI-wful Good",
+        "description": "Navigate the complexities of the revolutionary EU AI Act. Assess AI systems, manage risk categories, and ensure compliance for your AI deployments.",
+        "url": "https://l-ai-wful-good.ai.studio",
+        "tags": [
+          "AI",
+          "EU Regulation",
+          "Strategy",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Digital Guardians: EU AI Act Protocol",
+        "description": "Navigate the complexities of the EU AI Act and manage AI compliance and risk in this interactive protocol simulation.",
+        "url": "https://digital-guardians-eu-ai-act-protocol.ai.studio",
+        "tags": [
+          "EU AI Act",
+          "Compliance",
+          "Security",
+          "AI Governance",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "EU AI Act Compliance & Classification Simulation",
+        "description": "Perform automated risk classification, evaluate high-risk AI use cases, and ensure strict compliance dossiers under the EU AI Act.",
+        "url": "https://eu-ai-act-compliance1.ai.studio",
+        "tags": [
+          "EU AI Act",
+          "Compliance",
+          "AI Governance",
+          "Simulation",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "GDPR Comic Quest",
+        "description": "Learn about GDPR principles and data subject rights in this engaging comic-style adventure.",
+        "url": "https://gdpr-comic-quest.ai.studio",
+        "tags": [
+          "GDPR",
+          "Privacy",
+          "Compliance",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "Golden State Data Guardian",
+        "description": "Navigate the California Consumer Privacy Act (CCPA) and CPRA. Protect consumer data rights and ensure state-level privacy compliance.",
+        "url": "https://golden-state-data-guardian.ai.studio",
+        "tags": [
+          "Privacy",
+          "CCPA",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "DPO-calypse Now",
+        "description": "Master the General Data Protection Regulation requirements. Learn data privacy principles, manage consent, and handle data subject requests.",
+        "url": "https://dpo-calypse-now.ai.studio",
+        "tags": [
+          "Privacy",
+          "GDPR",
+          "Regulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange"
+      },
+      {
+        "title": "ISO 27701 Master - Privacy Training Simulation",
+        "description": "Master the ISO 27701 framework for Privacy Information Management Systems (PIMS) and ensure robust data protection practices.",
+        "url": "https://iso-27701.ai.studio",
+        "tags": [
+          "ISO 27701",
+          "Privacy",
+          "Compliance",
+          "PIMS",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 29151:2026 Privacy Protection Simulator",
+        "description": "Master the ISO/IEC 29151 code of practice for personally identifiable information (PII) protection and control implementation.",
+        "url": "https://iso-29151-2026.ai.studio",
+        "tags": [
+          "ISO 29151",
+          "Privacy",
+          "PII",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "DPDP Act 2023 India - Training Simulation",
+        "description": "Master India's Digital Personal Data Protection (DPDP) Act 2023, data fiduciary obligations, consent managers, and data principal rights.",
+        "url": "https://dpdp-act-2023.ai.studio",
+        "tags": [
+          "DPDP Act",
+          "India",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "PDPL Saudi Arabia Training Simulator",
+        "description": "Master Saudi Arabia's Personal Data Protection Law (PDPL), data controller duties, cross-border transfer requirements, and data subject rights.",
+        "url": "https://pdpl-saudi-arabia.ai.studio",
+        "tags": [
+          "PDPL",
+          "Saudi Arabia",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "PIPEDA Guardian",
+        "description": "Master Canada's Personal Information Protection and Electronic Documents Act (PIPEDA), fair information principles, consent requirements, and privacy breach reporting.",
+        "url": "https://pipeda.ai.studio",
+        "tags": [
+          "PIPEDA",
+          "Canada",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "PDPA Master: Singapore Data Protection Simulation",
+        "description": "Master Singapore's Personal Data Protection Act (PDPA), 11 data protection obligations, DPO duties, mandatory breach notification, and Do Not Call (DNC) registry rules.",
+        "url": "https://pdpa-master-singapore.ai.studio",
+        "tags": [
+          "PDPA",
+          "Singapore",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "LGPD Hero: Brazil Data Protection Quest",
+        "description": "Master Brazil's General Data Protection Law (LGPD), data processing legal bases, rights of data subjects, ANPD compliance, and data protection officer (DPO) duties.",
+        "url": "https://lgpd-hero-brazil-data-protection-quest.ai.studio",
+        "tags": [
+          "LGPD",
+          "Brazil",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "PIPL Compliance Quest",
+        "description": "Master China's Personal Information Protection Law (PIPL), cross-border data transfer security assessments, standardized security contracts, and data subject rights.",
+        "url": "https://pipl-compliance982.ai.studio",
+        "tags": [
+          "PIPL",
+          "China",
+          "Privacy",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "CyberLaw Academy: IT Act & DPDP Mastery",
+        "description": "Master India's Information Technology Act (IT Act) and Digital Personal Data Protection (DPDP) Act compliance, intermediary liabilities, cyber offenses, and data fiduciary obligations.",
+        "url": "https://cyberlaw-academy-it-act-dpdp-mastery.ai.studio",
+        "tags": [
+          "IT Act",
+          "DPDP",
+          "India",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "K-ISMS & ISMS-P Masterclass Simulation",
+        "description": "Master South Korea's Information Security Management System (K-ISMS) and Personal & Information Security Management System (ISMS-P) certification requirements, controls, and audit methodology.",
+        "url": "https://k-isms-isms-p.ai.studio",
+        "tags": [
+          "K-ISMS",
+          "ISMS-P",
+          "South Korea",
+          "Compliance",
+          "Security",
+          "Specialist"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 42001 AIMS",
+        "description": "Navigate the complexities of Artificial Intelligence Management Systems and ISO 42001 compliance.",
+        "url": "https://iso-42001-aims.ai.studio",
+        "tags": [
+          "ISO 42001",
+          "AI",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Nova: The CRA Blueprint",
+        "description": "Navigate the EU Cyber Resilience Act. Implement essential cybersecurity requirements for hardware and software products with digital elements.",
+        "url": "https://nova-the-cra-blueprint.ai.studio",
+        "tags": [
+          "Compliance",
+          "EU CRA",
+          "Cyber Resilience",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      }
+    ]
+  },
+  {
+    "name": "Compliance, Risk & Governance",
+    "games": [
+      {
+        "title": "Boardroom Firewall",
+        "description": "Step into the shoes of a Certified Information Security Manager. Oversee enterprise information security, govern risk, and respond to incidents.",
+        "url": "https://boardroom-firewall.ai.studio",
+        "tags": [
+          "Management",
+          "CISM",
+          "Security",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "red",
+        "badge": "HOT"
+      },
+      {
+        "title": "CloudComply: The GRC Sandbox",
+        "description": "Navigate the complexities of cloud compliance and governance. Build robust frameworks for enterprise security and risk management.",
+        "url": "https://cloudcomply-the-grc-sandboxx.ai.studio",
+        "tags": [
+          "GRC",
+          "Cloud",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal"
+      },
+      {
+        "title": "No Rest for the Compliant",
+        "description": "Step into the shoes of a Certified Information Systems Auditor. Audit IT systems, manage risks, and ensure robust IT governance.",
+        "url": "https://no-rest-for-the-compliant.ai.studio",
+        "tags": [
+          "Audit",
+          "CISA",
+          "Security",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet"
+      },
+      {
+        "title": "Clause for Alarm",
+        "description": "Navigate privacy and compliance protocols with Clause for Alarm.",
+        "url": "https://clause-for-alarm.ai.studio",
+        "tags": [
+          "Privacy",
+          "Compliance",
+          "Policy",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "Cluedit",
+        "description": "Navigate privacy and compliance protocols with Cluedit.",
+        "url": "https://cluedit.ai.studio",
+        "tags": [
+          "Privacy",
+          "Compliance",
+          "Policy",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Nexus: Principled Performance",
+        "description": "Master the principles of governance, risk, and compliance to achieve Principled Performance. Integrate business objectives with ethical conduct.",
+        "url": "https://nexus-principled-performance.ai.studio",
+        "tags": [
+          "GRC",
+          "Performance",
+          "Compliance",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "Sanity Check",
+        "description": "Navigate the complexities of global governance, risk, and compliance. Build robust frameworks and ensure organizational resilience with Sanity Check.",
+        "url": "https://sanity-check.ai.studio",
+        "tags": [
+          "GRC",
+          "Frameworks",
+          "Compliance",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "Master of Risk",
+        "description": "Step into the role of a compliance officer. Navigate complex Governance, Risk, and Compliance scenarios in a dynamic corporate environment.",
+        "url": "https://master-of-risk.ai.studio",
+        "tags": [
+          "Strategy",
+          "Compliance",
+          "Management",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "teal"
+      },
+      {
+        "title": "Terms of In-security",
+        "description": "Develop and enforce comprehensive corporate security policies. Ensure compliance and build a culture of security awareness across the organization.",
+        "url": "https://terms-of-in-securityy.ai.studio",
+        "tags": [
+          "Policy",
+          "Compliance",
+          "Management",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "orange"
+      },
+      {
+        "title": "Red Tape Hospital",
+        "description": "Ensure the protection of sensitive patient health information. Master HIPAA regulations and implement essential security and privacy controls.",
+        "url": "https://red-tape-hospital.ai.studio",
+        "tags": [
+          "Health",
+          "Privacy",
+          "Compliance",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "yellow"
+      },
+      {
+        "title": "Pan-DORA's Box",
+        "description": "Manage digital operational resilience for the financial sector. Comply with DORA requirements, handle incidents, and manage third-party risk.",
+        "url": "https://pan-dora-s-box.ai.studio",
+        "tags": [
+          "DORA",
+          "Resilience",
+          "Finance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "DORA: The Operational Resilience Protocol",
+        "description": "Navigate the Digital Operational Resilience Act (DORA) requirements and ensure financial sector security in this interactive protocol simulation.",
+        "url": "https://dora-the-operational-resilience-protocol.ai.studio",
+        "tags": [
+          "DORA",
+          "Compliance",
+          "Security",
+          "Resilience",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "PCI-DSS: The Compliance Chronicles",
+        "description": "Navigate the complex world of PCI-DSS compliance and secure payment card data in this interactive adventure.",
+        "url": "https://pci-dss-adventure.ai.studio",
+        "tags": [
+          "PCI-DSS",
+          "Compliance",
+          "Security",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "TrustGuard: SOC 2 Mastery",
+        "description": "Master SOC 2 compliance and security principles in this interactive trust service criteria simulation.",
+        "url": "https://trustguard-soc-2-mastery.ai.studio",
+        "tags": [
+          "SOC 2",
+          "Compliance",
+          "Security",
+          "Simulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "FedRAMP Guardian",
+        "description": "Master the Federal Risk and Authorization Management Program (FedRAMP), security controls authorization, continuous monitoring, and cloud service provider compliance.",
+        "url": "https://fedramp.ai.studio",
+        "tags": [
+          "FedRAMP",
+          "Cloud",
+          "Compliance",
+          "Security",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "The AI Shadow-IT Dilemma",
+        "description": "Navigate the challenges of unauthorized AI tool usage, establish governance, and manage shadow IT risks.",
+        "url": "https://the-ai-shadow-it-dilemma.ai.studio",
+        "tags": [
+          "Shadow IT",
+          "AI",
+          "Governance",
+          "Risk",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "Quantitative Risk Analyst: Boardroom Defense",
+        "description": "Perform quantitative risk analysis (FAIR model) and communicate financial loss exposures to defend security budgets in the boardroom.",
+        "url": "https://quantitative-risk-analyst-boardroom-defense.ai.studio",
+        "tags": [
+          "Risk",
+          "Quantitative",
+          "Governance",
+          "Boardroom",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Policy Exception & Business Unit Conflict Management",
+        "description": "Evaluate policy exception requests and resolve conflicts between business unit objectives and enterprise security controls.",
+        "url": "https://policy-exception-business-unit-conflict-managemen.ai.studio",
+        "tags": [
+          "Governance",
+          "Policy",
+          "Risk",
+          "Conflict",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "yellow",
+        "badge": "NEW"
+      },
+      {
+        "title": "TPRM & Third-Party Vendor Risk Assessment",
+        "description": "Assess vendor security posture, mitigate supply chain risks, and manage the third-party risk management lifecycle.",
+        "url": "https://tprm-third-party-vendor-risk-assessment.ai.studio",
+        "tags": [
+          "TPRM",
+          "Vendor",
+          "Risk",
+          "Supply Chain",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "NIS2 Meet You",
+        "description": "Master the NIS2 Directive requirements for essential and important entities. Strengthen your cybersecurity posture and incident reporting.",
+        "url": "https://nis2-meet-you.ai.studio",
+        "tags": [
+          "Cybersecurity",
+          "EU Directive",
+          "Simulation",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "yellow",
+        "badge": "TRENDING"
+      },
+      {
+        "title": "NIS2 Directive Simulation",
+        "description": "Master the NIS2 Directive and strengthen critical infrastructure security in this comprehensive interactive simulation.",
+        "url": "https://nis2-directive-simulation.ai.studio",
+        "tags": [
+          "NIS2",
+          "Compliance",
+          "Security",
+          "Simulation",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "NIS2 Comic Simulator",
+        "description": "An interactive simulation for learning about the NIS2 Directive and its cybersecurity requirements.",
+        "url": "https://nis2-comic-simulator.ai.studio",
+        "tags": [
+          "NIS2",
+          "Compliance",
+          "Security",
+          "Simulation",
+          "Intern",
+          "Junior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "NESA UAE Cybersecurity Training Simulator",
+        "description": "Master the UAE Information Assurance Standards (NESA IAS) to safeguard critical infrastructure and establish national electronic security compliance.",
+        "url": "https://nesa-uae.ai.studio",
+        "tags": [
+          "NESA",
+          "UAE",
+          "Compliance",
+          "Cybersecurity",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      }
+    ]
+  },
+  {
+    "name": "Audit & Information Security Management",
+    "games": [
+      {
+        "title": "Splendid ISO-lation",
+        "description": "Master standard requirements for Information Security Management Systems (ISMS). Protect your enterprise assets and ensure robust security compliance.",
+        "url": "https://splendid-iso-lation.ai.studio",
+        "tags": [
+          "Security",
+          "ISO Standards",
+          "Simulation",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "red"
+      },
+      {
+        "title": "Mission: In-POS-sible",
+        "description": "Secure payment environments. Master the PCI-DSS requirements to protect cardholder data and maintain compliance.",
+        "url": "https://mission-in-pos-sible.ai.studio",
+        "tags": [
+          "Audit",
+          "PCI-DSS",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Prisma: The Attribute Architect",
+        "description": "ISO/IEC 27028 Guidance. Understand and apply security attributes for ISO/IEC 27002 to effectively architect your security controls.",
+        "url": "https://prisma-the-attribute-architect.ai.studio",
+        "tags": [
+          "Audit",
+          "ISO 27028",
+          "Security Controls",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "Katakri Enigma",
+        "description": "Navigate the complexities of the Katakri auditing criteria. Ensure national security compliance and protect classified information in this engaging audit challenge.",
+        "url": "https://katakri-enigma.ai.studio",
+        "tags": [
+          "Audit",
+          "Katakri",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "yellow",
+        "badge": "NEW"
+      },
+      {
+        "title": "Katakri Ops",
+        "description": "Engage in tactical security operations and protect classified information in this Katakri simulation.",
+        "url": "https://katakri-ops.ai.studio",
+        "tags": [
+          "Katakri",
+          "Security",
+          "Operations",
+          "Simulation",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "Crisis Protocol: RTO Zero",
+        "description": "Manage business continuity and disaster recovery. Navigate crises, minimize downtime, and ensure your enterprise achieves its Recovery Time Objectives.",
+        "url": "https://crisis-protocol-rto-zero.ai.studio",
+        "tags": [
+          "Continuity",
+          "Disaster Recovery",
+          "Simulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "orange"
+      },
+      {
+        "title": "Lumina: ISMS Architect",
+        "description": "ISO 27000:2026 Edition. Build and audit an Information Security Management System to protect enterprise assets.",
+        "url": "https://lumina-the-isms-architect.ai.studio",
+        "tags": [
+          "Audit",
+          "ISO 27000",
+          "ISMS",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "AuditReady ISMS",
+        "description": "Step into an ISMS Team simulation. Prepare your organization, manage compliance processes, and ensure readiness for security audits.",
+        "url": "https://auditready-isms.ai.studio",
+        "tags": [
+          "Compliance",
+          "ISMS",
+          "Simulation",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "yellow",
+        "badge": "NEW"
+      },
+      {
+        "title": "Audit Defense & Evidence Gathering",
+        "description": "Master audit defense tactics, evidence collection, and compliance verification in this interactive simulation.",
+        "url": "https://audit-defense-evidence-gathering.ai.studio",
+        "tags": [
+          "Audit",
+          "Evidence",
+          "Compliance",
+          "Defense",
+          "Specialist",
+          "Lead Auditor"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "IRAP & ISM Cyber Assessor Training Simulator",
+        "description": "Master Australia's Information Security Manual (ISM) controls and the Infosec Registered Assessors Program (IRAP) cyber security assessment methodology.",
+        "url": "https://irap-ism.ai.studio",
+        "tags": [
+          "IRAP",
+          "ISM",
+          "Audit",
+          "Assessor",
+          "Specialist",
+          "Lead Auditor"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "IEC 62443: Cyber Guardian Simulation",
+        "description": "Master IEC 62443 standards for Industrial Automation and Control Systems (IACS) cybersecurity, zone and conduit segmentation, security levels, and OT security risk management.",
+        "url": "https://iec-62443.ai.studio",
+        "tags": [
+          "IEC 62443",
+          "OT Security",
+          "ICS/SCADA",
+          "Compliance",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 27001 Chronicles",
+        "description": "Master information security management systems and ISO 27001 compliance in this interactive experience.",
+        "url": "https://iso-27001-chronicles.ai.studio",
+        "tags": [
+          "ISO 27001",
+          "Compliance",
+          "Security",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 27017 & 27018 Master Training Simulation",
+        "description": "Master cloud security and privacy by implementing ISO 27017 and ISO 27018 controls to protect cloud environments and PII.",
+        "url": "https://iso-27017-27018.ai.studio",
+        "tags": [
+          "ISO 27017",
+          "ISO 27018",
+          "Cloud Security",
+          "Privacy",
+          "Compliance",
+          "Manager"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 20000-1 Simulation",
+        "description": "Master the ISO 20000-1 standard for IT Service Management (ITSM) and ensure efficient, high-quality service delivery.",
+        "url": "https://iso-20000-1-simulation.ai.studio",
+        "tags": [
+          "ISO 20000-1",
+          "ITSM",
+          "Operations",
+          "Service Management",
+          "Manager"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      }
+    ]
+  },
+  {
+    "name": "Operational & Sustainability Standards",
+    "games": [
+      {
+        "title": "ISO 37301 Compliance Academy",
+        "description": "Master the ISO 37301 standard for Compliance Management Systems and establish a robust culture of integrity and compliance.",
+        "url": "https://iso-37301.ai.studio",
+        "tags": [
+          "ISO 37301",
+          "Compliance",
+          "Governance",
+          "Ethics",
+          "Operations"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 37001 Illustrated Compliance Masterclass",
+        "description": "Master the ISO 37001 standard for Anti-Bribery Management Systems and establish a culture of integrity, transparency, and compliance.",
+        "url": "https://iso-37001.ai.studio",
+        "tags": [
+          "ISO 37001",
+          "Compliance",
+          "Anti-Bribery",
+          "Ethics",
+          "Governance"
+        ],
+        "colorTheme": "orange",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 31000 Risk Academy",
+        "description": "Master the ISO 31000 standard for Risk Management and establish a robust framework for organizational risk.",
+        "url": "https://iso-31000.ai.studio",
+        "tags": [
+          "ISO 31000",
+          "Risk Management",
+          "Governance",
+          "Operations"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 30415 Storybook Academy",
+        "description": "Master the ISO 30415 standard for Diversity and Inclusion (D&I) to foster a more inclusive and equitable workplace.",
+        "url": "https://iso-30415.ai.studio",
+        "tags": [
+          "ISO 30415",
+          "Diversity",
+          "Inclusion",
+          "HR",
+          "Sustainability"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 45001 OH&S Master Simulator",
+        "description": "Master the ISO 45001 standard for Occupational Health and Safety (OH&S) Management Systems and ensure a safe, healthy workplace.",
+        "url": "https://iso-45001.ai.studio",
+        "tags": [
+          "ISO 45001",
+          "OH&S",
+          "Health & Safety",
+          "Operations",
+          "Manager"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 14064 Training Simulator",
+        "description": "Master the ISO 14064 standard for Greenhouse Gas (GHG) Accounting and Verification, and implement robust carbon footprint management.",
+        "url": "https://iso-14064.ai.studio",
+        "tags": [
+          "ISO 14064",
+          "GHG Accounting",
+          "Carbon Footprint",
+          "Sustainability",
+          "Operations"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 26001 Academy",
+        "description": "Master the ISO 26000/26001 guidelines for Social Responsibility (SR) and ensure ethical, sustainable, and responsible business practices.",
+        "url": "https://iso-26001.ai.studio",
+        "tags": [
+          "ISO 26001",
+          "Social Responsibility",
+          "Ethics",
+          "Sustainability",
+          "Operations"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 14001 Academy",
+        "description": "Master the ISO 14001 standard for Environmental Management Systems (EMS) and ensure sustainable business operations.",
+        "url": "https://iso-14001.ai.studio",
+        "tags": [
+          "ISO 14001",
+          "EMS",
+          "Environment",
+          "Sustainability",
+          "Operations"
+        ],
+        "colorTheme": "teal",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 55001 Simulation Academy",
+        "description": "Master the ISO 55001 standard for Asset Management Systems and ensure optimal lifecycle management of physical and digital assets.",
+        "url": "https://iso-55001.ai.studio",
+        "tags": [
+          "ISO 55001",
+          "Asset Management",
+          "Lifecycle",
+          "Operations",
+          "Manager"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 22301 Resilience Heroes Training Simulation",
+        "description": "Master the ISO 22301 standard for Business Continuity Management Systems (BCMS) and ensure organizational resilience.",
+        "url": "https://iso-22301.ai.studio",
+        "tags": [
+          "ISO 22301",
+          "BCMS",
+          "Resilience",
+          "Business Continuity",
+          "Manager"
+        ],
+        "colorTheme": "yellow",
+        "badge": "NEW"
+      },
+      {
+        "title": "ISO 9001 Quality Mastery Simulation",
+        "description": "Master the ISO 9001 standard for Quality Management Systems (QMS) and ensure continuous quality improvement.",
+        "url": "https://iso-9001.ai.studio",
+        "tags": [
+          "ISO 9001",
+          "Quality",
+          "QMS",
+          "Compliance",
+          "Operations",
+          "Manager"
+        ],
+        "colorTheme": "yellow",
+        "badge": "NEW"
+      }
+    ]
+  },
+  {
+    "name": "Executive Scenarios & Certifications",
+    "games": [
+      {
+        "title": "The CEO's Urgent Audio Request",
+        "description": "Identify and thwart sophisticated voice cloning and deepfake social engineering attacks targeting executives.",
+        "url": "https://the-ceo-s-urgent-audio-request.ai.studio",
+        "tags": [
+          "Social Engineering",
+          "Deepfake",
+          "Phishing",
+          "Security Awareness",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "Incident Response & Regulatory Notification",
+        "description": "Navigate high-stakes security incidents while managing statutory regulatory notification timelines and stakeholder communications.",
+        "url": "https://incident-response.ai.studio",
+        "tags": [
+          "Incident Response",
+          "Regulatory",
+          "Security",
+          "Operations",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      },
+      {
+        "title": "Cyber Playbook",
+        "description": "Develop and execute security playbooks for incident response and security operations.",
+        "url": "https://cyber-playbook.ai.studio",
+        "tags": [
+          "Security",
+          "Operations",
+          "Playbook",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "blue",
+        "badge": "NEW"
+      },
+      {
+        "title": "Microsoft SC-900 Simulator",
+        "description": "Master Microsoft Security, Compliance, and Identity fundamentals in this interactive SC-900 certification simulator.",
+        "url": "https://microsoft-sc-900-simulator.ai.studio",
+        "tags": [
+          "Microsoft",
+          "SC-900",
+          "Security",
+          "Certification",
+          "Specialist",
+          "Senior"
+        ],
+        "colorTheme": "violet",
+        "badge": "NEW"
+      },
+      {
+        "title": "The CISSP Chronicles",
+        "description": "Test your knowledge across the 8 domains of information security in this comprehensive CISSP preparation game.",
+        "url": "https://the-cissp-chronicles.ai.studio",
+        "tags": [
+          "CISSP",
+          "Certification",
+          "Security",
+          "Manager",
+          "Lead Auditor"
+        ],
+        "colorTheme": "red",
+        "badge": "NEW"
+      }
+    ]
+  },
+  {
+    "name": "To Be A ...?",
+    "url": "https://endless-career-simulator.ai.studio",
+    "games": []
+  },
+  {
+    "name": "ISO 21434 Academy",
+    "url": "https://iso-21434.ai.studio",
+    "games": []
+  }
+]

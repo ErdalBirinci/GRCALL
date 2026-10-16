@@ -1,0 +1,58 @@
+import { Character, CharacterId } from '../types';
+
+export const CHARACTERS: Record<CharacterId, Character> = {
+  maya: {
+    id: 'maya',
+    name: 'Captain Cloud (Commander Maya)',
+    role: 'Lead Cloud Security Architect & ISO 27017 Expert',
+    avatarBg: 'bg-cyan-500',
+    avatarIcon: '⚡',
+    quote: 'Cloud security isn’t about building walls around servers—it’s about defining strict roles, isolating hypervisors, and governing shared responsibilities!',
+    accentColor: 'cyan',
+  },
+  lex: {
+    id: 'lex',
+    name: 'Aegis (Data Guardian Lex)',
+    role: 'Chief Privacy Officer & ISO 27018 Specialist',
+    avatarBg: 'bg-emerald-500',
+    avatarIcon: '🛡️',
+    quote: 'PII is human trust in digital form. ISO 27018 ensures public cloud providers process personal data ONLY on customer instruction—no stealth marketing allowed!',
+    accentColor: 'emerald',
+  },
+  byte: {
+    id: 'byte',
+    name: 'Byte-Z (Rookie SecOps Lead)',
+    role: 'Cloud Security Apprentice at Apex Cloud Corp',
+    avatarBg: 'bg-amber-400',
+    avatarIcon: '🚀',
+    quote: 'I used to think uploading a VM meant the cloud provider handles everything... boy, was I wrong! Help me master ISO 27017 and 27018!',
+    accentColor: 'amber',
+  },
+  sam: {
+    id: 'sam',
+    name: 'Subpoena Sam (Legal & Compliance Counsel)',
+    role: 'Corporate Legal Advisor & Regulatory Strategist',
+    avatarBg: 'bg-purple-500',
+    avatarIcon: '⚖️',
+    quote: 'When law enforcement serves a data request or a sub-processor fails, ISO 27018 A.4 and A.7 are your legal armor!',
+    accentColor: 'purple',
+  },
+  dr_mal: {
+    id: 'dr_mal',
+    name: 'Dr. Mal-Tenancy (Rogue Shadow Cloud Risk)',
+    role: 'Representation of Misconfigurations, Leaks & Compliance Pitfalls',
+    avatarBg: 'bg-rose-500',
+    avatarIcon: '👾',
+    quote: 'Heh! Shared responsibility? I love it when customers assume the CSP backs up their un-encrypted PII logs!',
+    accentColor: 'rose',
+  },
+  auditor: {
+    id: 'auditor',
+    name: 'Auditor Alpha (Senior ISO Evaluator)',
+    role: 'Lead Accredited Certification Assessor',
+    avatarBg: 'bg-blue-600',
+    avatarIcon: '🔍',
+    quote: 'Show me the evidence! Independent audit reports, sub-processor notifications, and documented deletion proofs or NO ISO badge!',
+    accentColor: 'blue',
+  },
+};

@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Inter", cursive, sans-serif;
+  --font-heading: "Bangers", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-comic: "Comic Neue", cursive, sans-serif;
+  --font-bangers: "Bangers", cursive, sans-serif;
+  --font-marker: "Permanent Marker", cursive, sans-serif;
+}
+
+body {
+  font-family: var(--font-comic);
+  background-color: #fef08a; /* Yellow comic canvas background */
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333333%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 50s linear infinite;
+  width: max-content;
+}
+
+/* Comic Ben-Day Dots Pattern */
+.comic-dots-bg {
+  background-color: #fef9c3;
+  background-image: radial-gradient(#f59e0b 20%, transparent 20%), radial-gradient(#f59e0b 20%, transparent 20%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.comic-dots-blue {
+  background-color: #e0f2fe;
+  background-image: radial-gradient(#38bdf8 20%, transparent 20%), radial-gradient(#38bdf8 20%, transparent 20%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.comic-dots-dark {
+  background-color: #1e293b;
+  background-image: radial-gradient(#475569 25%, transparent 25%), radial-gradient(#475569 25%, transparent 25%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+.comic-dots-red {
+  background-color: #ffe4e6;
+  background-image: radial-gradient(#f43f5e 20%, transparent 20%), radial-gradient(#f43f5e 20%, transparent 20%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Comic Panel Containers */
+.comic-panel {
+  border: 4px solid #000000;
+  background-color: #ffffff;
+  box-shadow: 6px 6px 0px 0px #000000;
+  border-radius: 12px;
+}
+
+.comic-panel-yellow {
+  border: 4px solid #000000;
+  background-color: #fde047;
+  box-shadow: 6px 6px 0px 0px #000000;
+  border-radius: 12px;
+}
+
+.comic-panel-cyan {
+  border: 4px solid #000000;
+  background-color: #67e8f9;
+  box-shadow: 6px 6px 0px 0px #000000;
+  border-radius: 12px;
+}
+
+.comic-panel-red {
+  border: 4px solid #000000;
+  background-color: #f87171;
+  box-shadow: 6px 6px 0px 0px #000000;
+  border-radius: 12px;
+}
+
+/* Comic Buttons */
+.comic-btn {
+  font-family: var(--font-bangers);
+  letter-spacing: 0.05em;
+  font-size: 1.25rem;
+  border: 3px solid #000000;
+  background-color: #facc15;
+  color: #000000;
+  box-shadow: 4px 4px 0px 0px #000000;
+  border-radius: 8px;
+  transition: all 0.15s ease-in-out;
+}
+.comic-btn:hover {
+  background-color: #fef08a;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.comic-btn-cyan {
+  font-family: var(--font-bangers);
+  letter-spacing: 0.05em;
+  font-size: 1.25rem;
+  border: 3px solid #000000;
+  background-color: #22d3ee;
+  color: #000000;
+  box-shadow: 4px 4px 0px 0px #000000;
+  border-radius: 8px;
+  transition: all 0.15s ease-in-out;
+}
+.comic-btn-cyan:hover {
+  background-color: #a5f3fc;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+.comic-btn-cyan:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.comic-btn-danger {
+  font-family: var(--font-bangers);
+  letter-spacing: 0.05em;
+  font-size: 1.25rem;
+  border: 3px solid #000000;
+  background-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 4px 4px 0px 0px #000000;
+  border-radius: 8px;
+  transition: all 0.15s ease-in-out;
+}
+.comic-btn-danger:hover {
+  background-color: #f87171;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+.comic-btn-danger:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+/* Comic Speech Bubble */
+.comic-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.comic-bubble-tail-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 30px;
+  border-width: 16px 16px 0 0;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+  display: block;
+  width: 0;
+  z-index: 2;
+}
+
+.comic-bubble-tail-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 28px;
+  border-width: 19px 19px 0 0;
+  border-style: solid;
+  border-color: #000000 transparent transparent transparent;
+  display: block;
+  width: 0;
+  z-index: 1;
+}
+
+/* Narrative Yellow Box (Classic Comic Caption) */
+.comic-caption-box {
+  background-color: #fde047;
+  border: 3px solid #000000;
+  padding: 8px 16px;
+  box-shadow: 4px 4px 0px 0px #000000;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Comic Text Effects */
+.comic-text-stroke {
+  -webkit-text-stroke: 1.5px #000000;
+  text-shadow: 3px 3px 0px #000000;
+}
+
+.comic-title-glow {
+  text-shadow: 3px 3px 0px #000000, -2px -2px 0px #fde047;
+}
+
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  z-index: 10;
+  background-size:
+    100% 2px,
+    3px 100%;
+  pointer-events: none;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

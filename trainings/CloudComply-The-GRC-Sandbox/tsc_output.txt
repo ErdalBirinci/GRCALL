@@ -1,0 +1,2 @@
+src/App.tsx(654,14): error TS1109: Expression expected.
+src/App.tsx(654,25): error TS1109: Expression expected.

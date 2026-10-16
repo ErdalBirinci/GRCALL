@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bangers", cursive, sans-serif;
+  --font-comic: "Comic Neue", cursive, sans-serif;
+  --font-action: "Bangers", cursive, sans-serif;
+  --font-marker: "Permanent Marker", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Comic Book Utility Styles */
+@layer utilities {
+  .comic-box {
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  .comic-box-lg {
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px 0px #000000;
+  }
+  .comic-box-sm {
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px 0px #000000;
+  }
+  .comic-[#48c7b4] {
+    background-color: #48c7b4;
+  }
+  .comic-shadow-yellow {
+    box-shadow: 4px 4px 0px 0px #facc15;
+  }
+  .comic-shadow-red {
+    box-shadow: 4px 4px 0px 0px #ef4444;
+  }
+  
+  /* Halftone comic background pattern */
+  .bg-halftone {
+    background-color: #fffbeb;
+    background-image: radial-gradient(#cbd5e1 20%, transparent 20%), radial-gradient(#e2e8f0 20%, transparent 20%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .bg-halftone-dark {
+    background-color: #1e293b;
+    background-image: radial-gradient(#334155 25%, transparent 25%);
+    background-size: 16px 16px;
+  }
+
+  .bg-halftone-yellow {
+    background-color: #fef08a;
+    background-image: radial-gradient(#fde047 25%, transparent 25%);
+    background-size: 14px 14px;
+  }
+
+  .bg-halftone-cyan {
+    background-color: #cff4fc;
+    background-image: radial-gradient(#a5f3fc 25%, transparent 25%);
+    background-size: 14px 14px;
+  }
+}
+
+/* Speech bubble tail */
+.speech-bubble-tail {
+  position: relative;
+}
+.speech-bubble-tail::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 32px;
+  border-width: 14px 14px 0 0;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+  display: block;
+  width: 0;
+}
+.speech-bubble-tail::before {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 30px;
+  border-width: 17px 17px 0 0;
+  border-style: solid;
+  border-color: #000000 transparent transparent transparent;
+  display: block;
+  width: 0;
+}
+
+/* Comic Starburst Badge */
+.starburst {
+  clip-path: polygon(
+    50% 0%, 65% 12%, 85% 5%, 88% 25%, 100% 35%, 92% 55%, 100% 75%, 82% 82%, 75% 100%, 55% 90%,
+    38% 100%, 25% 85%, 0% 80%, 10% 60%, 0% 40%, 15% 25%, 10% 5%, 32% 12%
+  );
+}

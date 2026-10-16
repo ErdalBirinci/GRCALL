@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-comic {
+    font-family: 'Bangers', cursive, system-ui;
+  }
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Halftone comic background */
+  .bg-halftone {
+    background-image: radial-gradient(#cbd5e1 15%, transparent 16%), radial-gradient(#cbd5e1 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .bg-halftone-yellow {
+    background-image: radial-gradient(#fde047 20%, transparent 21%), radial-gradient(#fde047 20%, transparent 21%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  .bg-halftone-cyan {
+    background-image: radial-gradient(#a5f3fc 20%, transparent 21%), radial-gradient(#a5f3fc 20%, transparent 21%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  /* Comic pop boxes with heavy black borders and hard shadows */
+  .comic-card {
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px 0px #000000;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .comic-card-hover {
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px 0px #000000;
+    transition: all 0.15s ease-in-out;
+  }
+  .comic-card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px 0px #000000;
+  }
+
+  .comic-btn {
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+    transition: all 0.1s ease;
+  }
+  .comic-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px #000000;
+  }
+  .comic-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+
+  .comic-speech-bubble {
+    position: relative;
+    background: #ffffff;
+    border: 3px solid #000000;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  .speech-tail-left::after {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 24px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-right: 16px solid #000000;
+    border-bottom: 10px solid transparent;
+  }
+
+  .speech-tail-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 32px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 16px solid #000000;
+  }
+}
+
+/* Print configuration for Certificate */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+

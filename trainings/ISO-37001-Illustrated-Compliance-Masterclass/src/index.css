@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .story-border {
+    border: 3px solid #1e293b;
+    box-shadow: 4px 4px 0px #1e293b;
+  }
+  
+  .story-border-sm {
+    border: 2px solid #1e293b;
+    box-shadow: 2px 2px 0px #1e293b;
+  }
+
+  .story-button {
+    border: 3px solid #1e293b;
+    box-shadow: 4px 4px 0px #1e293b;
+    transition: all 0.1s ease;
+  }
+
+  .story-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #1e293b;
+  }
+
+  .story-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #1e293b;
+  }
+
+  .speech-bubble {
+    position: relative;
+    background: #ffffff;
+    border: 3px solid #1e293b;
+    border-radius: 1rem;
+    box-shadow: 4px 4px 0px #1e293b;
+  }
+
+  .halftone-bg {
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}

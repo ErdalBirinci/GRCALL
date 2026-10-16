@@ -1,0 +1,228 @@
+/* src/lib/dialogue.css */
+.dialogue-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(253, 246, 227, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+  background-image: radial-gradient(#94a3b8 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.dialogue-overlay.visible {
+  opacity: 1;
+}
+
+.dialogue-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #fde047;
+  border: 3px solid #000;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-family: 'Bangers', cursive;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  z-index: 10000;
+  box-shadow: 4px 4px 0px #000;
+}
+
+.dialogue-skip-btn:hover {
+  background: #fef08a;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+}
+
+.dialogue-skip-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000;
+}
+
+.dialogue-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 10%;
+  pointer-events: none;
+}
+
+.dialogue-avatar {
+  width: 280px;
+  height: 400px;
+  background-color: #fff;
+  border-radius: 12px 12px 0 0;
+  border: 4px solid #000;
+  border-bottom: none;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.5;
+  transform: scale(0.95);
+  margin-bottom: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 5rem;
+  box-shadow: -8px 0px 0px rgba(0,0,0,0.1);
+  filter: drop-shadow(8px 8px 0px rgba(0,0,0,0.5));
+}
+
+.dialogue-avatar.active {
+  opacity: 1;
+  transform: scale(1.05);
+  background-color: #fff;
+  z-index: 10;
+  filter: drop-shadow(12px 12px 0px rgba(0,0,0,0.8));
+}
+
+.dialogue-box-container {
+  position: relative;
+  width: 80%;
+  max-width: 900px;
+  margin-bottom: 48px;
+  z-index: 20;
+}
+
+.dialogue-box {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 16px;
+  padding: 40px 48px;
+  box-shadow: 8px 8px 0px #000;
+  cursor: pointer;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.1s ease;
+  pointer-events: auto;
+  position: relative;
+}
+
+.dialogue-box::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  border-width: 20px 20px 0;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  display: block;
+  width: 0;
+  transition: left 0.3s ease;
+}
+
+.dialogue-box::before {
+  content: '';
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  border-width: 24px 24px 0;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+  display: block;
+  width: 0;
+  margin-left: -4px;
+  transition: left 0.3s ease;
+}
+
+.dialogue-box.left-speaker::after, .dialogue-box.left-speaker::before {
+  left: 20%;
+}
+
+.dialogue-box.right-speaker::after, .dialogue-box.right-speaker::before {
+  left: 80%;
+}
+
+
+.dialogue-box:active {
+  transform: scale(0.995);
+}
+
+.dialogue-name-badge {
+  position: absolute;
+  top: -24px;
+  left: 40px;
+  background: #f44336;
+  color: white;
+  padding: 8px 24px;
+  border-radius: 8px;
+  border: 3px solid #000;
+  font-weight: 700;
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  box-shadow: 4px 4px 0px #000;
+  letter-spacing: 0.05em;
+  transition: background-color 0.4s ease;
+  z-index: 21;
+}
+
+.dialogue-text {
+  color: #000;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+  flex-grow: 1;
+  user-select: none;
+}
+
+.dialogue-next-indicator {
+  align-self: flex-end;
+  margin-top: 24px;
+  color: #000;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.1em;
+  animation: dialogue-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes dialogue-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@media (max-width: 768px) {
+  .dialogue-stage {
+    padding: 0 5%;
+  }
+  .dialogue-avatar {
+    width: 150px;
+    height: 250px;
+    margin-bottom: 150px;
+  }
+  .dialogue-box-container {
+    width: 95%;
+    margin-bottom: 24px;
+  }
+  .dialogue-box {
+    padding: 32px 24px;
+    min-height: 150px;
+  }
+  .dialogue-name-badge {
+    left: 24px;
+    font-size: 1.2rem;
+  }
+  .dialogue-text {
+    font-size: 1.2rem;
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "Audit-Defense-Evidence-Gathering": {
+    "name": "Audit Defense & Evidence Gathering",
+    "description": "An interactive, comic-book style educational audit defense simulation for ISO 27001:2022, SOC 2, and TISAX compliance."
+  },
+  "AuditReady-ISMS": {
+    "name": "ISO 27001 ISMS Generator",
+    "description": "An automated, AI-powered ISMS document generation engine for ISO 27001:2022 compliance."
+  },
+  "Aura-The-ATT-CK-Navigator": {
+    "name": "Aura: The ATT&CK Navigator",
+    "description": "A browser-based cybersecurity game using a bright, educational UI."
+  },
+  "Boardroom-Firewall": {
+    "name": "Boardroom Firewall",
+    "description": "A standalone, web-based serious game for CISM certification training focusing on Governance, Risk Management, Program Management, and Incident Management."
+  },
+  "Certif-AI-ed": {
+    "name": "Certif-AI-ed",
+    "description": "ISO 42001 Yapay Zeka Yönetim Sistemi (AIMS) süreç simülasyonu ve izleme uygulaması."
+  },
+  "Clause-for-Alarm": {
+    "name": "Clause for Alarm",
+    "description": "A browser-based escape room game for GRC professionals where you find policy contradictions."
+  },
+  "CloudComply-The-GRC-Sandbox": {
+    "name": "CloudComply: The GRC Sandbox",
+    "description": "An educational game about Governance, Risk, and Compliance (GRC)."
+  },
+  "Cluedit": {
+    "name": "Cluedit",
+    "description": "A daily digital forensics and audit game for GRC professionals."
+  },
+  "CoreGuard-The-Prompt-Defender": {
+    "name": "CoreGuard: The Prompt Defender",
+    "description": "Defend an enterprise LLM from Prompt Injections and Jailbreaks in this technical puzzle game."
+  },
+  "Crisis-Protocol-RTO-Zero": {
+    "name": "Crisis Protocol: RTO Zero",
+    "description": "A standalone browser-based business continuity and disaster recovery simulation game."
+  },
+  "Cyber-Breach-Simulator": {
+    "name": "Cyber Breach Simulator Schema",
+    "description": "JSON schema and dummy data for the 'Cyber Breach Simulator' GRC serious game."
+  },
+  "Cyber-Playbook": {
+    "name": "Cyber Playbook",
+    "description": "A visual GRC strategy game where users deploy security controls to stop network threats."
+  },
+  "CyberLaw-Academy-IT-Act-DPDP-Mastery": {
+    "name": "CyberLaw Academy: IT Act & DPDP Mastery",
+    "description": "An immersive, illustrated graphic novel styled interactive training simulation covering the Indian IT Act and Digital Personal Data Protection (DPDP) Act with extensive scenarios and quizzes."
+  },
+  "Data-Flow-Pipeline": {
+    "name": "Data Flow Pipeline",
+    "description": "A browser-based visual puzzle game simulating GDPR data mapping for GRC professionals."
+  },
+  "Digital-Guardians-EU-AI-Act-Protocol": {
+    "name": "Digital Guardians: EU AI Act Protocol",
+    "description": "An interactive graphic novel and compliance simulation covering the new EU AI Act."
+  },
+  "DORA-The-Operational-Resilience-Protocol": {
+    "name": "DORA: The Operational Resilience Protocol",
+    "description": "An interactive, comic-book style educational simulation on the EU Digital Operational Resilience Act (DORA)."
+  },
+  "DPDP-Act-2023-India---Training-Simulation": {
+    "name": "DPDP Act 2023 India - Comic Training Simulation",
+    "description": "Interactive 45-minute comic-style training simulation covering India's Digital Personal Data Protection Act 2023 with scenarios, audits, and certification."
+  },
+  "DPO-calypse-Now": {
+    "name": "DPO-calypse Now",
+    "description": "Enterprise-grade GDPR (KVKK) compliance management dashboard with Data Inventory (RoPA) and DSAR tracking features."
+  },
+  "Equitas-The-Data-Auditor": {
+    "name": "Equitas: The Data Auditor",
+    "description": "A standalone, browser-based simulation game where you act as a Lead Data Auditor managing data sprints, balancing PII risks, fairness, and corporate budget."
+  },
+  "EU-AI-Act-Compliance-Classification-Simulation": {
+    "name": "EU AI Act Compliance & Classification Simulation",
+    "description": "An immersive, comic-book style educational simulation navigating the EU AI Act, risk tiers, audits, data governance, conformity assessments, and human oversight."
+  },
+  "FedRAMP-Guardian": {
+    "name": "FedRAMP Guardian: Comic Simulation",
+    "description": "An interactive, comic-book style masterclass training simulation on FedRAMP compliance, authorization paths, NIST SP 800-53 controls, SSP preparation, boundary mapping, 3PAO audits, ConMon, and real-world security decision scenarios."
+  },
+  "GDPR-Comic-Quest": {
+    "name": "GDPR Comic Quest",
+    "description": "An interactive, comic-book style GDPR training simulation."
+  },
+  "Golden-State-Data-Guardian": {
+    "name": "Golden State Data Guardian",
+    "description": "CCPA Simulator: A client-side game where you act as a Data Guardian managing privacy requests and compliance."
+  },
+  "GRCHub-Landing-Page": {
+    "name": "GRCHub Landing Page",
+    "description": "A modern landing page introducing the GRCHub platform, explaining its purpose and benefits for learning Governance, Risk, and Compliance."
+  },
+  "grchub-monorepo": {
+    "name": "",
+    "description": ""
+  },
+  "grchub.eu": {
+    "name": "",
+    "description": ""
+  },
+  "IEC-62443-Cyber-Guardian-Simulation": {
+    "name": "IEC 62443: Cyber Guardian Interactive Simulation",
+    "description": "An interactive 45+ minute graphic story training simulation for IEC 62443 OT/ICS cybersecurity standards with deep scenarios, zone & conduit architect tools, risk calculators, and certification."
+  },
+  "Incident-Node-Defender": {
+    "name": "Incident Node Defender",
+    "description": "Browser-based ransomware spread simulation for GRC professionals."
+  },
+  "Incident-Response-Regulatory-Notification": {
+    "name": "Incident Response & Regulatory Notification",
+    "description": "An interactive, comic-book style educational simulation on incident response and regulatory notification."
+  },
+  "IRAP-ISM-Cyber-Assessor-Training-Simulator": {
+    "name": "IRAP & ISM Cyber Assessor Training Simulator",
+    "description": "Interactive comic-style 45+ minute simulation for Australian ISM & Infosec Registered Assessors Program (IRAP) certification training."
+  },
+  "ISO-14001-Academy": {
+    "name": "ISO 14001 Comic Academy",
+    "description": "An immersive, comic-book style interactive training simulation for mastering ISO 14001 Environmental Management Systems."
+  },
+  "ISO-14064-Training-Simulator": {
+    "name": "ISO 14064 Training Simulator",
+    "description": "An immersive, storyboard-style comprehensive training simulation for ISO 14064 GHG quantification, reporting, and verification."
+  },
+  "ISO-20000-1-Simulation": {
+    "name": "ISO 20000-1 Comic Simulation",
+    "description": "An interactive comic book style ISO/IEC 20000-1 IT Service Management simulation and certification quest with zero external API dependencies."
+  },
+  "ISO-21434-Academy": {
+    "name": "ISO 21434 Comic Academy",
+    "description": "An immersive, bright comic-book style training simulation for ISO 21434 automotive cybersecurity engineering with interactive TARA scenarios and quizzes."
+  },
+  "ISO-22301-Resilience-Heroes-Training-Simulation": {
+    "name": "ISO 22301 Resilience Heroes: Sim Training Simulation",
+    "description": "An interactive, interactive style 45+ minute ISO 22301 Business Continuity Management System (BCMS) training simulation with scenario episodes, BIA calculator, crisis simulator, and certification exam."
+  },
+  "ISO-26001-Academy": {
+    "name": "ISO 26001 Academy",
+    "description": "An immersive 45-minute interactive simulation training on ISO 26001 social responsibility with extensive scenarios, interactive audits, and certification."
+  },
+  "ISO-27001-Chronicles": {
+    "name": "",
+    "description": ""
+  },
+  "ISO-27017-27018-Master-Training-Simulation": {
+    "name": "ISO 27017 & 27018 Master Training Simulation",
+    "description": "An interactive masterclass and certification simulation covering ISO/IEC 27017 and 27018 cloud security & PII protection standards."
+  },
+  "ISO-27701-Master---Privacy-Training-Simulation": {
+    "name": "ISO 27701 Master - Privacy Comic Training Simulation",
+    "description": "An interactive 45+ minute comic-style training simulation for ISO/IEC 27701 Privacy Information Management System (PIMS), featuring scenario-based learning, interactive audit simulator, real-world privacy breach investigations, and official certificate generation."
+  },
+  "ISO-29151-2026-Privacy-Protection-Simulator": {
+    "name": "ISO 29151:2026 Privacy Protection Comic Simulator",
+    "description": "An interactive comic-book simulation for ISO/IEC 29151:2026 PII Protection training featuring rich comic scenarios, privacy audit challenges, decision trees, and certification."
+  },
+  "ISO-30415-Storybook-Academy": {
+    "name": "ISO 30415 Storybook Academy",
+    "description": "An immersive storybook-style interactive training simulation for ISO 30415 Diversity and Inclusion standards."
+  },
+  "ISO-31000-Risk-Academy": {
+    "name": "ISO 31000 Risk Academy",
+    "description": "An immersive, graphic novel style interactive training simulation covering ISO 31000 Risk Management in comprehensive depth."
+  },
+  "ISO-37001-Illustrated-Compliance-Masterclass": {
+    "name": "ISO 37001 Illustrated Compliance Masterclass",
+    "description": "An immersive, illustrated story-driven interactive training simulation for ISO 37001 Anti-Bribery Management Systems with multiple branching scenarios and certification."
+  },
+  "ISO-37301-Compliance-Academy": {
+    "name": "ISO 37301 Compliance Academy",
+    "description": "An immersive, visual story-driven 45+ minute training simulation for ISO 37301 Compliance Management Systems with interactive scenarios, quizzes, and certification."
+  },
+  "ISO-42001-AIMS": {
+    "name": "",
+    "description": ""
+  },
+  "ISO-45001-OH-S-Master-Simulator": {
+    "name": "ISO 45001 OH&S Master Simulator",
+    "description": "An immersive, 45+ minute illustrated interactive training simulation mastering ISO 45001 Occupational Health and Safety management systems with zero external AI dependencies."
+  },
+  "ISO-55001-Simulation-Academy": {
+    "name": "ISO 55001 Simulation Academy",
+    "description": "An immersive, illustrated comprehensive training simulation for ISO 55001 Asset Management mastery."
+  },
+  "ISO-9001-Quality-Mastery-Simulation": {
+    "name": "ISO 9001 Quality Mastery: Comic Simulation",
+    "description": "An interactive, comic-book style ISO 9001 Quality Management System (QMS) training simulation featuring rich scenarios, audit labs, root cause analysis, and clause mastery."
+  },
+  "K-ISMS-ISMS-P-Masterclass-Simulation": {
+    "name": "K-ISMS & ISMS-P Masterclass Simulation",
+    "description": "An immersive, illustrated interactive training and audit simulation for Korean ISMS and ISMS-P certification compliance."
+  },
+  "Katakri-Enigma": {
+    "name": "Katakri Enigma",
+    "description": "A standalone, browser-based puzzle/escape-room game themed around Finnish Katakri information security auditing standards."
+  },
+  "Katakri-Ops": {
+    "name": "",
+    "description": ""
+  },
+  "L-AI-wful-Good": {
+    "name": "L-AI-wful Good",
+    "description": "A gamified simulation to learn and apply the principles of the EU AI Act in corporate scenarios."
+  },
+  "LGPD-Hero-Brazil-Data-Protection-Quest": {
+    "name": "LGPD Hero: Brazil Data Protection Quest",
+    "description": "An immersive 45+ minute comic-book style interactive training simulation for Brazil's LGPD compliance."
+  },
+  "Lord-of-The-Pings": {
+    "name": "Lord of the Pings",
+    "description": "Siber Güvenlik ve GRC Eğitim Platformu"
+  },
+  "Lumina-The-ISMS-Architect": {
+    "name": "Lumina: The ISMS Architect",
+    "description": "A browser-based GRC game exploring ISO 27000:2026 ISMS implementation."
+  },
+  "M365-Security-Simulator": {
+    "name": "M365 Security: The Comic Simulation",
+    "description": "An interactive, comic-book style training simulation covering Microsoft 365 Security foundations, Defender, Information Protection, and Best Practices."
+  },
+  "Master-Of-Risk": {
+    "name": "Master of Risk",
+    "description": "A Governance, Risk, and Compliance game."
+  },
+  "Microsoft-SC-900-Simulator": {
+    "name": "Microsoft SC-900 Cyber Comic Training Simulation",
+    "description": "An interactive, comic book-style Microsoft SC-900 (Security, Compliance, and Identity) certification training simulation featuring story missions, hands-on labs, practice exams, and flashcards."
+  },
+  "Mission-In-POS-sible": {
+    "name": "Mission: In-POS-sible",
+    "description": "A standalone, browser-based GRC game for designing PCI DSS 4.0 compliant architectures."
+  },
+  "MITRE-ATT-CK-Comic-Simulator": {
+    "name": "MITRE ATT&CK Comic Simulator",
+    "description": "An interactive, comic-book style educational simulation for mastering the MITRE ATT&CK framework."
+  },
+  "NESA-UAE-Cybersecurity-Training-Simulator": {
+    "name": "NESA UAE Cybersecurity Training Simulator",
+    "description": "Interactive, interactive NESA UAE Information Assurance Standards training simulation with chapters, scenarios, mini-games, and audit certification exam."
+  },
+  "Neural-Net-Worth": {
+    "name": "Neural Net-Worth",
+    "description": "A standalone resource management game based on the NIST AI RMF."
+  },
+  "Nexus-Principled-Performance": {
+    "name": "Nexus: Principled Performance",
+    "description": "A browser-based card game based on the OCEG Red Book (GRC Capability Model), designed to break down departmental silos and achieve Principled Performance."
+  },
+  "NIS2-Comic-Simulator": {
+    "name": "NIS2 Comic Simulator",
+    "description": "A comic-book style educational simulation for the NIS2 Directive."
+  },
+  "NIS2-Directive-Simulation": {
+    "name": "NIS2 Directive Simulation",
+    "description": "An interactive comic-book style educational simulation covering the EU NIS2 Directive and Regulation 2024/2690."
+  },
+  "NIS2-MEET-YOU": {
+    "name": "NIS2 Meet You",
+    "description": "Interactive simulator to learn and understand NIS2 processes and compliance steps."
+  },
+  "No-Rest-for-the-Compliant": {
+    "name": "No Rest for the Compliant",
+    "description": "An interactive offline CISA Simulation Game based on a decision tree."
+  },
+  "Nova-The-CRA-Blueprint": {
+    "name": "Nova: The CRA Blueprint",
+    "description": "A bright and cheerful GRC game focusing on the EU Cyber Resilience Act."
+  },
+  "Pan-DORAs-Box": {
+    "name": "Pan-DORA's Box",
+    "description": "A standalone, browser-based text simulation game managing DORA (Digital Operational Resilience Act) compliance."
+  },
+  "Patch-22": {
+    "name": "Patch-22: M365 SecOps Simulator",
+    "description": "A gamified M365 security operations simulator."
+  },
+  "PCI-DSS-The-Compliance-Chronicles": {
+    "name": "",
+    "description": ""
+  },
+  "PDPA-Master-Singapore-Data-Protection-Simulation": {
+    "name": "PDPA Master: Singapore Data Protection Simulation",
+    "description": "An interactive comic-book style 45-minute training simulation on Singapore's Personal Data Protection Act (PDPA) featuring interactive scenarios, 11 Obligations, DNC rules, breach management, and official certification."
+  },
+  "PDPL-Saudi-Arabia-Training-Simulator": {
+    "name": "PDPL Saudi Arabia Comic Training Simulator",
+    "description": "An interactive, comic-book style educational training simulator for Saudi Arabia's Personal Data Protection Law (PDPL), featuring immersive story chapters, real-world compliance scenarios, interactive mini-games, searchable law codex, and certification."
+  },
+  "PIPEDA-Guardian": {
+    "name": "PIPEDA Guardian: Graphic Novel Training Simulator",
+    "description": "An interactive comic-book style training simulator for Canada's Personal Information Protection and Electronic Documents Act (PIPEDA), featuring 45+ minutes of immersive scenarios, OPC case studies, breach response simulations, and certification."
+  },
+  "PIPL-Compliance-Quest": {
+    "name": "PIPL Compliance Comic Quest",
+    "description": "An interactive, comic-style simulation for mastering China's Personal Information Protection Law (PIPL)."
+  },
+  "Policy-Exception-Business-Unit-Conflict-Management": {
+    "name": "Policy Exception & Business Unit Conflict Management",
+    "description": "An immersive comic-book style GRC educational simulation balancing business enablement, security posture, and audit compliance based on NIST SP 800-39 & ISO 27001 frameworks."
+  },
+  "PoLP-Fiction": {
+    "name": "PoLP Fiction",
+    "description": "A browser game for a GRC training platform to teach the Principle of Least Privilege (PoLP)."
+  },
+  "Prisma-The-Attribute-Architect": {
+    "name": "Prisma: The Attribute Architect",
+    "description": "A bright, cheerful browser-based GRC game focusing on the ISO/IEC 27028 standard."
+  },
+  "Quantitative-Risk-Analyst-Boardroom-Defense": {
+    "name": "Quantitative Risk Analyst: Boardroom Defense",
+    "description": "An immersive educational simulation of quantitative risk analysis (FAIR, NIST, Open FAIR) and boardroom budget defense."
+  },
+  "RBAC-Quest-NIST-Defender": {
+    "name": "RBAC Quest: NIST Defender",
+    "description": "An interactive, comic-book style educational simulation for mastering Role-Based Access Control (RBAC) based on NIST standards."
+  },
+  "Red-Tape-Hospital": {
+    "name": "Red Tape Hospital",
+    "description": "A standalone browser-based branching narrative game focused on GRC and HIPAA compliance auditing."
+  },
+  "Red-vs.-Blue-Tactical-Scrimmage": {
+    "name": "Red vs. Blue: Tactical Scrimmage",
+    "description": "A browser-based, turn-based strategy game with a modern enterprise SaaS theme."
+  },
+  "Sanity-Check": {
+    "name": "Sanity Check",
+    "description": "A turn-based GRC strategy game managing global compliance across US, EU, and APAC regions over 4 years."
+  },
+  "SOC-It-To-Em": {
+    "name": "SOC It To 'Em",
+    "description": "A standalone browser-based game simulating a SOC 2 audit process with branching narrative and resource management."
+  },
+  "Splendid-ISO-lation": {
+    "name": "Splendid ISO-lation",
+    "description": "ISO 27001:2022 Bilgi Güvenliği Yönetim Sistemi Takip ve GRC Simülasyonu"
+  },
+  "TermiKnowledgy": {
+    "name": "TermiKnowledgy",
+    "description": "Time-constrained terminology matching game for GRC training platform."
+  },
+  "Terms-of-In-security": {
+    "name": "Terms of In-security",
+    "description": "GRC training platform word placement game for Clear Desk and Clear Screen Policy."
+  },
+  "The-AI-Shadow-IT-Dilemma": {
+    "name": "The AI Shadow-IT Dilemma",
+    "description": "An interactive educational simulation game about AI Governance, Shadow-IT risks, and EU AI Act compliance."
+  },
+  "The-CEO-s-Urgent-Audio-Request": {
+    "name": "The CEO's Urgent Audio Request",
+    "description": "An interactive educational simulation game focusing on deepfake audio, BEC attacks, and corporate security defense."
+  },
+  "The-CISSP-Chronicles": {
+    "name": "The CISSP Chronicles",
+    "description": "An interactive, comic-book style CISSP certification training simulation. Fully offline, comprehensive 45-minute study experience."
+  },
+  "The-Clean-Desk": {
+    "name": "The Clean Desk",
+    "description": "A visual hidden object game for GRC professionals to find physical security violations in an office environment."
+  },
+  "To-Be-A": {
+    "name": "To Be A ....?",
+    "description": "A hyper-realistic, endless text-based RPG where you manage your career, stats, and survive burnout."
+  },
+  "TPRM-Third-Party-Vendor-Risk-Assessment": {
+    "name": "TPRM & Third-Party Vendor Risk Assessment",
+    "description": "An immersive comic-book style educational simulation for Third-Party Risk Management (TPRM) covering SIG/CAIQ questionnaires, SOC 2 Type II analysis, cloud encryption & residency, NIST SP 800-161 risk scoring, and DPA contract negotiations."
+  },
+  "TrustGuard-SOC-2-Mastery": {
+    "name": "TrustGuard: SOC 2 Mastery",
+    "description": "An interactive comic book-style game for learning SOC 2 compliance principles."
+  },
+  "Wazuh-Comic-Defender-Simulation": {
+    "name": "Wazuh Comic Defender Simulation",
+    "description": "An interactive, 45-minute comic-book style educational simulation for Wazuh security monitoring, based on the official Proof of Concept guide."
+  },
+  "Wazuh-Warden": {
+    "name": "The Wazuh Warden: Zero Trust Protocol",
+    "description": "A browser-based, visually rich text-based educational game with a cybersecurity dashboard aesthetic."
+  }
+}

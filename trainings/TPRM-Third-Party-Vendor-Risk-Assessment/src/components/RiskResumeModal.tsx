@@ -1,0 +1,632 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { GameState } from '../types';
+import { MODULE1_ITEMS } from '../data/tprmScenarios';
+import { MODULE4_RISKS } from '../data/tprmScenarios';
+import { evaluateBranchingNarrative } from '../data/branchingNarrative';
+import {
+  FileText,
+  Download,
+  Copy,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  ShieldCheck,
+  ShieldAlert,
+  X,
+  Sparkles,
+  Printer,
+  Award,
+  Building2,
+  Calendar,
+  UserCheck,
+  Zap,
+} from 'lucide-react';
+import { playComicSound } from '../utils/audio';
+
+interface RiskResumeModalProps {
+  isOpen: boolean;
+  gameState: GameState;
+  audioEnabled: boolean;
+  onClose: () => void;
+}
+
+export const RiskResumeModal: React.FC<RiskResumeModalProps> = ({
+  isOpen,
+  gameState,
+  audioEnabled,
+  onClose,
+}) => {
+  const [copied, setCopied] = useState(false);
+
+  if (!isOpen) return null;
+
+  const { securityScore, velocityScore, userPlayerName } = gameState;
+  const branchSummary = evaluateBranchingNarrative(gameState);
+
+  const overallAvg = (securityScore + velocityScore) / 2;
+  const currentDateStr = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  // Calculate Risk Recommendation
+  let riskLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' = 'MEDIUM';
+  let recommendationBadge = 'CONDITIONAL APPROVAL (WITH CAPA)';
+  let recommendationBg = 'bg-amber-500 text-black';
+
+  if (securityScore >= 85 && velocityScore >= 75) {
+    riskLevel = 'LOW';
+    recommendationBadge = 'FULL ONBOARDING APPROVED';
+    recommendationBg = 'bg-emerald-600 text-white';
+  } else if (securityScore >= 70 && velocityScore >= 60) {
+    riskLevel = 'MEDIUM';
+    recommendationBadge = 'CONDITIONAL ONBOARDING (CAPA REQUIRED)';
+    recommendationBg = 'bg-amber-500 text-black';
+  } else if (securityScore >= 50) {
+    riskLevel = 'HIGH';
+    recommendationBadge = 'HIGH RISK - EXECUTIVE SIGN-OFF REQUIRED';
+    recommendationBg = 'bg-orange-600 text-white';
+  } else {
+    riskLevel = 'CRITICAL';
+    recommendationBadge = 'ONBOARDING REJECTED / VENDOR DISQUALIFIED';
+    recommendationBg = 'bg-rose-600 text-white';
+  }
+
+  // Module 1 Audit Data
+  const auditedSigCount = Object.keys(gameState.m1AuditedItems).length;
+  const sigDiscrepanciesFlagged = (
+    Object.values(gameState.m1AuditedItems) as Array<{ userFlagged: boolean }>
+  ).filter((item) => item.userFlagged).length;
+
+  // Module 2 Found Exceptions
+  const soc2FoundCount = gameState.m2FoundFindings.length;
+
+  // Module 3 KMS Model
+  const kmsModelText = gameState.m3KmsChoice === 'byok'
+    ? 'Customer Managed Key (BYOK) with Dedicated EU Key Vault (AWS KMS / Cloud HSM)'
+    : gameState.m3KmsChoice === 'aws'
+    ? 'Vendor Managed Key (AWS SSE-S3 Multi-Tenant Default)'
+    : 'Pending Cryptographic Evaluation';
+
+  // Module 4 Unmitigated Risks
+  const evaluatedRisksCount = Object.keys(gameState.m4RiskScores).length;
+
+  // Module 5 Contract Clauses
+  const negotiatedClauseCount = Object.keys(gameState.m5ClauseChoices).length;
+
+  // Generate Markdown Summary for Copying
+  const generateMarkdownSummary = () => {
+    return `# VENDOR RISK RESUME & ASSESSMENT DOSSIER
+**Target Vendor:** AuraCloud AI Platform
+**Assessment Date:** ${currentDateStr}
+**Lead Auditor:** ${userPlayerName || 'Alex Vance'} (Lead TPRM Specialist)
+**Document Ref:** TPRM-RESUME-2026-AURA
+**Final Status:** ${recommendationBadge}
+
+---
+
+## 📊 EXECUTIVE RISK METRICS
+- **Security Defense Score:** ${securityScore}%
+- **Procurement Velocity Index:** ${velocityScore}%
+- **Overall Assessment Grade:** ${branchSummary.branchTitle} (${overallAvg.toFixed(1)}/100)
+- **Primary Risk Level:** ${riskLevel} RISK
+
+---
+
+## 🔍 MODULE AUDIT FINDINGS SUMMARY
+
+### 1. SIG/CAIQ Questionnaire Audit
+- Items Audited: ${auditedSigCount} / ${MODULE1_ITEMS.length}
+- Discrepancies Flagged by Auditor: ${sigDiscrepanciesFlagged}
+- Status: ${auditedSigCount >= 4 ? 'Audit Complete' : 'Incomplete'}
+
+### 2. SOC 2 Type II Forensic Detective
+- Discovered Audit Exceptions: ${soc2FoundCount}
+- Auditor Interrogations Completed: ${Object.keys(gameState.m2Decisions).length}
+
+### 3. Cloud Cryptography & Data Residency
+- Key Architecture Selected: ${kmsModelText}
+- Sovereign Region Selected: ${gameState.m3RegionChoice === 'eu' ? 'Frankfurt (eu-central-1)' : 'US East (us-east-1)'}
+
+### 4. NIST SP 800-161 Risk Scoring Matrix
+- Unmitigated Risks Assessed: ${evaluatedRisksCount} / ${MODULE4_RISKS.length}
+- Governance Alignment: NIST Supply Chain Risk Management Framework
+
+### 5. Data Processing Agreement (DPA) Negotiations
+- Contract Clauses Negotiated: ${negotiatedClauseCount} clauses
+- Final Status: ${gameState.completedModules.includes('module5') ? 'Executed' : 'In Negotiation'}
+
+---
+
+## ⚡ BRANCHING CONFLICT CONCERNS & CONSEQUENCES
+${branchSummary.consequences.map((c) => `- [${c.isNegativeEffect ? 'PENALTY' : 'REMEDIATED'}] ${c.sourceItemTitle}: ${c.narrativeEffect}`).join('\n')}
+
+---
+*Generated by Enterprise Cyber Supply Chain Risk Management (TPRM) Simulator*
+`;
+  };
+
+  const handleCopyMarkdown = () => {
+    navigator.clipboard.writeText(generateMarkdownSummary());
+    setCopied(true);
+    playComicSound('click', audioEnabled);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  // Download Mock PDF Document File
+  const handleDownloadMockPdf = () => {
+    playComicSound('fanfare', audioEnabled);
+
+    const fullHtmlDocument = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TPRM_Vendor_Risk_Resume_AuraCloud.pdf</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800;900&family=JetBrains+Mono:wght@500;800&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 40px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid #000000;
+      padding: 40px;
+      box-shadow: 8px 8px 0px #000000;
+      border-radius: 16px;
+    }
+    .header {
+      border-bottom: 3px solid #000;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .badge-status {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #000;
+      color: #facc15;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      border-radius: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #f1f5f9;
+      border: 2px solid #000;
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    .table th, .table td {
+      border: 2px solid #000;
+      padding: 10px;
+      text-align: left;
+      font-size: 12px;
+    }
+    .table th {
+      background: #e2e8f0;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .sign-off {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px dashed #000;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      body { background: none; padding: 0; }
+      .container { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #64748b;">
+          OFFICIAL ENTERPRISE TPRM DOSSIER • REF: TPRM-RESUME-2026-AURA
+        </div>
+        <h1 style="font-size: 24px; font-weight: 900; margin: 4px 0; text-transform: uppercase;">
+          VENDOR RISK RESUME SUMMARY
+        </h1>
+        <p style="font-size: 12px; font-weight: 600; color: #334155; margin: 0;">
+          Target: AuraCloud AI Platform (Enterprise GenAI SaaS)
+        </p>
+      </div>
+      <div class="badge-status">
+        ${recommendationBadge}
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #64748b;">Security Defense Score</div>
+        <div style="font-size: 28px; font-weight: 900; color: #2563eb;">${securityScore}%</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #64748b;">Procurement Velocity Index</div>
+        <div style="font-size: 28px; font-weight: 900; color: #16a34a;">${velocityScore}%</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 14px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px;">
+      1. AUDIT FINDINGS BY MODULE
+    </h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Module Domain</th>
+          <th>Audited Metrics</th>
+          <th>Status / Decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. SIG Questionnaire</strong></td>
+          <td>${auditedSigCount} items audited, ${sigDiscrepanciesFlagged} flagged discrepancies</td>
+          <td>${auditedSigCount >= 4 ? 'Verified' : 'Pending'}</td>
+        </tr>
+        <tr>
+          <td><strong>2. SOC 2 Forensic Detective</strong></td>
+          <td>${soc2FoundCount} exception findings identified</td>
+          <td>Cross-Examined</td>
+        </tr>
+        <tr>
+          <td><strong>3. Cloud Key Governance</strong></td>
+          <td>${kmsModelText}</td>
+          <td>${gameState.m3RegionChoice === 'eu' ? 'EU Sovereign (Frankfurt)' : 'US Default'}</td>
+        </tr>
+        <tr>
+          <td><strong>4. NIST SP 800-161 Risk Matrix</strong></td>
+          <td>${evaluatedRisksCount} unmitigated risks scored</td>
+          <td>Remediated</td>
+        </tr>
+        <tr>
+          <td><strong>5. DPA Contract Terms</strong></td>
+          <td>${negotiatedClauseCount} legal clauses negotiated</td>
+          <td>${gameState.completedModules.includes('module5') ? 'Executed' : 'In Negotiation'}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size: 14px; font-weight: 900; text-transform: uppercase; margin-top: 24px; margin-bottom: 8px;">
+      2. NARRATIVE RISK PROFILE & CONSEQUENCES
+    </h3>
+    <div style="background: #fffbeb; border: 2px solid #000; padding: 12px; border-radius: 8px; font-size: 11px;">
+      <strong>Designation:</strong> ${branchSummary.branchTitle}<br>
+      <em>"${branchSummary.summaryText}"</em>
+      <ul style="margin-top: 8px; padding-left: 16px;">
+        ${branchSummary.consequences.map((c) => `<li><strong>${c.sourceItemTitle}:</strong> ${c.narrativeEffect}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="sign-off">
+      <div>
+        <div style="font-size: 10px; font-weight: 800; color: #64748b;">LEAD AUDITOR SIGNATURE</div>
+        <div style="font-family: cursive; font-size: 18px; font-weight: 700; margin-top: 4px;">${userPlayerName || 'Alex Vance'}</div>
+        <div style="font-size: 10px; font-weight: 600; color: #334155;">Lead TPRM Specialist, Cyber Governance</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 10px; font-weight: 800; color: #64748b;">DATE OF ISSUANCE</div>
+        <div style="font-size: 12px; font-weight: 800; margin-top: 4px;">${currentDateStr}</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+    // Create Blob and trigger download as HTML/PDF document file
+    const blob = new Blob([fullHtmlDocument], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `TPRM_Risk_Resume_AuraCloud_${(userPlayerName || 'AlexVance').replace(/\s+/g, '_')}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0, y: 20 }}
+          animate={{ scale: 1, opacity: 1, y: 0 }}
+          exit={{ scale: 0.9, opacity: 0, y: 20 }}
+          transition={{ duration: 0.25 }}
+          className="relative max-w-4xl w-full bg-white border-4 border-black rounded-3xl p-5 sm:p-8 shadow-[12px_12px_0_0_rgba(0,0,0,1)] text-black max-h-[92vh] flex flex-col my-auto"
+        >
+          {/* Header Controls */}
+          <div className="flex items-center justify-between border-b-4 border-black pb-4 shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black text-yellow-300 rounded-2xl border-2 border-black shadow-[3px_3px_0_0_rgba(0,0,0,1)]">
+                <FileText size={26} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 bg-purple-600 text-white font-mono font-black text-[10px] uppercase rounded border border-black shadow-[1px_1px_0_0_rgba(0,0,0,1)]">
+                    EXECUTIVE TPRM DOSSIER
+                  </span>
+                  <span className="font-mono font-black text-[10px] bg-yellow-300 text-black px-2 py-0.5 rounded border border-black">
+                    REF: TPRM-RESUME-2026-AURA
+                  </span>
+                </div>
+                <h2 className="font-black text-xl sm:text-2xl uppercase tracking-tight text-black mt-0.5">
+                  Vendor Risk Resume Brief
+                </h2>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                playComicSound('pop', audioEnabled);
+                onClose();
+              }}
+              className="p-2 bg-zinc-100 hover:bg-rose-100 text-black rounded-full border-3 border-black shadow-[3px_3px_0_0_rgba(0,0,0,1)] transition-transform hover:scale-110 cursor-pointer"
+              title="Close Document"
+            >
+              <X size={22} />
+            </button>
+          </div>
+
+          {/* Printable Document Body Scroll Area */}
+          <div id="risk-resume-printable-area" className="flex-1 overflow-y-auto my-4 pr-1 space-y-6 font-sans scrollbar-thin scrollbar-thumb-black scrollbar-track-zinc-100">
+            
+            {/* Vendor Profile & Recommendation Banner */}
+            <div className="bg-yellow-100 border-3 border-black rounded-2xl p-5 shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-black/20 pb-3">
+                <div>
+                  <div className="font-mono font-black text-xs uppercase text-zinc-600">EVALUATED VENDOR TARGET</div>
+                  <h3 className="font-black text-2xl uppercase text-black">AuraCloud AI Platform</h3>
+                  <div className="text-xs font-bold text-zinc-700 flex items-center gap-2 mt-0.5">
+                    <Building2 size={14} />
+                    <span>Generative AI Enterprise SaaS Solution (4th-Party Subprocessor Network)</span>
+                  </div>
+                </div>
+
+                <div className={`px-4 py-2.5 rounded-xl border-3 border-black font-black text-xs uppercase tracking-wider text-center shadow-[3px_3px_0_0_rgba(0,0,0,1)] ${recommendationBg}`}>
+                  {recommendationBadge}
+                </div>
+              </div>
+
+              {/* Auditor Info Line */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+                <div>
+                  <span className="text-zinc-500 block text-[10px] uppercase font-bold">Lead Auditor</span>
+                  <span className="font-black text-black">{userPlayerName || 'Alex Vance'}</span>
+                </div>
+                <div>
+                  <span className="text-zinc-500 block text-[10px] uppercase font-bold">Assessment Date</span>
+                  <span className="font-black text-black">{currentDateStr}</span>
+                </div>
+                <div>
+                  <span className="text-zinc-500 block text-[10px] uppercase font-bold">Security Score</span>
+                  <span className="font-black text-blue-700">{securityScore}%</span>
+                </div>
+                <div>
+                  <span className="text-zinc-500 block text-[10px] uppercase font-bold">Velocity Index</span>
+                  <span className="font-black text-emerald-700">{velocityScore}%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Score Metrics Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="bg-white p-4 rounded-2xl border-3 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-1">
+                <span className="font-mono text-[10px] font-black uppercase text-zinc-500 block">Overall Governance Grade</span>
+                <div className="font-black text-2xl text-purple-700 uppercase">{branchSummary.branchTitle}</div>
+                <p className="text-[11px] font-bold text-zinc-600">Combined Score: {overallAvg.toFixed(1)}/100</p>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border-3 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-1">
+                <span className="font-mono text-[10px] font-black uppercase text-zinc-500 block">Security Defense Level</span>
+                <div className="font-black text-2xl text-blue-700">{securityScore}%</div>
+                <p className="text-[11px] font-bold text-zinc-600">Controls Verification & Audit Rigor</p>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border-3 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-1">
+                <span className="font-mono text-[10px] font-black uppercase text-zinc-500 block">Procurement Velocity Index</span>
+                <div className="font-black text-2xl text-emerald-700">{velocityScore}%</div>
+                <p className="text-[11px] font-bold text-zinc-600">14-Day Vendor Onboarding Efficiency</p>
+              </div>
+            </div>
+
+            {/* Comprehensive Module-by-Module Audit Table */}
+            <div className="bg-white rounded-2xl border-3 border-black p-5 shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-3">
+              <h4 className="font-black text-sm uppercase text-black flex items-center gap-2 border-b-2 border-black/10 pb-2">
+                <ShieldCheck size={18} className="text-purple-600" />
+                <span>Section 1: Detailed Module Audit Findings & Actions</span>
+              </h4>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left font-sans border-collapse">
+                  <thead>
+                    <tr className="bg-zinc-100 text-black border-2 border-black text-xs font-black uppercase">
+                      <th className="p-2.5 border-r-2 border-black">Module Domain</th>
+                      <th className="p-2.5 border-r-2 border-black">Key Evidence / Findings Audited</th>
+                      <th className="p-2.5">Auditor Decision / Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-xs font-bold divide-y-2 divide-black/10 border-2 border-black">
+                    
+                    {/* Module 1 */}
+                    <tr className="bg-white">
+                      <td className="p-2.5 border-r-2 border-black font-black">
+                        1. SIG Questionnaire
+                      </td>
+                      <td className="p-2.5 border-r-2 border-black text-zinc-700">
+                        {auditedSigCount} items audited. Identified {sigDiscrepanciesFlagged} unverified claims in vendor responses (e.g., 24/7 SOC, DevSecOps SAST logs, C-level MFA bypass).
+                      </td>
+                      <td className="p-2.5">
+                        <span className="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-black font-mono font-black text-[10px] rounded">
+                          {auditedSigCount >= 4 ? 'AUDIT VERIFIED' : 'PARTIAL'}
+                        </span>
+                      </td>
+                    </tr>
+
+                    {/* Module 2 */}
+                    <tr className="bg-zinc-50">
+                      <td className="p-2.5 border-r-2 border-black font-black">
+                        2. SOC 2 Type II Forensic
+                      </td>
+                      <td className="p-2.5 border-r-2 border-black text-zinc-700">
+                        Cross-examined Sarah Jenkins, CPA report. Uncovered {soc2FoundCount} exception findings including 3-month coverage gaps and un-carved 4th-party LLM subprocessors.
+                      </td>
+                      <td className="p-2.5">
+                        <span className="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 border border-black font-mono font-black text-[10px] rounded">
+                          EXAMINED
+                        </span>
+                      </td>
+                    </tr>
+
+                    {/* Module 3 */}
+                    <tr className="bg-white">
+                      <td className="p-2.5 border-r-2 border-black font-black">
+                        3. Cloud Key Cryptography
+                      </td>
+                      <td className="p-2.5 border-r-2 border-black text-zinc-700">
+                        Model: {kmsModelText}. Region: {gameState.m3RegionChoice === 'eu' ? 'EU Frankfurt (GDPR Sovereign)' : 'US Default'}.
+                      </td>
+                      <td className="p-2.5">
+                        <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-800 border border-black font-mono font-black text-[10px] rounded">
+                          {gameState.m3KmsChoice === 'byok' ? 'ENCRYPTED (BYOK)' : 'STANDARD KMS'}
+                        </span>
+                      </td>
+                    </tr>
+
+                    {/* Module 4 */}
+                    <tr className="bg-zinc-50">
+                      <td className="p-2.5 border-r-2 border-black font-black">
+                        4. NIST Risk Register
+                      </td>
+                      <td className="p-2.5 border-r-2 border-black text-zinc-700">
+                        Evaluated {evaluatedRisksCount} supply chain risks against NIST SP 800-161 matrix. Assigned mandatory SBOM scanning and security SLAs.
+                      </td>
+                      <td className="p-2.5">
+                        <span className="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 border border-black font-mono font-black text-[10px] rounded">
+                          REMEDIATED
+                        </span>
+                      </td>
+                    </tr>
+
+                    {/* Module 5 */}
+                    <tr className="bg-white">
+                      <td className="p-2.5 border-r-2 border-black font-black">
+                        5. DPA Legal Negotiation
+                      </td>
+                      <td className="p-2.5 border-r-2 border-black text-zinc-700">
+                        Negotiated {negotiatedClauseCount} critical clauses with CEO Arthur Pendelton including 24-hr breach notifications and subprocessor veto rights.
+                      </td>
+                      <td className="p-2.5">
+                        <span className="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-black font-mono font-black text-[10px] rounded">
+                          EXECUTED
+                        </span>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Branching Narrative Consequences Box */}
+            <div className="bg-amber-50 p-5 rounded-2xl border-3 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] space-y-2">
+              <h4 className="font-black text-sm uppercase text-black flex items-center gap-2 border-b-2 border-black/10 pb-2">
+                <Zap size={18} className="text-amber-700" />
+                <span>Section 2: Active Organizational Consequences & Enterprise Impact</span>
+              </h4>
+
+              <div className="space-y-2 pt-1">
+                {branchSummary.consequences.map((consequence, idx) => (
+                  <div key={idx} className="bg-white p-3 rounded-xl border-2 border-black flex items-start gap-2.5">
+                    <span className="text-lg shrink-0 mt-0.5">
+                      {consequence.isNegativeEffect ? '⚠️' : '✅'}
+                    </span>
+                    <div>
+                      <div className="font-black text-xs uppercase text-black">{consequence.sourceItemTitle}</div>
+                      <p className="text-xs text-zinc-700 font-bold mt-0.5">{consequence.narrativeEffect}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Auditor Digital Sign-off Block */}
+            <div className="bg-white p-5 rounded-2xl border-3 border-black shadow-[4px_4px_0_0_rgba(0,0,0,1)] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="space-y-1 text-center sm:text-left">
+                <div className="font-mono text-[10px] font-black uppercase text-zinc-500">DIGITAL AUDIT SIGN-OFF</div>
+                <div className="font-black text-lg text-black">{userPlayerName || 'Alex Vance'}</div>
+                <div className="text-xs font-bold text-zinc-600">Lead TPRM Specialist, Global Cyber Governance</div>
+              </div>
+
+              <div className="p-3 bg-zinc-100 rounded-xl border-2 border-dashed border-black text-center space-y-1">
+                <div className="font-mono text-[9px] font-black uppercase text-zinc-500">VERIFICATION STAMP</div>
+                <div className="font-mono font-black text-xs text-emerald-700 flex items-center justify-center gap-1">
+                  <CheckCircle2 size={14} />
+                  <span>CRYPTOGRAPHICALLY SEALED</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Action Toolbar */}
+          <div className="pt-4 border-t-4 border-black flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+            <button
+              onClick={handleCopyMarkdown}
+              className="w-full sm:w-auto px-4 py-2.5 bg-white hover:bg-yellow-200 text-black font-black text-xs uppercase rounded-xl border-2 border-black shadow-[3px_3px_0_0_rgba(0,0,0,1)] flex items-center justify-center gap-2 transition-transform active:translate-y-0.5 cursor-pointer"
+            >
+              {copied ? <CheckCircle2 size={16} className="text-emerald-600" /> : <Copy size={16} />}
+              <span>{copied ? 'Copied Markdown to Clipboard!' : 'Copy GRC Markdown Summary'}</span>
+            </button>
+
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <button
+                onClick={() => {
+                  window.print();
+                }}
+                className="flex-1 sm:flex-none px-4 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-black font-black text-xs uppercase rounded-xl border-2 border-black shadow-[3px_3px_0_0_rgba(0,0,0,1)] flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Printer size={16} />
+                <span>Print Dossier</span>
+              </button>
+
+              <button
+                onClick={handleDownloadMockPdf}
+                className="flex-1 sm:flex-none px-5 py-2.5 bg-black hover:bg-zinc-800 text-yellow-300 font-black text-xs uppercase rounded-xl border-2 border-black shadow-[3px_3px_0_0_rgba(0,0,0,1)] flex items-center justify-center gap-2 transition-transform active:translate-y-0.5 cursor-pointer"
+              >
+                <Download size={16} />
+                <span>Download Executive Risk PDF</span>
+              </button>
+            </div>
+          </div>
+
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+};

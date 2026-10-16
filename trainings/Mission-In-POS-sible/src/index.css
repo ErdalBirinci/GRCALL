@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Comic Neue', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-display: 'Bangers', 'Comic Neue', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  @apply bg-yellow-400 antialiased text-black;
+  background-image: radial-gradient(#000 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+/* Global transitions for UI elements */
+button, select, input, .transition-all {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease-in-out;
+}
+
+/* Bright Focus States */
+*:focus-visible {
+  outline: 4px solid #000;
+  outline-offset: 4px;
+}
+
+.halftone-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.halftone-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0,0,0,0.15) 2px, transparent 2px);
+  background-size: 12px 12px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.halftone-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.comic-panel {
+  @apply bg-white border-4 border-black shadow-[8px_8px_0px_0px_#000];
+}
+
+.comic-button {
+  @apply border-4 border-black shadow-[4px_4px_0px_0px_#000] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_0px_#000] active:shadow-none active:translate-y-1 active:translate-x-1 transition-all;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.grid-bg {
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.node-connector {
+  height: 4px;
+  background: #000;
+  flex-grow: 1;
+  align-self: center;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-left: 2px solid #000;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #000;
+  border-radius: 0px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #333;
+}

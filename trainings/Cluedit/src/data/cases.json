@@ -1,0 +1,548 @@
+[
+  {
+    "date": "2026-10-12",
+    "theme": "The Phantom Admin",
+    "evidenceDump": [
+      {
+        "type": "email",
+        "sender": "hr@corp.example",
+        "title": "Offboarding Notice",
+        "content": "Please process the Termination notice for J. Doe, effective Friday 5 PM. Collect laptop and badge."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-10T02:00:00Z",
+        "content": "Login successful for user j.doe via VPN. IP: 192.168.1.55. Session duration: 45 mins. Also, Multiple failed login attempts for user a.smith from external IP."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-10T02:15:00Z",
+        "content": "User j.doe accessed financial database and downloaded Q3_report.csv to local storage. VPN latency spike detected in the EMEA region."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Access Control Policy v3",
+        "content": "To prevent unauthorized access, all access rights must be removed upon termination of employment, contract, or agreement."
+      },
+      {
+        "type": "email",
+        "sender": "sysadmin@corp.example",
+        "title": "Weekly Patching",
+        "content": "Servers patched successfully. The guest WiFi network password was changed."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "HR notified IT of J. Doe's termination.",
+        "anomalyString": "Termination notice for J. Doe"
+      },
+      {
+        "id": 1,
+        "text": "J. Doe's account was still active post-termination.",
+        "anomalyString": "Login successful for user j.doe via VPN"
+      },
+      {
+        "id": 2,
+        "text": "Ex-employee exfiltrated financial data.",
+        "anomalyString": "downloaded Q3_report.csv"
+      },
+      {
+        "id": 3,
+        "text": "Policy violation: Access not revoked upon termination.",
+        "anomalyString": "access rights must be removed upon termination"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "Failed login attempts are common and unrelated to the breach.",
+        "anomalyString": "Multiple failed login attempts for user a.smith"
+      },
+      {
+        "id": 1,
+        "text": "VPN latency is an operational issue, not a security anomaly.",
+        "anomalyString": "VPN latency spike detected in the EMEA region"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "clue",
+        "triggerValue": 1,
+        "sender": "IT Security",
+        "message": "Wait, J. Doe's account is still active? I'm disabling it manually right now!"
+      }
+    ],
+    "verdict": "SOC2 CC6.2",
+    "remediationAdvice": "Implement automated de-provisioning tied to the HRIS system to ensure immediate access revocation upon termination."
+  },
+  {
+    "date": "2026-10-13",
+    "theme": "The Silent Encryption",
+    "evidenceDump": [
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-13T01:00:00Z",
+        "content": "High volume of file modifications detected on FileServer01. Alert: CPU utilization exceeded 90% for 30 minutes."
+      },
+      {
+        "type": "email",
+        "sender": "noc@corp.example",
+        "title": "Storage Space Warning",
+        "content": "Volume shadow copies deleted on FileServer01. An unusual spike in encrypted network traffic was observed on port 443."
+      },
+      {
+        "type": "email",
+        "sender": "it_manager@corp.example",
+        "title": "Server Outage",
+        "content": "FileServer01 is down for unscheduled maintenance. All files are currently inaccessible."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Incident Response Plan",
+        "content": "All suspected security incidents and breaches must be reported to the Information Security Officer immediately without delay."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-13T08:00:00Z",
+        "content": "System reboot initiated by admin. Several outbound connections to known malicious IPs were blocked by the firewall last week."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "Massive file modifications indicate ransomware encryption.",
+        "anomalyString": "High volume of file modifications detected"
+      },
+      {
+        "id": 1,
+        "text": "Attacker deleted backups to prevent recovery.",
+        "anomalyString": "Volume shadow copies deleted"
+      },
+      {
+        "id": 2,
+        "text": "Data availability compromised.",
+        "anomalyString": "All files are currently inaccessible"
+      },
+      {
+        "id": 3,
+        "text": "IT Manager failed to report the incident, treating it as 'maintenance'.",
+        "anomalyString": "must be reported to the Information Security Officer immediately"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "High CPU is a symptom, not the root cause or vulnerability.",
+        "anomalyString": "CPU utilization exceeded 90% for 30 minutes"
+      },
+      {
+        "id": 1,
+        "text": "Blocked connections show the firewall working, not the current breach.",
+        "anomalyString": "outbound connections to known malicious IPs were blocked"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "time",
+        "triggerValue": 45,
+        "sender": "Helpdesk",
+        "message": "Users are reporting a weird text file named 'READ_ME.txt' in their shared folders!"
+      }
+    ],
+    "verdict": "ISO 27001 A.16.1.2",
+    "remediationAdvice": "Enforce strict adherence to the Incident Response Plan. Implement automated alerting for mass file modifications and shadow copy deletion."
+  },
+  {
+    "date": "2026-10-14",
+    "theme": "The Leaky Pipe",
+    "evidenceDump": [
+      {
+        "type": "email",
+        "sender": "dev_team@corp.example",
+        "title": "New API Integration",
+        "content": "The new MarketingAnalytics vendor API is live. We generated a long-lived API key with full read access to the CRM."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-14T10:00:00Z",
+        "content": "External IP 203.0.113.45 authenticated using MarketingAnalytics API key. Rate limiting triggered on the public website."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-14T10:05:00Z",
+        "content": "Exported 500,000 customer records via API. Database maintenance task started."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Vendor Risk Management",
+        "content": "Third-party integrations must utilize the principle of least privilege and restrict access to only necessary data fields."
+      },
+      {
+        "type": "email",
+        "sender": "marketing@corp.example",
+        "title": "Campaign stats",
+        "content": "The new vendor tool is great! Also, a phishing campaign was reported by 5 employees today."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "API key granted excessive permissions.",
+        "anomalyString": "long-lived API key with full read access"
+      },
+      {
+        "id": 1,
+        "text": "External entity authenticated and used the overly-permissive key.",
+        "anomalyString": "External IP 203.0.113.45 authenticated"
+      },
+      {
+        "id": 2,
+        "text": "Massive data exfiltration occurred via the vendor API.",
+        "anomalyString": "Exported 500,000 customer records"
+      },
+      {
+        "id": 3,
+        "text": "Principle of least privilege was violated.",
+        "anomalyString": "must utilize the principle of least privilege"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "Public website rate limiting is unrelated to the backend API leak.",
+        "anomalyString": "Rate limiting triggered on the public website"
+      },
+      {
+        "id": 1,
+        "text": "Phishing reports are a separate, routine security issue.",
+        "anomalyString": "phishing campaign was reported by 5 employees today"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "clue",
+        "triggerValue": 2,
+        "sender": "CTO",
+        "message": "Wait, the vendor says they only pulled 10 records for testing. Who is downloading 500k?!"
+      }
+    ],
+    "verdict": "SOC2 CC6.3",
+    "remediationAdvice": "Rotate API keys immediately. Implement role-based access control (RBAC) and data minimization for all third-party API integrations."
+  },
+  {
+    "date": "2026-10-15",
+    "theme": "The Paper Shield",
+    "evidenceDump": [
+      {
+        "type": "email",
+        "sender": "compliance_manager@corp.example",
+        "title": "Audit Prep",
+        "content": "The auditors are coming tomorrow. Please backdate the missing quarterly access review sign-offs."
+      },
+      {
+        "type": "email",
+        "sender": "it_admin@corp.example",
+        "title": "RE: Audit Prep",
+        "content": "Done. I updated the timestamps on the PDF files. Also, I noticed the antivirus signatures haven't updated in 2 days."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-15T14:00:00Z",
+        "content": "File metadata modified for 'Q1_Access_Review.pdf'. Several failed login attempts on the intranet portal."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Code of Conduct",
+        "content": "Employees must maintain accurate and truthful records and never falsify compliance documentation."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-15T15:00:00Z",
+        "content": "Audit log archive process completed successfully. User 'compliance_manager' exported the system configuration."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "Manager ordered the falsification of audit evidence.",
+        "anomalyString": "backdate the missing quarterly access review"
+      },
+      {
+        "id": 1,
+        "text": "IT Admin explicitly altered timestamps.",
+        "anomalyString": "updated the timestamps on the PDF files"
+      },
+      {
+        "id": 2,
+        "text": "System logs confirm the tampering of official records.",
+        "anomalyString": "File metadata modified for 'Q1_Access_Review.pdf'"
+      },
+      {
+        "id": 3,
+        "text": "Code of conduct and integrity standards were breached.",
+        "anomalyString": "never falsify compliance documentation"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "Delayed AV updates are bad, but not related to the fraud.",
+        "anomalyString": "antivirus signatures haven't updated in 2 days"
+      },
+      {
+        "id": 1,
+        "text": "Failed portal logins are routine noise.",
+        "anomalyString": "Several failed login attempts on the intranet portal"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "time",
+        "triggerValue": 60,
+        "sender": "External Auditor",
+        "message": "We are reviewing the metadata on the access reviews you submitted. Something seems off."
+      }
+    ],
+    "verdict": "SOC2 CC1.1",
+    "remediationAdvice": "Launch an internal investigation into the compliance team. Implement immutable audit logging and digital signatures for all formal reviews."
+  },
+  {
+    "date": "2026-10-16",
+    "theme": "The Open Bucket",
+    "evidenceDump": [
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-16T09:00:00Z",
+        "content": "AWS CloudTrail: s3:PutBucketAcl action performed by user dev_intern. The database CPU spiked to 100% during the backup."
+      },
+      {
+        "type": "email",
+        "sender": "aws_alerts@corp.example",
+        "title": "Security Alert",
+        "content": "Bucket 'corp-customer-backups-2026' was made publicly accessible. A minor DDoS attack was mitigated by Cloudflare."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-16T10:00:00Z",
+        "content": "Anonymous user GET requests spike on 'corp-customer-backups-2026'. 50GB of data transferred out."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Cloud Security Architecture",
+        "content": "All cloud storage buckets containing sensitive data must be configured as private and encrypted at rest."
+      },
+      {
+        "type": "email",
+        "sender": "dev_intern@corp.example",
+        "title": "Quick fix",
+        "content": "I couldn't get the app to read the images, so I temporarily opened the permissions. We also need to renew the internal TLS certs."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "Intern altered critical cloud infrastructure permissions.",
+        "anomalyString": "s3:PutBucketAcl action performed by user dev_intern"
+      },
+      {
+        "id": 1,
+        "text": "Sensitive backup data was exposed to the internet.",
+        "anomalyString": "Bucket 'corp-customer-backups-2026' was made publicly accessible"
+      },
+      {
+        "id": 2,
+        "text": "Massive anonymous data exfiltration occurred.",
+        "anomalyString": "50GB of data transferred out"
+      },
+      {
+        "id": 3,
+        "text": "Cloud security baseline configuration was ignored.",
+        "anomalyString": "must be configured as private and encrypted"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "CPU spikes during backups are expected operational behavior.",
+        "anomalyString": "database CPU spiked to 100% during the backup"
+      },
+      {
+        "id": 1,
+        "text": "A mitigated DDoS attack is a successfully defended event, not the breach.",
+        "anomalyString": "A minor DDoS attack was mitigated by Cloudflare"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "clue",
+        "triggerValue": 1,
+        "sender": "PR Team",
+        "message": "A security researcher on Twitter just tagged us about an open AWS bucket. Is this true?"
+      }
+    ],
+    "verdict": "SOC2 CC6.6",
+    "remediationAdvice": "Enable AWS S3 Block Public Access at the account level. Implement infrastructure-as-code (IaC) scanning to prevent manual permission overrides."
+  },
+  {
+    "date": "2026-10-17",
+    "theme": "The Midnight Mover",
+    "evidenceDump": [
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-17T23:00:00Z",
+        "content": "Administrator account 'sys_admin_1' accessed the production database outside of approved change windows. The building HVAC system reported a minor fault."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-17T23:30:00Z",
+        "content": "Query executed: SELECT * FROM users; exported to local machine. Network bandwidth utilization reached 80%."
+      },
+      {
+        "type": "email",
+        "sender": "sys_admin_1@corp.example",
+        "title": "Late night work",
+        "content": "I'm pulling some prod data down to my personal laptop to test a script. Also, the printer on the 3rd floor is jammed."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Data Handling Policy",
+        "content": "Production data must not be copied to non-company owned devices or local workstations."
+      },
+      {
+        "type": "email",
+        "sender": "hr@corp.example",
+        "title": "Resignation",
+        "content": "Sys_admin_1 has submitted their 2-week notice to join a competitor."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "Admin performed unauthorized production access.",
+        "anomalyString": "accessed the production database outside of approved change windows"
+      },
+      {
+        "id": 1,
+        "text": "Admin admitted to copying data to an unmanaged device.",
+        "anomalyString": "pulling some prod data down to my personal laptop"
+      },
+      {
+        "id": 2,
+        "text": "Entire user table was exported locally.",
+        "anomalyString": "Query executed: SELECT * FROM users; exported to local machine"
+      },
+      {
+        "id": 3,
+        "text": "Data handling and transfer policies were flagrantly violated.",
+        "anomalyString": "Production data must not be copied to non-company owned devices"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "HVAC faults are facility issues, completely irrelevant to data theft.",
+        "anomalyString": "The building HVAC system reported a minor fault"
+      },
+      {
+        "id": 1,
+        "text": "High network bandwidth is normal during large backups or data transfers.",
+        "anomalyString": "Network bandwidth utilization reached 80%"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "clue",
+        "triggerValue": 1,
+        "sender": "DLP System",
+        "message": "CRITICAL ALERT: USB mass storage device connected to sys_admin_1 workstation."
+      }
+    ],
+    "verdict": "SOC2 CC6.1",
+    "remediationAdvice": "Revoke sys_admin_1's access immediately. Implement Data Loss Prevention (DLP) controls to block USB storage and unauthorized cloud uploads."
+  },
+  {
+    "date": "2026-10-18",
+    "theme": "The Ignored Update",
+    "evidenceDump": [
+      {
+        "type": "email",
+        "sender": "security_alerts@corp.example",
+        "title": "URGENT: Zero-Day in Web Server",
+        "content": "A critical RCE vulnerability (CVSS 10) affects our web server version. Patch required immediately. The coffee machine in the breakroom is out of beans."
+      },
+      {
+        "type": "email",
+        "sender": "it_ops@corp.example",
+        "title": "RE: URGENT",
+        "content": "We will patch it next month during the regular cycle. Too busy right now. I noticed a few delayed email deliveries this morning."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-18T04:00:00Z",
+        "content": "Unusual web shell activity detected on WebServer01. Alert: 500 Internal Server Error rate increased by 5%."
+      },
+      {
+        "type": "server_log",
+        "timestamp": "2026-10-18T04:15:00Z",
+        "content": "Malware payload executed. Unauthorized root access gained. Database service restarted automatically."
+      },
+      {
+        "type": "policy_snippet",
+        "title": "Vulnerability Management Policy",
+        "content": "Critical vulnerabilities (CVSS 9-10) must be patched within 24 hours of discovery."
+      }
+    ],
+    "clues": [
+      {
+        "id": 0,
+        "text": "A known, critical remote code execution flaw was identified.",
+        "anomalyString": "A critical RCE vulnerability (CVSS 10) affects our web server version"
+      },
+      {
+        "id": 1,
+        "text": "IT Operations explicitly ignored the emergency patching SLA.",
+        "anomalyString": "We will patch it next month during the regular cycle"
+      },
+      {
+        "id": 2,
+        "text": "The unpatched server was successfully exploited, granting root access.",
+        "anomalyString": "Malware payload executed. Unauthorized root access gained"
+      },
+      {
+        "id": 3,
+        "text": "Vulnerability management SLA was violated.",
+        "anomalyString": "Critical vulnerabilities (CVSS 9-10) must be patched within 24 hours"
+      }
+    ],
+    "redHerrings": [
+      {
+        "id": 0,
+        "text": "500 errors can be caused by regular traffic or application bugs.",
+        "anomalyString": "500 Internal Server Error rate increased by 5%"
+      },
+      {
+        "id": 1,
+        "text": "Service restarts are common automated recovery actions.",
+        "anomalyString": "Database service restarted automatically"
+      }
+    ],
+    "liveComms": [
+      {
+        "id": 0,
+        "triggerType": "time",
+        "triggerValue": 30,
+        "sender": "SOC Analyst",
+        "message": "I'm seeing weird outbound traffic from WebServer01 to an unknown IP. Did someone install a crypto miner?"
+      }
+    ],
+    "verdict": "ISO 27001 A.12.6.1",
+    "remediationAdvice": "Isolate WebServer01 immediately. Enforce SLA compliance for emergency patching of critical vulnerabilities, overriding standard change windows if necessary."
+  }
+]

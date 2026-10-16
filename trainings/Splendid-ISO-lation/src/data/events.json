@@ -1,0 +1,127 @@
+[
+  {
+    "id": "evt_1",
+    "title": "Fire Alarm Triggered",
+    "description": "A fire alarm rings unexpectedly. You observe staff evacuating. Three laptops are left wide open on desks with sensitive spreadsheets visible.",
+    "options": [
+      {
+        "text": "Record Minor NC (Clear Desk/Screen violation)",
+        "action": "minorNC"
+      },
+      { "text": "Record Major NC", "action": "majorNC" },
+      { "text": "Ignore it, safety first", "action": "none" }
+    ],
+    "correctAction": "minorNC",
+    "correctClause": "8.1",
+    "feedback": "Correct. While safety is paramount, clear screen policies should be habitual. A minor NC is appropriate."
+  },
+  {
+    "id": "evt_2",
+    "title": "Slack Accidental Paste",
+    "description": "You notice on a monitor that a DevOps engineer accidentally pasted a production database password into the #general channel.",
+    "options": [
+      {
+        "text": "Record Major NC (Information security incident)",
+        "action": "majorNC"
+      },
+      { "text": "Record Conformity", "action": "conformity" },
+      { "text": "Record Minor NC", "action": "minorNC" }
+    ],
+    "correctAction": "majorNC",
+    "correctClause": "8.24",
+    "feedback": "Correct. Exposure of production credentials in a public channel is a major security incident."
+  },
+  {
+    "id": "evt_3",
+    "title": "Unescorted Visitor",
+    "description": "You spot someone without a badge wandering the hallways looking for the restroom.",
+    "options": [
+      {
+        "text": "Record Minor NC (Physical security failure)",
+        "action": "minorNC"
+      },
+      { "text": "Help them find the restroom", "action": "none" },
+      { "text": "Record Conformity", "action": "conformity" }
+    ],
+    "correctAction": "minorNC",
+    "correctClause": "7.1",
+    "feedback": "Correct. Visitors must be escorted or properly badged at all times."
+  },
+  {
+    "id": "evt_4",
+    "title": "Server Room Propped Open",
+    "description": "The door to the main server room is propped open with a fire extinguisher 'for ventilation'.",
+    "options": [
+      { "text": "Record Conformity", "action": "conformity" },
+      { "text": "Record Major NC", "action": "majorNC" },
+      {
+        "text": "Record Minor NC (Physical access control failure)",
+        "action": "minorNC"
+      }
+    ],
+    "correctAction": "majorNC",
+    "correctClause": "7.1",
+    "feedback": "Correct. Propping open secure facilities completely bypasses physical access controls."
+  },
+  {
+    "id": "evt_5",
+    "title": "CEO Refuses Badge",
+    "description": "The CEO walks through the tailgating turnstile and yells 'I own the company, I don't need a badge!' when confronted by the guard.",
+    "options": [
+      {
+        "text": "Record Major NC (Management commitment failure)",
+        "action": "majorNC"
+      },
+      { "text": "Record Minor NC", "action": "minorNC" },
+      { "text": "Record Conformity", "action": "conformity" }
+    ],
+    "correctAction": "majorNC",
+    "correctClause": "5.1",
+    "feedback": "Correct. Top management must demonstrate commitment to the ISMS. Bypassing controls sets a terrible tone."
+  },
+  {
+    "id": "evt_6",
+    "title": "Phishing Simulation Hits",
+    "description": "IT runs a phishing test during your audit. 30% of the staff click the link and enter their credentials.",
+    "options": [
+      {
+        "text": "Record Minor NC (Awareness training ineffective)",
+        "action": "minorNC"
+      },
+      { "text": "Record Major NC", "action": "majorNC" },
+      { "text": "Ignore it", "action": "none" }
+    ],
+    "correctAction": "minorNC",
+    "correctClause": "6.3",
+    "feedback": "Correct. High click rates indicate that the security awareness program needs improvement."
+  },
+  {
+    "id": "evt_7",
+    "title": "USB Found on Floor",
+    "description": "You find a USB drive labeled 'Confidential Q4 Earnings' in the lobby.",
+    "options": [
+      { "text": "Plug it into your laptop", "action": "none" },
+      {
+        "text": "Record Minor NC (Media handling violation)",
+        "action": "minorNC"
+      },
+      { "text": "Record Major NC", "action": "majorNC" }
+    ],
+    "correctAction": "minorNC",
+    "correctClause": "8.12",
+    "feedback": "Correct. Removable media containing sensitive data should be securely managed, not lost."
+  },
+  {
+    "id": "evt_8",
+    "title": "Clean Desk Check",
+    "description": "After hours, you walk the floor. All desks are clear, papers are locked away, and whiteboards are erased.",
+    "options": [
+      { "text": "Record Minor NC", "action": "minorNC" },
+      { "text": "Record Conformity", "action": "conformity" },
+      { "text": "Record Major NC", "action": "majorNC" }
+    ],
+    "correctAction": "conformity",
+    "correctClause": "8.1",
+    "feedback": "Correct. The clean desk policy is being actively followed."
+  }
+]

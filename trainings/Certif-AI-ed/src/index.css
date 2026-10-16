@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bangers", cursive, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, monospace;
+  
+  --color-vp-bg: #fffdf2;
+  --color-vp-dark: #0f172a;
+  --color-vp-red: #ef4444;
+  --color-vp-orange: #f97316;
+  --color-vp-teal: #06b6d4;
+  --color-vp-yellow: #facc15;
+}
+
+body {
+  background-color: var(--color-vp-bg);
+  color: var(--color-vp-dark);
+  font-family: var(--font-sans);
+  background-image: radial-gradient(#cbd5e1 12%, transparent 12%);
+  background-size: 18px 18px;
+}
+
+h1, h2, h3, h4, .font-heading, .comic-font {
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Comic Book Style Components & Utilities */
+.comic-panel {
+  background-color: #ffffff;
+  border: 3px solid #0f172a;
+  box-shadow: 5px 5px 0px #0f172a;
+  border-radius: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.comic-panel:hover {
+  box-shadow: 7px 7px 0px #0f172a;
+}
+
+.comic-btn-primary {
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px #0f172a;
+  border-radius: 10px;
+  padding: 0.4rem 1.2rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comic-btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0f172a;
+  background-color: #fde047;
+}
+
+.comic-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0f172a;
+}
+
+.comic-btn-secondary {
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px #0f172a;
+  border-radius: 10px;
+  padding: 0.4rem 1.2rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comic-btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0f172a;
+  background-color: #f8fafc;
+}
+
+.comic-btn-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0f172a;
+}
+
+.comic-tag {
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.05em;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0px #0f172a;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.comic-caption-box {
+  background-color: #fef08a;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0px #0f172a;
+  padding: 8px 14px;
+  font-family: 'Comic Neue', sans-serif;
+  font-weight: 700;
+  color: #0f172a;
+  transform: rotate(-0.5deg);
+}
+
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px #0f172a;
+}
+
+.halftone-accent {
+  background-image: radial-gradient(#0f172a 18%, transparent 18%);
+  background-size: 10px 10px;
+  opacity: 0.15;
+}
+
+

@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer utilities {
+  .font-app-header {
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.05em;
+  }
+  
+  .font-app-body {
+    font-family: cursive, sans-serif;
+  }
+
+  .font-sans-ui {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* Story Ink Card & Panel Box Styles */
+  .app-panel {
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px #000000;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .app-panel-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px #000000;
+  }
+
+  .app-btn {
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 0.05em;
+    transition: all 0.1s ease;
+  }
+
+  .app-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000000;
+  }
+
+  .app-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+  }
+
+  /* Halftone Dot Pattern Backgrounds */
+  .bg-halftone-yellow {
+    background-color: #fef08a;
+    background-image: radial-gradient(#eab308 20%, transparent 20%);
+    background-size: 16px 16px;
+  }
+
+  .bg-halftone-blue {
+    background-color: #e0f2fe;
+    background-image: radial-gradient(#38bdf8 20%, transparent 20%);
+    background-size: 16px 16px;
+  }
+
+  .bg-halftone-dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.12) 15%, transparent 16%);
+    background-size: 12px 12px;
+  }
+
+  /* Speech Bubbles */
+  .speech-bubble {
+    position: relative;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 24px;
+    border-width: 14px 12px 0 0;
+    border-style: solid;
+    border-color: #ffffff transparent;
+    display: block;
+    width: 0;
+  }
+
+  .speech-bubble-border::before {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 22px;
+    border-width: 18px 15px 0 0;
+    border-style: solid;
+    border-color: #000000 transparent;
+    display: block;
+    width: 0;
+  }
+
+  /* Sound FX Pop Badge */
+  .app-pop {
+    animation: popBounce 0.4s ease-out forwards;
+  }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0.6) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+

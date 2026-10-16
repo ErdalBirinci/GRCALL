@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Shell build output
+dist/
+
+# Built training bundles.
+# These are produced by `npm run build:trainings` from the vendored sources in
+# trainings/ — they are ~60 MB of derived artifacts and are intentionally not tracked.
+public/t/
+
+# Local tooling scratch space (upstream checkouts used by scripts/vendor-trainings.mjs)
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #FFFBE6;
+}
+
+.comic-shadow {
+  box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+}
+
+.comic-shadow-sm {
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+@keyframes pageTurn {
+  0% {
+    transform: perspective(1200px) rotateY(-90deg);
+    transform-origin: left center;
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1200px) rotateY(0deg);
+    transform-origin: left center;
+    opacity: 1;
+  }
+}
+
+.animate-page-turn {
+  animation: pageTurn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}

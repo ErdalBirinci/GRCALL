@@ -1,0 +1,24 @@
+[
+  {
+    "date": "TUTORIAL",
+    "theme": "Onboarding",
+    "evidenceDump": [
+      {
+        "type": "email",
+        "title": "URGENT: Password Reset Required",
+        "sender": "admin@it-supp0rt.com",
+        "timestamp": "09:00 AM",
+        "content": "Please reset your password immediately using the link below to avoid account suspension.\n\nRegards,\nIT Support\nadmin@it-supp0rt.com"
+      }
+    ],
+    "clues": [
+      {
+        "id": 1,
+        "text": "Phishing email received from fake IT support.",
+        "anomalyString": "admin@it-supp0rt.com"
+      }
+    ],
+    "verdict": "MFA",
+    "remediationAdvice": "Multi-Factor Authentication (MFA) would prevent the attacker from accessing the account even if they obtained the password via phishing."
+  }
+]

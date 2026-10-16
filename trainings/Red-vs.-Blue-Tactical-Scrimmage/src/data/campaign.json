@@ -1,0 +1,101 @@
+{
+  "startingBudget": 10000,
+  "quarters": [
+    {
+      "quarter": 1,
+      "waves": [
+        { "turn": 1, "units": [{ "templateId": "phishing", "q": 0, "r": -9, "s": 9 }] },
+        { "turn": 3, "units": [{ "templateId": "phishing", "q": -2, "r": -9, "s": 11 }, { "templateId": "phishing", "q": 2, "r": -9, "s": 7 }] },
+        { "turn": 5, "units": [{ "templateId": "ransomware", "q": 0, "r": -9, "s": 9 }] }
+      ],
+      "intervention": {
+        "text": "The Board is watching our new cybersecurity initiative. We need to demonstrate basic resilience. I've secured a small budget extension if you can keep incidents to a minimum.",
+        "options": [
+          {
+            "text": "Invest in training",
+            "description": "+20% Defense, -$1,000 Budget",
+            "effect": { "blueDefenseMod": 0.2, "budgetMod": -1000 }
+          },
+          {
+            "text": "Request more funds",
+            "description": "+$2,000 Budget, -500 Reputation",
+            "effect": { "budgetMod": 2000, "reputationMod": -500 }
+          }
+        ]
+      }
+    },
+    {
+      "quarter": 2,
+      "waves": [
+        { "turn": 1, "units": [{ "templateId": "ransomware", "q": -3, "r": -8, "s": 11 }] },
+        { "turn": 3, "units": [{ "templateId": "phishing", "q": 3, "r": -8, "s": 5 }, { "templateId": "ransomware", "q": 0, "r": -9, "s": 9 }] },
+        { "turn": 5, "units": [{ "templateId": "worm", "q": -1, "r": -9, "s": 10 }] }
+      ],
+      "intervention": {
+        "text": "Attacks are escalating. We're seeing more sophisticated ransomware attempts. The Board expects proactive measures.",
+        "options": [
+          {
+            "text": "Deploy advanced EDR",
+            "description": "+25% Attack, -$2,500 Budget",
+            "effect": { "blueAttackMod": 0.25, "budgetMod": -2500 }
+          },
+          {
+            "text": "PR Campaign",
+            "description": "+1000 Reputation, -$1,500 Budget",
+            "effect": { "reputationMod": 1000, "budgetMod": -1500 }
+          }
+        ]
+      }
+    },
+    {
+      "quarter": 3,
+      "waves": [
+        { "turn": 1, "units": [{ "templateId": "worm", "q": 2, "r": -9, "s": 7 }, { "templateId": "phishing", "q": -4, "r": -7, "s": 11 }] },
+        { "turn": 2, "units": [{ "templateId": "ransomware", "q": -2, "r": -9, "s": 11 }] },
+        { "turn": 3, "units": [{ "templateId": "worm", "q": -2, "r": -9, "s": 11 }, { "templateId": "ransomware", "q": 4, "r": -7, "s": 3 }] },
+        { "turn": 4, "units": [{ "templateId": "phishing", "q": -1, "r": -8, "s": 9 }, { "templateId": "ransomware", "q": 3, "r": -8, "s": 5 }] },
+        { "turn": 5, "units": [{ "templateId": "worm", "q": 0, "r": -9, "s": 9 }, { "templateId": "worm", "q": 1, "r": -9, "s": 8 }] }
+      ],
+      "intervention": {
+        "text": "We are under a coordinated, massive assault. Multiple worms have breached the perimeter. Reputation is tanking. We must survive this quarter at all costs.",
+        "options": [
+          {
+            "text": "Emergency Response Team",
+            "description": "+30% Defense, +30% Attack, -$4,000 Budget",
+            "effect": { "blueDefenseMod": 0.3, "blueAttackMod": 0.3, "budgetMod": -4000 }
+          },
+          {
+            "text": "Downplay incidents",
+            "description": "+1500 Reputation, +10% Enemy Attack",
+            "effect": { "reputationMod": 1500, "redAttackMod": 0.1 }
+          }
+        ]
+      }
+    },
+    {
+      "quarter": 4,
+      "waves": [
+        { "turn": 1, "units": [{ "templateId": "apt", "q": 0, "r": -9, "s": 9 }] },
+        { "turn": 2, "units": [{ "templateId": "worm", "q": -3, "r": -8, "s": 11 }, { "templateId": "worm", "q": 3, "r": -8, "s": 5 }] },
+        { "turn": 3, "units": [{ "templateId": "apt", "q": -2, "r": -9, "s": 11 }, { "templateId": "apt", "q": 2, "r": -9, "s": 7 }] },
+        { "turn": 4, "units": [{ "templateId": "ransomware", "q": -1, "r": -9, "s": 10 }, { "templateId": "worm", "q": 1, "r": -9, "s": 8 }] },
+        { "turn": 5, "units": [{ "templateId": "apt", "q": 0, "r": -9, "s": 9 }, { "templateId": "worm", "q": -2, "r": -9, "s": 11 }, { "templateId": "worm", "q": 2, "r": -9, "s": 7 }] }
+      ],
+      "intervention": {
+        "text": "An Advanced Persistent Threat group is directly targeting our core databases. If they breach the endzone now, it's over. This is the final stand.",
+        "options": [
+          {
+            "text": "All Hands on Deck",
+            "description": "+50% Attack, +50% Defense, -$6,000 Budget",
+            "effect": { "blueAttackMod": 0.5, "blueDefenseMod": 0.5, "budgetMod": -6000 }
+          },
+          {
+            "text": "Hire external mercenaries",
+            "description": "+80% Attack, -2000 Reputation, -$3,000 Budget",
+            "effect": { "blueAttackMod": 0.8, "reputationMod": -2000, "budgetMod": -3000 }
+          }
+        ]
+      }
+    }
+  ]
+}

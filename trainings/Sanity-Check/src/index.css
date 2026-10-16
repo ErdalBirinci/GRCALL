@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #ffe818; /* Bright yellow background */
+  --color-brand-panel: #ffffff; /* White panels */
+  
+  /* Overriding fonts globally */
+  --font-sans: "Comic Neue", cursive, system-ui, sans-serif;
+  --font-heading: "Bangers", cursive, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Animations */
+  --animate-shimmer: shimmer 2s infinite;
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%) skewX(-12deg);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffe818; /* Vibrant yellow */
+    background-image: radial-gradient(#000000 2px, transparent 2px);
+    background-size: 24px 24px;
+    color: #000000;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 0px #fff;
+  }
+  
+  /* Generic buttons / Interactive elements */
+  button, .comic-button {
+    border: 3px solid #000 !important;
+    border-radius: 0px !important;
+    box-shadow: 4px 4px 0px 0px #000 !important;
+    font-family: var(--font-heading) !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.1s ease !important;
+  }
+  
+  button:active, .comic-button:active {
+    box-shadow: 0px 0px 0px 0px #000 !important;
+    transform: translate(4px, 4px) !important;
+  }
+  
+  button:disabled {
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 0.7;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 12px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #fff;
+    border-left: 3px solid #000;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #a855f7; /* Vibrant purple */
+    border: 3px solid #000;
+    border-radius: 0px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #9333ea;
+  }
+}

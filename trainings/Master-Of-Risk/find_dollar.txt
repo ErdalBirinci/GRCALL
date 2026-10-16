@@ -1,0 +1,71 @@
+      phaseName: `{currentPhase!.name} - ${stepLabels[gameState.currentPhaseStep]}`,
+        message: `{earnedPoints} Points Earned! New Level: ${newLevel}`,
+                    `"{entry.type}","${entry.phase}","${entry.step}","${entry.action.replace(/"/g, '""')}","${entry.impact.performance}","${entry.impact.cultureAgility}","${entry.impact.integrity}","${entry.impact.score}"`
+                  a.download = `GRC_Logs_${gameState.companyName.replace(/\\s+/g, '_')}_${Date.now()}.csv`;
+                  <span className={`font-mono text-xs font-bold ${gameState.metrics.performance < 40 ? "text-vp-red" : "text-emerald-400"}`}>
+                    animate={{ width: `${Math.min(100, Math.max(0, gameState.metrics.performance))}%` }}
+                    className={`h-full rounded-full ${gameState.metrics.performance < 40 ? "bg-gradient-to-r from-vp-red to-red-400" : "bg-gradient-to-r from-emerald-500 to-teal-400"}`}
+                  <span className={`font-mono text-xs font-bold ${gameState.metrics.riskResilience < 40 ? "text-vp-red" : gameState.metrics.riskResilience > 75 ? "text-emerald-400" : "text-vp-orange"}`}>
+                    animate={{ width: `${Math.min(100, Math.max(0, gameState.metrics.riskResilience))}%` }}
+                    className={`h-full rounded-full ${gameState.metrics.riskResilience < 40 ? "bg-gradient-to-r from-vp-red to-red-400" : gameState.metrics.riskResilience > 75 ? "bg-gradient-to-r from-emerald-500 to-teal-400" : "bg-gradient-to-r from-vp-orange to-vp-yellow"}`}
+                  <span className={`font-mono text-xs font-bold ${gameState.metrics.cultureAgility < 40 ? "text-vp-red" : gameState.metrics.cultureAgility > 75 ? "text-emerald-400" : "text-vp-orange"}`}>
+                    animate={{ width: `${Math.min(100, Math.max(0, gameState.metrics.cultureAgility))}%` }}
+                    className={`h-full rounded-full ${gameState.metrics.cultureAgility < 40 ? "bg-gradient-to-r from-vp-red to-red-400" : gameState.metrics.cultureAgility > 75 ? "bg-gradient-to-r from-emerald-500 to-teal-400" : "bg-gradient-to-r from-vp-orange to-vp-yellow"}`}
+                  <span className={`font-mono text-xs font-bold ${gameState.metrics.integrity < getStepProgress() ? "text-vp-orange" : "text-cyan-400"}`}>
+                    animate={{ width: `${Math.min(100, Math.max(0, gameState.metrics.integrity))}%` }}
+                    className={`h-full rounded-full ${gameState.metrics.integrity < getStepProgress() ? "bg-gradient-to-r from-vp-orange to-vp-yellow" : "bg-gradient-to-r from-cyan-500 to-blue-500"}`}
+                className={`flex-1 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all duration-200 cursor-pointer ${
+                className={`flex-1 py-1.5 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all duration-200 cursor-pointer ${
+                  key= {`{currentPhase.id}-${gameState.currentPhaseStep}`}
+                    className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all duration-300 rounded-lg cursor-pointer ${
+                    className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all duration-300 rounded-lg cursor-pointer ${
+                            key= {`{gameState.history.length - idx}-${record.decision}`}
+                            className={`border border-l-[3px] p-3 md:p-4 rounded-xl transition-all ${
+          className={`pb-2 text-xs font-bold uppercase tracking-widest transition-colors ${
+          className={`pb-2 text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-1.5 ${
+        className= {`{styles.bgBadge} ${styles.textBadge} p-2 rounded-lg mr-4 mt-0.5 font-mono text-xs font-black shrink-0 flex items-center justify-center w-8 h-8`}
+        ${(option.impacts?.performance !== 0 || option.impacts?.cultureAgility !== 0 || option.impacts?.integrity !== 0) && (
+            ${option.impacts?.cultureAgility !== 0 && (
+            ${option.impacts?.integrity !== 0 && (
+                ${(option.impacts?.performance !== 0 || option.impacts?.cultureAgility !== 0 || option.impacts?.integrity !== 0) && (
+                    ${option.impacts?.cultureAgility !== 0 && (
+                    ${option.impacts?.integrity !== 0 && (
+            className={`rounded-xl border transition-all duration-300 overflow-hidden ${
+                    className={`text-[11px] font-bold font-mono tracking-tight ${
+                className={`w-10 h-10 rounded-full border-[3px] flex items-center justify-center shrink-0 ml-2.5 transition-all duration-300 ${
+                          className={`w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          className={`ml-3 text-[11px] font-bold uppercase tracking-wider ${
+            className={`w-12 h-12 rounded-full border-[3px] flex items-center justify-center shrink-0 ml-1.5 transition-colors duration-300 ${
+            className={`ml-4 text-[13px] font-black uppercase tracking-widest ${
+              ${[0, 1, 2].map((qIdx) => {
+                      className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 rotate-45 transition-all duration-200 ${
+                        ${isDone ? "✓" : `Q{qIdx + 1}`}
+                      className={`ml-4 text-[10px] font-bold uppercase tracking-wider ${
+                      className= {`bg-{role.color}-500/20 p-2 rounded-full border border-${role.color}-500/30`}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                className={`p-4 rounded-xl text-left border flex flex-col gap-1 transition-all ${
+                className={`relative flex flex-col p-4 rounded-xl border text-left transition-all duration-300 ease-out hover:scale-[1.01] cursor-pointer ${
+                ${difficulty === level.id && (
+     endDescription = `Tebrikler ${companyName}! Tüm metrikleri harika bir dengede tuttunuz. Hem iş hedeflerine (Performans) ulaştınız hem de risk ve uyumluluk (Integrity) standartlarından ödün vermediniz. Oyunun şampiyonusunuz!`;
+     endDescription = `Tebrikler ${companyName}! Süreçleri asgari düzeyde de olsa başarıyla dengelediniz.`;
+      endDescription += `\n\n💡 Öneri: Görüntülediğimiz verilere göre stratejinizdeki en zayıf halka '${weakestPhaseInfo.phase}' fazı olarak öne çıkıyor. Bu fazdaki kararlarınızı gözden geçirerek işleyişi iyileştirebilirsiniz.`;
+    let text = `{framework?.replace('_', ' ')} GRCP Simulation Results - ${companyName}\n\n`;
+    text += `Result: ${isSuccess ? "CERTIFIED 🏆" : "AUDIT FAILED ❌"}\n`;
+    text += `Difficulty: ${difficulty}\n`;
+    text += `Total Score: ${points + (isSuccess ? 1000 : 0) + Math.round(metrics.integrity * 10)} Points\n`;
+    text += `Compliance: ${Math.round(metrics.integrity)}%\n\n`;
+    text += `Final Performance Target: ${Math.round(metrics.performance).toLocaleString()}%\n`;
+    text += `Team Culture & Agility: ${Math.round(metrics.cultureAgility)}%\n\n`;
+      `Company: ${companyName}`,
+      `Result: ${isSuccess ? "SUCCESSFUL" : "FAILED"} (Compliance: %${metrics.integrity})`,
+      `- Performance Target: ${metrics.performance.toLocaleString()}%`,
+      `- Culture & Agility: %${metrics.cultureAgility}`,
+      `- Compliance: %${metrics.integrity}`,
+          `  * ${f.phaseName}\n    Karar: ${f.decision}\n    Etki: ${f.feedback}`,
+          `  * ${f.phaseName}\n    Karar: ${f.decision}\n    Etki: ${f.feedback}`,
+      ...earnedAchievements.map((a) => `  * ${a.title}: ${a.description}`),
+    link.download = `GRC_Report_${companyName.replace(/\s+/g, "_")}.txt`;
+      ${activeTab === "summary" && (
+                  className={`grid grid-cols-5 items-center p-3.5 mb-1.5 rounded-xl border transition-all ${
+                    className={`font-mono font-bold text-base ${
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${

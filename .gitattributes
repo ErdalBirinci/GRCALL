@@ -1,0 +1,16 @@
+# Store text as LF in the repository and check it out natively per platform.
+# The 93 vendored trainings were committed upstream with a mix of CRLF and LF;
+# normalising keeps diffs meaningful when their sources are refreshed.
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.mp3 binary
+*.zip binary

@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FFFDF5;
+  --color-brand-surface: #ffffff;
+  --color-brand-text: #000000;
+  --color-brand-red: #FF3366;
+  --color-brand-orange: #FF6600;
+  --color-brand-teal: #00E5FF;
+  --color-brand-purple: #9D4EDD;
+  --color-brand-yellow: #FFD000;
+
+  --font-sans: "Comic Neue", cursive, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bangers", "Comic Neue", cursive, sans-serif;
+  --font-comic: "Bangers", cursive, sans-serif;
+  --font-marker: "Permanent Marker", cursive, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fixed Slate Scale with crisp high contrast comic tones */
+  --color-slate-50: #FFFDF5;
+  --color-slate-100: #F4EFEA;
+  --color-slate-200: #E2DBD0;
+  --color-slate-300: #C9C0B3;
+  --color-slate-400: #8C8275;
+  --color-slate-500: #5C5549;
+  --color-slate-600: #3D372E;
+  --color-slate-700: #26221C;
+  --color-slate-800: #14120E;
+  --color-slate-900: #000000;
+  --color-slate-950: #000000;
+  
+  /* Setting Accents */
+  --color-indigo-400: #FF6600;
+  --color-indigo-500: #00E5FF;
+  --color-indigo-600: #9D4EDD;
+  --color-emerald-400: #00E676;
+  --color-amber-400: #FFD000;
+  --color-amber-500: #FF9900;
+  --color-rose-400: #FF3366;
+  --color-rose-500: #FF3366;
+  
+  /* Typography Scaling */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.5rem;
+}
+
+body {
+  background-color: #FFFDF5;
+  color: #000000;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+}
+
+/* Comic Book Global Utilities */
+.font-comic {
+  font-family: "Bangers", cursive, sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.font-marker {
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+.font-comic-body {
+  font-family: "Comic Neue", cursive, sans-serif;
+  font-weight: 700;
+}
+
+.comic-border {
+  border: 3px solid #000000;
+}
+
+.comic-border-lg {
+  border: 4px solid #000000;
+}
+
+.comic-shadow {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.comic-shadow-md {
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+.comic-shadow-lg {
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+
+.comic-shadow-yellow {
+  box-shadow: 5px 5px 0px 0px #FFD000;
+}
+
+.comic-shadow-cyan {
+  box-shadow: 5px 5px 0px 0px #00E5FF;
+}
+
+.comic-box {
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+.comic-box-yellow {
+  background-color: #FFD000;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+.comic-box-cyan {
+  background-color: #00E5FF;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+.comic-box-pink {
+  background-color: #FF2E93;
+  color: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 5px 5px 0px 0px #000000;
+}
+
+/* Halftone dot pattern overlay */
+.halftone-bg {
+  background-color: #FFFDF5;
+  background-image: radial-gradient(#000000 15%, transparent 16%);
+  background-size: 14px 14px;
+}
+
+.halftone-bg-cyan {
+  background-color: #E0F7FA;
+  background-image: radial-gradient(#00E5FF 20%, transparent 21%);
+  background-size: 14px 14px;
+}
+
+.halftone-bg-yellow {
+  background-color: #FFFDE7;
+  background-image: radial-gradient(#FFD000 25%, transparent 26%);
+  background-size: 14px 14px;
+}
+
+/* Comic Speech Bubble Tail */
+.speech-bubble-left {
+  position: relative;
+}
+.speech-bubble-left::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  bottom: 16px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 14px 8px 0;
+  border-color: transparent #000000 transparent transparent;
+}
+.speech-bubble-left::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 18px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 10px 6px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+@layer utilities {
+  .shadow-sm { box-shadow: 3px 3px 0px 0px #000000; border: 3px solid #000000; }
+  .shadow-md { box-shadow: 5px 5px 0px 0px #000000; border: 3px solid #000000; }
+  .shadow-lg { box-shadow: 7px 7px 0px 0px #000000; border: 4px solid #000000; }
+  .shadow-xl { box-shadow: 10px 10px 0px 0px #000000; border: 4px solid #000000; }
+  
+  .border-2 { border-width: 3px; border-color: #000000; }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #FFFDF5;
+    border-left: 2px solid #000000;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #FFD000;
+    border: 2px solid #000000;
+    border-radius: 0px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #FF6600;
+  }
+}
+

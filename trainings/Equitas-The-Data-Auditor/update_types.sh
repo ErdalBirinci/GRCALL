@@ -1,0 +1,1 @@
+sed -i "s/export type ObjectiveType/export interface ExpertInsight {\n  id: string;\n  text: string;\n  effectType: 'SYNTHETIC_DISCOUNT' | 'PII_BONUS' | 'MORALE_BOOST' | 'NO_EFFECT';\n  effectValue: number;\n}\n\nexport type ObjectiveType/" src/types.ts

@@ -1,0 +1,38 @@
+[
+  {
+    "role_id": "role_ciso",
+    "title": "CISO (Chief Information Security Officer)",
+    "description": "Kuruluşun teknoloji altyapısını ve siber güvenlik stratejisini yönetirsiniz. GRCP kapsamında sistemleri ve verileri güvence altına almak ('Perform' ve 'Review') ana odak noktanızdır. Güvenlik ve teknoloji yatırımlarına ağırlık verirken işletme kültürünü gözden kaçırmamaya dikkat etmelisiniz.",
+    "starting_metrics": {
+      "performance": 0,
+      "cultureAgility": -5,
+      "integrity": 0,
+      "riskResilience": 15
+    },
+    "hidden_bias": "cultureAgility"
+  },
+  {
+    "role_id": "role_cro",
+    "title": "CRO (Chief Risk Officer)",
+    "description": "Kurumsal risk yönetimi ve iş performansının başındaki isimsiniz. GRCP çerçevesinde riskleri iş hedefleriyle eşleştirmek ('Align') ve risk tolerans sınırlarını belirlemek sizin sorumluluğunuzda. Operasyonel hedeflere ulaşmaya çalışırken uyum ve etik (Integrity) standartlarından taviz vermemelisiniz.",
+    "starting_metrics": {
+      "performance": 15,
+      "cultureAgility": 0,
+      "integrity": -5,
+      "riskResilience": 0
+    },
+    "hidden_bias": "integrity"
+  },
+  {
+    "role_id": "role_cco",
+    "title": "CCO (Chief Compliance Officer)",
+    "description": "Regülasyonlar, yasal uyum ve kurumsal etik değerlerin koruyucususunuz. GRCP'nin yasal bağlamını anlamak ('Learn') ve organizasyonu buna göre yönlendirmek görevinizdir. Kurallara harfiyen uymak isterken iş süreçlerini yavaşlatmamaya ve performansı düşürmemeye dikkat etmelisiniz.",
+    "starting_metrics": {
+      "performance": -5,
+      "cultureAgility": 0,
+      "integrity": 15,
+      "riskResilience": 0
+    },
+    "hidden_bias": "performance"
+  }
+]

@@ -1,0 +1,620 @@
+@import "tailwindcss";
+
+:root {
+    --bg-color: #f7f5ea;
+    --pane-bg: #ffffff;
+    --comic-yellow: #ffde00;
+    --comic-yellow-hover: #ffe74c;
+    --comic-red: #e63946;
+    --comic-cyan: #0284c7;
+    --comic-cyan-bright: #00b4d8;
+    --comic-green: #10b981;
+    --comic-orange: #f97316;
+    --comic-purple: #8b5cf6;
+    --comic-white: #ffffff;
+    --text-color: #0f172a;
+    --border-black: #000000;
+    --shadow-black: 5px 5px 0px #000000;
+    --shadow-small: 3px 3px 0px #000000;
+    --font-heading: 'Bangers', cursive, sans-serif;
+    --font-marker: 'Permanent Marker', cursive, sans-serif;
+    --font-body: 'Comic Neue', 'Fira Code', cursive, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(rgba(255, 222, 0, 0.45) 16%, transparent 17%),
+        radial-gradient(rgba(2, 132, 199, 0.25) 16%, transparent 17%);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-weight: 700;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: 15px;
+    position: relative;
+}
+
+/* Floating Comic Burst Badges */
+.comic-burst-badge {
+    position: absolute;
+    z-index: 25;
+    background: var(--comic-yellow);
+    color: #000;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    pointer-events: none;
+}
+.comic-burst-top-left {
+    top: 6px;
+    left: 20px;
+    background: var(--comic-yellow);
+}
+.comic-burst-top-right {
+    top: 6px;
+    right: 20px;
+    background: var(--comic-cyan-bright);
+    color: #000;
+    transform: rotate(2deg);
+}
+
+#game-container {
+    height: 100%;
+    width: 100%;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Comic Header / Hero Control Center */
+.comic-header {
+    background: #ffffff;
+    border: 3.5px solid var(--border-black);
+    box-shadow: var(--shadow-black);
+    border-radius: 8px;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.header-title-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.comic-logo-icon {
+    font-size: 2rem;
+    filter: drop-shadow(2px 2px 0 #000);
+}
+
+.comic-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: #000;
+    text-shadow: 2px 2px 0px var(--comic-yellow);
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.comic-title-sub {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--comic-cyan);
+    text-shadow: 1.5px 1.5px 0px #000;
+}
+
+.comic-sound-tag {
+    font-family: var(--font-heading);
+    background: var(--comic-red);
+    color: #fff;
+    padding: 3px 10px;
+    border: 2.5px solid #000;
+    box-shadow: 2.5px 2.5px 0 #000;
+    font-size: 0.95rem;
+    transform: rotate(5deg) scale(1.05);
+    margin-left: 8px;
+}
+
+/* Status Bar */
+.comic-status-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.comic-status-box {
+    background: #f8fafc;
+    border: 2.5px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    border-radius: 6px;
+    padding: 4px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 92px;
+}
+
+.comic-score-box {
+    background: var(--comic-yellow);
+    color: #000;
+}
+.comic-score-box .status-label {
+    color: #000 !important;
+}
+
+.status-label {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+
+.comic-status-box .value {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    line-height: 1;
+    color: #000;
+    margin-top: 2px;
+}
+
+.comic-val-danger { color: var(--comic-red) !important; font-size: 1.6rem !important; }
+.comic-val-score { color: #000 !important; text-shadow: none !important; font-size: 1.6rem !important; }
+.max-val { font-family: var(--font-heading); font-size: 1rem; color: #64748b; }
+
+.health-good { color: #059669 !important; }
+.health-warn { color: #d97706 !important; }
+.health-crit { color: var(--comic-red) !important; }
+
+/* Main Layout & Panels */
+.comic-main-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 16px;
+}
+
+.comic-panel {
+    flex: 1;
+    background: var(--pane-bg);
+    border: 3.5px solid var(--border-black);
+    box-shadow: var(--shadow-black);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+#left-pane {
+    flex: 1.35;
+}
+
+.comic-caption-box {
+    background: var(--comic-yellow);
+    color: #000;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    padding: 7px 16px;
+    border-bottom: 3.5px solid var(--border-black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: none;
+}
+.cyan-caption {
+    background: #00b4d8;
+    color: #000;
+}
+
+.panel-icon {
+    font-size: 1.25rem;
+}
+
+/* Terminal Log Containers */
+.terminal-log {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    background-color: #fcfbf7;
+}
+
+/* Comic Log Speech Bubble Style (Light Theme) */
+.log-entry {
+    animation: comicPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: #ffffff;
+    border: 2.5px solid #000;
+    box-shadow: 3.5px 3.5px 0 #000;
+    border-radius: 6px;
+    padding: 9px 13px;
+    word-break: break-word;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+}
+
+.log-entry.log-warn {
+    background: #fff0f3;
+    border-color: #000;
+}
+.log-entry.log-success {
+    background: #ecfdf5;
+    border-color: #000;
+}
+.log-entry.log-system {
+    background: #f0f9ff;
+    border-color: #000;
+}
+
+.log-header-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px dashed #cbd5e1;
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+.log-tag-badge {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    padding: 1px 7px;
+    border: 1.5px solid #000;
+    border-radius: 4px;
+    color: #000;
+    text-transform: uppercase;
+}
+.badge-threat { background: var(--comic-red); color: #fff; }
+.badge-ok { background: #10b981; color: #fff; }
+.badge-info { background: #00b4d8; color: #000; }
+.badge-edge { background: var(--comic-yellow); color: #000; }
+.badge-system { background: var(--comic-purple); color: #fff; }
+
+.timestamp {
+    font-family: var(--font-heading);
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.log-body-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.text-dim { color: #64748b; }
+.text-warning { color: #d97706; font-weight: bold; }
+.text-error { color: #dc2626; font-weight: bold; }
+.text-success { color: #059669; font-weight: bold; }
+.text-info { color: #0f172a; }
+.text-system { color: #0284c7; font-weight: bold; }
+
+/* Tabs */
+.comic-tabs {
+    display: flex;
+    border-bottom: 3.5px solid var(--border-black);
+    background: #e2e8f0;
+}
+
+.tab-btn {
+    flex: 1;
+    background: #f1f5f9;
+    border: none;
+    border-right: 2.5px solid var(--border-black);
+    color: #475569;
+    padding: 10px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.15s ease;
+    outline: none;
+}
+
+.tab-btn:hover {
+    background: #ffffff;
+    color: #000;
+}
+
+.tab-btn.active {
+    background: var(--comic-yellow);
+    color: #000;
+    border-bottom: 3.5px solid #000;
+    box-shadow: inset 0 -3px 0 #000;
+    font-size: 1.25rem;
+}
+
+.tab-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Command Input */
+.comic-input-box {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    border: 3px solid var(--border-black);
+    box-shadow: 4px 4px 0 #000;
+    border-radius: 6px;
+    margin: 12px;
+    gap: 8px;
+}
+
+.prompt-symbol {
+    font-family: var(--font-heading);
+    color: #0284c7;
+    font-size: 1.15rem;
+}
+
+#dlp-command {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #0f172a;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.comic-send-btn {
+    background: var(--comic-red);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    padding: 4px 16px;
+    border: 2px solid #000;
+    box-shadow: 2.5px 2.5px 0 #000;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.comic-send-btn:hover {
+    background: #ef4444;
+    transform: translate(-1px, -1px);
+    box-shadow: 3.5px 3.5px 0 #000;
+}
+
+.comic-send-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+@keyframes comicPop {
+    0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes comicThwip {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.5) rotate(-5deg); color: #ff2a5f; }
+    60% { transform: scale(0.88) rotate(3deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes comicPopValue {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.6) translateY(-4px) rotate(4deg); color: #eab308; }
+    70% { transform: scale(0.92) translateY(0); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.animate-pop {
+    animation: comicPopValue 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    display: inline-block;
+}
+
+.animate-thwip {
+    animation: comicThwip 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    display: inline-block;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 9px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--comic-yellow);
+    border: 2px solid #000;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ffe74c;
+}
+
+/* Comic Modals */
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+.comic-modal-box {
+    background: #ffffff;
+    border: 4px solid var(--border-black);
+    box-shadow: 8px 8px 0px #000000;
+    border-radius: 10px;
+    width: 620px;
+    max-width: 92%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.comic-modal-header {
+    background: var(--comic-yellow);
+    padding: 14px 20px;
+    border-bottom: 3.5px solid var(--border-black);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comic-action-burst {
+    font-family: var(--font-heading);
+    background: var(--comic-red);
+    color: #fff;
+    padding: 2px 8px;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+    font-size: 1.1rem;
+    transform: rotate(-6deg);
+}
+
+.comic-modal-title {
+    color: #000;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.comic-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fdfbf7;
+}
+
+.comic-dialog-bubble {
+    background: #ffffff;
+    border: 2.5px solid #000;
+    box-shadow: 3.5px 3.5px 0 #000;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0f172a;
+}
+
+.threat-bubble { border-color: #000; background: #fff0f3; }
+.role-bubble { border-color: #000; background: #f0f9ff; }
+
+.comic-highlight-yellow { color: #d97706; font-family: var(--font-heading); font-size: 1.15rem; }
+.comic-highlight-red { color: #dc2626; font-family: var(--font-heading); font-size: 1.15rem; }
+.comic-highlight-cyan { color: #0284c7; font-family: var(--font-heading); font-size: 1.15rem; }
+
+.comic-dialog-bubble ul {
+    margin-top: 6px;
+    padding-left: 14px;
+}
+
+.comic-warning-banner {
+    background: #fef2f2;
+    border: 2.5px solid var(--comic-red);
+    box-shadow: 3px 3px 0 #000;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.comic-subtitle {
+    color: #475569;
+    font-size: 1rem;
+}
+
+.comic-textarea {
+    width: 100%;
+    height: 140px;
+    background: #ffffff;
+    border: 3px solid #000;
+    color: #0f172a;
+    font-family: var(--font-body);
+    font-weight: 700;
+    padding: 12px;
+    resize: none;
+    border-radius: 6px;
+    outline: none;
+    box-shadow: inset 2px 2px 4px rgba(0,0,0,0.08);
+}
+
+.comic-textarea:focus {
+    border-color: #0284c7;
+}
+
+.comic-modal-footer {
+    padding: 14px 20px;
+    border-top: 3.5px solid var(--border-black);
+    background: #f1f5f9;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.comic-btn-start, .comic-btn-save {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    font-family: var(--font-heading) !important;
+    font-size: 1.3rem !important;
+    border: 3px solid #000 !important;
+    box-shadow: 4px 4px 0 #000 !important;
+    border-radius: 6px !important;
+    padding: 8px 24px !important;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.comic-btn-start:hover, .comic-btn-save:hover {
+    background: #059669 !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #000 !important;
+}
+
+.comic-btn-cancel {
+    background: #64748b !important;
+    color: #fff !important;
+    font-family: var(--font-heading) !important;
+    font-size: 1.2rem !important;
+    border: 3px solid #000 !important;
+    box-shadow: 4px 4px 0 #000 !important;
+    border-radius: 6px !important;
+    padding: 8px 18px !important;
+}

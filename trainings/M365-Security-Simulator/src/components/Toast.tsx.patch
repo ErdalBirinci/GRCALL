@@ -1,0 +1,16 @@
+--- src/components/Toast.tsx
++++ src/components/Toast.tsx
+@@ -4,2 +4,3 @@
+ import { Award, X } from 'lucide-react';
++import { Celebration } from './Celebration';
+ 
+@@ -19,2 +20,3 @@
+     <AnimatePresence>
+       {isVisible && (
++        <>
++        <Celebration />
+         <motion.div
+@@ -42,2 +44,3 @@
+         </motion.div>
++        </>
+       )}

@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+body {
+  font-family: 'Comic Neue', cursive;
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes crt-off {
+  0% { 
+    transform: scale(1, 1);
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+  }
+  20% { 
+    transform: scale(1, 0.01);
+    opacity: 1;
+    filter: brightness(10) saturate(0) contrast(100);
+    background-color: white;
+  }
+  60% { 
+    transform: scale(0.01, 0.01);
+    opacity: 1;
+    filter: brightness(20) saturate(0) contrast(100);
+    background-color: white;
+  }
+  100% { 
+    transform: scale(0, 0);
+    opacity: 0;
+    filter: brightness(0);
+  }
+}
+
+.animate-crt-off {
+  animation: crt-off 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  transform-origin: center center;
+}

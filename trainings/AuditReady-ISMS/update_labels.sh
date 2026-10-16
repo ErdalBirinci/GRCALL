@@ -1,0 +1,1 @@
+sed -i 's/className="text-slate-500 font-semibold text-\[10px\] uppercase tracking-wider"/className="bg-yellow-300 border-2 border-black px-2 py-1 shadow-[2px_2px_0px_#000] text-black font-bold text-[10px] uppercase tracking-wider -rotate-2 inline-block"/g' src/components/AuditDashboard.tsx

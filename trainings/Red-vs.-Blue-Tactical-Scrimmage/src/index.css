@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Comic Sans MS", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #fdf8e3;
+  background-image: radial-gradient(#d4d4d8 2px, transparent 2px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+.font-heading {
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.05em;
+}
+
+.comic-panel {
+  background-color: white;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  border-radius: 0;
+}
+
+.comic-panel-blue {
+  background-color: #bfdbfe;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  border-radius: 0;
+}
+
+.comic-panel-red {
+  background-color: #fecaca;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  border-radius: 0;
+}
+
+.comic-panel-yellow {
+  background-color: #fef08a;
+  border: 4px solid black;
+  box-shadow: 6px 6px 0px black;
+  border-radius: 0;
+}
+
+.comic-button {
+  background-color: #fbbf24;
+  border: 4px solid black;
+  box-shadow: 4px 4px 0px black;
+  text-transform: uppercase;
+  font-family: 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  transition: all 0.1s;
+  border-radius: 0;
+}
+
+.comic-button:hover {
+  background-color: #f59e0b;
+}
+
+.comic-button:active {
+  box-shadow: 0px 0px 0px black;
+  transform: translate(4px, 4px);
+}
+
+.comic-button:disabled {
+  background-color: #e5e5e5;
+  color: #a3a3a3;
+  cursor: not-allowed;
+}
+
+.comic-text {
+  font-family: "Comic Neue", "Comic Sans MS", cursive;
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes laser-shoot {
+  0% { stroke-dashoffset: 1; opacity: 1; stroke-width: 6px; }
+  80% { opacity: 1; stroke-width: 4px; }
+  100% { stroke-dashoffset: -1; opacity: 0; stroke-width: 0px; }
+}
+
+.animate-laser {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: laser-shoot 0.4s ease-out forwards;
+}
+
+@keyframes shield-pulse {
+  0% { filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.5)); stroke: rgba(99, 102, 241, 0.5); }
+  50% { filter: drop-shadow(0 0 15px rgba(99, 102, 241, 1)); stroke: rgba(99, 102, 241, 1); stroke-width: 3px; }
+  100% { filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.5)); stroke: rgba(99, 102, 241, 0.5); }
+}
+
+.shield-active {
+  animation: shield-pulse 2s infinite;
+}
+
+@keyframes dissolve {
+  0% { opacity: 1; filter: contrast(1) blur(0px); transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.8; filter: contrast(2) blur(2px); transform: scale(1.1) rotate(5deg); }
+  100% { opacity: 0; filter: contrast(5) blur(10px); transform: scale(0) rotate(-10deg); }
+}
+
+.unit-destroy {
+  animation: dissolve 0.5s ease-out forwards;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes grid-fade {
+  0% { opacity: 0; filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0px); }
+}
+
+.animate-grid-fade {
+  animation: grid-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

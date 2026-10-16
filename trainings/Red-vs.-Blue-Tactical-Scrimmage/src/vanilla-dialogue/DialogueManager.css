@@ -1,0 +1,141 @@
+.dialogue-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  transition: opacity 0.5s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.dialogue-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dialogue-skip-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  z-index: 10000;
+}
+
+.dialogue-skip-btn:hover {
+  background: #ffffff;
+  color: #0f172a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dialogue-avatars {
+  position: absolute;
+  bottom: 140px;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+  pointer-events: none;
+}
+
+.dialogue-avatar {
+  width: 160px;
+  height: 220px;
+  background: #e2e8f0;
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.5;
+  transform: scale(0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-weight: bold;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  background-size: cover;
+  background-position: center;
+}
+
+.dialogue-avatar.active {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.dialogue-box {
+  width: 90%;
+  max-width: 800px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+  position: relative;
+  min-height: 140px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.dialogue-speaker-badge {
+  position: absolute;
+  top: -16px;
+  left: 32px;
+  background: #3b82f6;
+  color: white;
+  padding: 6px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dialogue-speaker-badge.right {
+  left: auto;
+  right: 32px;
+  background: #0f172a;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.3);
+}
+
+.dialogue-text {
+  color: #1e293b;
+  font-size: 20px;
+  line-height: 1.6;
+  margin-top: 8px;
+  min-height: 64px;
+  font-weight: 500;
+}
+
+.dialogue-next-indicator {
+  position: absolute;
+  bottom: 20px;
+  right: 32px;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 600;
+  animation: dialoguePulse 1.5s infinite;
+}
+
+@keyframes dialoguePulse {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.5; transform: translateY(2px); }
+}

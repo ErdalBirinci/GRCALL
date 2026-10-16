@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .bg-grid-dots {
+    background-image: radial-gradient(#d1d5db 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+  .bg-grid-dots-amber {
+    background-image: radial-gradient(#fde047 2px, transparent 2px);
+    background-size: 20px 20px;
+  }
+  .bg-grid-dots-dark {
+    background-image: radial-gradient(#374151 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+}
+
+@keyframes float-xp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.2);
+  }
+}
+
+.animate-float-xp {
+  animation: float-xp 1.2s ease-out forwards;
+}
+
+@keyframes pulse-aura {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.9);
+  }
+}
+
+.animate-aura {
+  animation: pulse-aura 2s infinite ease-in-out;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}
+

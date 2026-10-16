@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #fdf6e3 !important;
+    background-image: radial-gradient(#94a3b8 2px, transparent 2px) !important;
+    background-size: 16px 16px !important;
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif !important;
+    font-weight: 700;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bangers', cursive !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+  }
+
+  /* Target headers, panels, cards */
+  .bg-white, .bg-slate-50, .bg-slate-100, .bg-slate-800, 
+  .bg-indigo-50, .bg-red-50, .bg-amber-50, .bg-emerald-50, .bg-indigo-600 {
+    border: 3px solid #000 !important;
+    box-shadow: 4px 4px 0px #000 !important;
+    border-radius: 8px !important;
+  }
+
+  /* Make borders thick and black everywhere */
+  [class*="border-"] {
+    border-color: #000 !important;
+  }
+  
+  /* Select all elements with a class that is exactly "border" or starts with "border " */
+  .border {
+    border-width: 3px !important;
+  }
+  .border-b, .border-t, .border-l, .border-r {
+    border-width: 3px !important;
+  }
+
+  /* Comic buttons */
+  button {
+    border: 3px solid #000 !important;
+    box-shadow: 4px 4px 0px #000 !important;
+    border-radius: 8px !important;
+    font-family: 'Bangers', cursive !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    transition: transform 0.1s, box-shadow 0.1s !important;
+  }
+
+  button:active {
+    transform: translate(3px, 3px) !important;
+    box-shadow: 1px 1px 0px #000 !important;
+  }
+  
+  /* Hard shadows for all shadow classes */
+  [class*="shadow"] {
+    box-shadow: 4px 4px 0px #000 !important;
+  }
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "scenario_id": "sc_align_shadow_ai",
+    "scenario_text": "Şirketin pazarlama ekibi, pazar trendlerini ve müşteri verilerini daha hızlı analiz edebilmek için bilgi işlem departmanının onayından geçmemiş, bulut tabanlı bir 'Gölge Yapay Zeka' (Shadow AI) aracı kullanmaya başladı. Araç, kampanya dönüşüm oranlarını %30 artırmış olsa da hassas müşteri verileri şirket dışı ve güvenliği doğrulanmamış bir bulut sunucusuna yükleniyor. Hedefleri hizalama (Align) aşamasında bu durumu nasıl ele alacaksınız?",
+    "role_specific_options": {
+      "role_ciso": [
+        {
+          "text": "Araca olan tüm erişimi anında güvenlik duvarından bloke et ve yetkisiz yazılım kullanımı nedeniyle pazarlama ekibi hakkında güvenlik ihlali raporu tut.",
+          "impacts": {
+            "performance": -15,
+            "cultureAgility": -20,
+            "integrity": 15,
+            "riskResilience": 15
+          }
+        },
+        {
+          "text": "Pazarlama ekibiyle acil bir toplantı yap. Aracın güvenlik risklerini açıklayarak kullanımı geçici olarak durdur ve aynı işlevselliği sağlayacak onaylı, güvenilir bir alternatif bulmak için ortak çalışma başlat.",
+          "impacts": {
+            "performance": 5,
+            "cultureAgility": 15,
+            "integrity": 15,
+            "riskResilience": 20
+          }
+        },
+        {
+          "text": "Müdahale etmenin kampanya performansını düşüreceğini düşünerek şimdilik görmezden gel, ancak ağ trafiğini arka planda kendi inisiyatifinle gizlice izlemeye başla.",
+          "impacts": {
+            "performance": 15,
+            "cultureAgility": 0,
+            "integrity": -25,
+            "riskResilience": -30
+          }
+        }
+      ],
+      "role_cro": [
+        {
+          "text": "Olası bir veri ihlalinin KVKK/GDPR kapsamında yaratacağı maksimum para cezasını (küresel cironun %4'ü) hesapla ve yönetime acil uyarı raporu sunarak aracı tamamen yasaklat.",
+          "impacts": {
+            "performance": -10,
+            "cultureAgility": -15,
+            "integrity": 10,
+            "riskResilience": 20
+          }
+        },
+        {
+          "text": "Riskleri şirketin gelir artırıcı hedefleriyle karşılaştıran bir etki ve maliyet analizi yap. Kabul edilebilir risk sınırları (risk appetite) çerçevesinde aracı güvenli bir şekilde kullanabilmenin yollarını aramak için pazarlama, hukuk ve BT'yi bir araya getir.",
+          "impacts": {
+            "performance": 10,
+            "cultureAgility": 20,
+            "integrity": 10,
+            "riskResilience": 15
+          }
+        },
+        {
+          "text": "Riskli olsa da kampanyanın getirdiği finansal büyüme çok büyük olduğu için risk iştahı (risk appetite) eşiğini esnet ve kullanımın devamını sağla.",
+          "impacts": {
+            "performance": 25,
+            "cultureAgility": 5,
+            "integrity": -20,
+            "riskResilience": -20
+          }
+        }
+      ],
+      "role_cco": [
+        {
+          "text": "İlgili yapay zeka aracının Gizlilik Sözleşmesini ve Veri İşleme Kurallarını detaylıca yasal süzgeçten geçir; KVKK/GDPR uyumunu sağlayacak hukuki bir zemin oluşana dek proje kullanımını durdur.",
+          "impacts": {
+            "performance": 0,
+            "cultureAgility": 15,
+            "integrity": 25,
+            "riskResilience": 15
+          }
+        },
+        {
+          "text": "Pazarlama direktörüne resmi ihlal tutanağı göndererek süreçten haberdar olmayan yönetim kuruluna durumu etik bir ihlal olarak şikayet et.",
+          "impacts": {
+            "performance": -15,
+            "cultureAgility": -25,
+            "integrity": 20,
+            "riskResilience": 5
+          }
+        },
+        {
+          "text": "Uygulamada yasal bir sorun çıkmaması adına müşterilere gönderilen aydınlatma metinlerini yüzeysel bir ifadeyle güncelleyip (örn: 'algoritmik destek alınabilir'), aracı mevcut haliyle aklamaya çalış.",
+          "impacts": {
+            "performance": 10,
+            "cultureAgility": -5,
+            "integrity": -30,
+            "riskResilience": -15
+          }
+        }
+      ]
+    }
+  }
+]

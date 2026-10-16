@@ -1,0 +1,44 @@
+[
+  {
+    "option_id": "ciso_opt2",
+    "outcome_title": "Güvenlik ve Çeviklik Dengesi Kuruldu!",
+    "oceg_reference": "Perform Phase: Intentional Control Design & Proactive Communication",
+    "explanation": "Pazarlama departmanına keskin bir 'Hayır' demek yerine, 'Nasıl Güvenli Yaparız?' yaklaşımı sergilediniz. Bu karar, gölge BT (Shadow IT) sorununun kök nedenine inerken işletmenin operasyonel hızını da korumasını sağladı. Şirket hedeflerini engellemeyen güvenilir teknoloji çözümleri bulmak İlkeli Performansın (Principled Performance) kalbidir.",
+    "lesson_learned": "Güvenlik birimleri iş süreçlerini durduran duvarlar değil, kurumun güvenle daha hızlı gitmesini sağlayan yüksek performanslı fren sistemleri olmalıdır."
+  },
+  {
+    "option_id": "ciso_opt1",
+    "outcome_title": "Sistem Güvende, Ancak Şirket Kültürü Zedelendi!",
+    "oceg_reference": "Align Phase: Failure to Understand Business Context & Siloed Thinking",
+    "explanation": "Yalnızca kendi departmanınızın güvenlik metriklerine odaklanarak aracı anında engellediniz ve bir denge aramadınız. Veriler o an için güvende kalsa da, pazarlama hedeflerini baltaladınız ve birimler arası güven ortamını zedeleyerek tipik bir 'Silo' yaklaşımı sergilediniz. Katı engelleme mantığı, çalışanların bir dahaki sefere yeni araçları sizden tamamen gizlemesine (Shadow IT'nin büyümesine) neden olacaktır.",
+    "lesson_learned": "İş birimlerinin hedeflerini hiçe sayan katı güvenlik önlemleri, uzun vadede şeffaflığı düşürür ve tespit edilemeyen gölge riskleri artırır."
+  },
+  {
+    "option_id": "cro_opt2",
+    "outcome_title": "Riskler ve Fırsatlar Kusursuzca Dengelendi!",
+    "oceg_reference": "Align Phase: Objective & Risk Alignment (Risk Appetite)",
+    "explanation": "Riski ne tamamen reddettiniz ne de körü körüne kabul ettiniz. İşletmenin pazar payı hedeflerini (fırsat) KVKK/GDPR cezalarıyla (risk) aynı masada, şeffafça değerlendirdiniz. Çapraz fonksiyonlu bu ortak akıl yürütme (Pazarlama, Hukuk, BT), organizasyonun 'Risk İştahı'nı kısıtlayan bir bariyer değil, stratejik bir pusula olarak kullanmasını sağladı.",
+    "lesson_learned": "Etkili risk yönetimi fırsatlardan tamamen kaçınmak değil, hedeflere ulaşırken hangi risklerin ne ölçüde kabul edilebilir olduğunu proaktif olarak belirlemektir."
+  },
+  {
+    "option_id": "cro_opt3",
+    "outcome_title": "Kısa Vadeli Kazanç, Uzun Vadeli Felaket!",
+    "oceg_reference": "Learn & Align Phases: Failure in Ethical Decision Making",
+    "explanation": "Salt finansal getiri uğruna şirketin belirlenmiş risk iştahı sınırlarını ihlal ettiniz ve derin uyum zafiyetlerini görmezden geldiniz. Bu karar kısa vadede analiz ve kampanya hızını artırsa da, olası bir veri sızıntısında şirketi iflasa sürükleyebilecek yasal ve itibari yıkımlara zemin hazırladı. Ayrıca organizasyona 'para için kural çiğnenebilir' gibi çok zehirli bir mesaj verdiniz.",
+    "lesson_learned": "İlkeli performans, kısa vadeli finansal hedefler uğruna etik ve yasal sınırların asla esnetilmemesini gerektirir."
+  },
+  {
+    "option_id": "cco_opt1",
+    "outcome_title": "Yasal Güvence Altında Yenilikçilik İşletildi!",
+    "oceg_reference": "Learn & Perform Phases: Adherence to External Requirements",
+    "explanation": "Organizasyonu dış regülasyonlar (KVKK/GDPR) ile başarılı bir şekilde uyumlayarak operasyonların meşru ve sürdürülebilir bir devamlılık kazanmasını sağladınız. Yapay zeka aracını kategorik olarak kötülemek yerine sözleşme kapsamlarını ve veri işleme süreçlerini yasal süzgeçten geçirmek, işletmenin güven içinde yenilik yapmasına zemin hazırladı.",
+    "lesson_learned": "Etik ve Uyum departmanı yalnızca 'kural koyucu bir polis' değil; şirketin yasal bariyerlere çarpmadan rekabetçi kalmasını sağlayan stratejik bir rotacıdır."
+  },
+  {
+    "option_id": "cco_opt3",
+    "outcome_title": "Kağıt Üzerinde Uyum, Gerçekte İhlal (Göstermelik Uyum)!",
+    "oceg_reference": "Perform Phase: Ineffective Controls & Window-Dressing",
+    "explanation": "Sırf projeler yavaşlamasın diye müşterilere sunulan hukuki aydınlatma metnindeki kelimelerle oynamayı seçtiniz. Bu 'göstermelik' (window-dressing) uyum, ilkeli itibarın zıttıdır. Olası bir incelemede regülatörler tarafından 'kasıtlı ihmal ve yanıltma' (willful blindness) sayılarak ceza oranını fahiş şekilde katlayacaktır (aggravating factor).",
+    "lesson_learned": "Evraklarda yasal görünmeye çalışmak, özünde ilkeli davranmak ile aynı şey değildir; göstermelik uyum kurum kültürünü içten içe çürütür."
+  }
+]

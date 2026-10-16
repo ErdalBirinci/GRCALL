@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-comic: "Bangers", cursive, sans-serif;
+  
+  --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  body {
+    cursor: crosshair;
+    background-color: #f3f4f6;
+  }
+  button, a {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .font-comic {
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .comic-panel {
+    background: #ffffff;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    position: relative;
+    border-radius: 8px;
+  }
+
+  .comic-panel-yellow {
+    background: #fef08a;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    position: relative;
+    border-radius: 8px;
+  }
+
+  .comic-panel-red {
+    background: #fca5a5;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    position: relative;
+    border-radius: 8px;
+  }
+
+  .comic-panel-blue {
+    background: #93c5fd;
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0px #000000;
+    position: relative;
+    border-radius: 8px;
+  }
+
+  .comic-button {
+    background-color: #fef08a;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+    border-radius: 6px;
+  }
+  .comic-button:hover {
+    background-color: #fde047;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000000;
+  }
+  .comic-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+  }
+
+  .comic-button-red {
+    background-color: #fca5a5;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+    border-radius: 6px;
+  }
+  .comic-button-red:hover {
+    background-color: #f87171;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000000;
+  }
+  .comic-button-red:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+  }
+
+  .comic-button-blue {
+    background-color: #93c5fd;
+    border: 3px solid #000000;
+    box-shadow: 4px 4px 0px #000000;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+    border-radius: 6px;
+  }
+  .comic-button-blue:hover {
+    background-color: #60a5fa;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000000;
+  }
+  .comic-button-blue:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000000;
+  }
+
+  .animate-shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  
+  .animate-damage {
+    animation: flashDamage 0.5s ease-out;
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .glitch-anim {
+    animation: glitch 1s linear infinite;
+  }
+
+  .halftone-bg {
+    background-image: radial-gradient(#000 15%, transparent 16%), radial-gradient(#000 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    opacity: 0.08;
+  }
+
+  .crt-overlay {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.05) 50%
+    );
+    background-size: 100% 4px;
+    opacity: 0.5;
+  }
+  
+  .terminal-font { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+  
+  .color-bg { background-color: #fffbeb; }
+  .color-fg { color: #1e293b; }
+  .color-accent { color: #2563eb; }
+  .color-alert { color: #dc2626; }
+
+  .bg-comic-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 0, 0, 0.1) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 2px, transparent 2px);
+  }
+
+  .progress-stripes {
+    background-image: linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.15) 50%,
+      rgba(0, 0, 0, 0.15) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 1rem 1rem;
+    animation: progress-move 2s linear infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes progress-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 1rem 1rem; }
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glitch {
+  2%, 64% { transform: translate(2px,0) skew(0deg); }
+  4%, 60% { transform: translate(-2px,0) skew(0deg); }
+  62% { transform: translate(0,0) skew(5deg); }
+}
+
+@keyframes flashDamage {
+  0% { box-shadow: inset 0 0 0 10px #dc2626; }
+  100% { box-shadow: inset 0 0 0 0 #dc2626; }
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fef08a;
+  border-left: 3px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 4px;
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0059C8;
+}

@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-vp-bg: #f8fafc;
+  --color-vp-dark: #0f172a;
+  --color-vp-red: #ef4444;
+  --color-vp-orange: #f59e0b;
+  --color-vp-teal: #06b6d4;
+  --color-vp-violet: #8b5cf6;
+  --color-vp-yellow: #facc15;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-comic: "Bangers", cursive, sans-serif;
+}
+
+body {
+  background-color: #fdfdfd;
+  background-image: radial-gradient(#06b6d4 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  color: #0f172a;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Authentic Comic Book Aesthetic Utilities (Light Theme) */
+.comic-border {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px #000;
+}
+
+.comic-border-cyan {
+  border: 3px solid #0891b2;
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.comic-border-amber {
+  border: 3px solid #d97706;
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.comic-border-rose {
+  border: 3px solid #e11d48;
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.comic-shadow {
+  box-shadow: 6px 6px 0px #000;
+  transition: all 0.15s ease-in-out;
+}
+
+.comic-shadow:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #000;
+}
+
+.comic-panel {
+  border: 4px solid #000;
+  background-color: #fff;
+  box-shadow: 6px 6px 0px #000;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.comic-button {
+  border: 3px solid #000;
+  background: #facc15;
+  color: #000;
+  box-shadow: 4px 4px 0px #000;
+  transition: all 0.1s ease-in-out;
+  border-radius: 8px;
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.comic-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000;
+  background: #fde047;
+}
+
+.comic-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0f172a;
+}
+
+.comic-speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 5px 5px 0px #0f172a;
+}
+
+.comic-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 28px;
+  border-width: 14px 14px 0;
+  border-style: solid;
+  border-color: #0f172a transparent;
+  display: block;
+  width: 0;
+}
+
+.comic-badge {
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 2px solid #0f172a;
+  box-shadow: 2px 2px 0px #0f172a;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 2px solid #cbd5e1;
+}
+::-webkit-scrollbar-thumb {
+  background: #06b6d4;
+  border: 2px solid #0f172a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
+
+.comic-title {
+  font-family: 'Bangers', cursive;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 4px 4px 0 #000;
+  letter-spacing: 2px;
+}
+
+.comic-rotate-1 { transform: rotate(-1deg); }
+.comic-rotate-2 { transform: rotate(1deg); }

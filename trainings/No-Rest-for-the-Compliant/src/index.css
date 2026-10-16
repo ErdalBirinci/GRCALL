@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Luckiest+Guy&family=Permanent+Marker&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-bangers: "Bangers", cursive;
+  --font-comic: "Comic Neue", cursive, sans-serif;
+  --font-marker: "Permanent Marker", cursive;
+  --font-luckiest: "Luckiest Guy", cursive;
+}
+
+/* Comic Book Global Utilities */
+.font-bangers {
+  font-family: var(--font-bangers);
+}
+
+.font-comic {
+  font-family: var(--font-comic);
+}
+
+.font-marker {
+  font-family: var(--font-marker);
+}
+
+.font-luckiest {
+  font-family: var(--font-luckiest);
+}
+
+/* Halftone Backgrounds */
+.bg-halftone-yellow {
+  background-color: #fef08a;
+  background-image: radial-gradient(#eab308 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-dots {
+  background-color: #fffdf5;
+  background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-blue {
+  background-color: #bae6fd;
+  background-image: radial-gradient(#0284c7 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-red {
+  background-color: #fecdd3;
+  background-image: radial-gradient(#e11d48 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* Comic Heavy Ink Borders & Hard Shadows */
+.comic-card {
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0px 0px #000;
+  background-weight: bold;
+}
+
+.comic-card-lg {
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.comic-btn {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+  transition: all 0.15s ease-in-out;
+}
+
+.comic-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #000;
+}
+
+.comic-badge {
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+/* Speech Bubble Tail */
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 32px;
+  border-width: 16px 16px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+  z-index: 1;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 30px;
+  border-width: 18px 18px 0;
+  border-style: solid;
+  border-color: #000000 transparent;
+  display: block;
+  width: 0;
+  z-index: 0;
+}
+
+/* Comic Starburst Polygon */
+.comic-burst {
+  clip-path: polygon(10% 0%, 25% 15%, 45% 0%, 55% 15%, 75% 0%, 85% 20%, 100% 10%, 90% 35%, 100% 55%, 85% 70%, 100% 85%, 75% 80%, 60% 100%, 45% 85%, 25% 100%, 15% 80%, 0% 90%, 10% 65%, 0% 45%, 15% 30%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 4px;
+}
+

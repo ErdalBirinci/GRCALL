@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", cursive, sans-serif;
+  --font-comic: "Comic Neue", cursive, sans-serif;
+  --font-bangers: "Bangers", impact, cursive;
+  --font-marker: "Permanent Marker", cursive;
+}
+
+body {
+  color: #000;
+  font-family: var(--font-comic);
+  background-color: #fef9c3;
+}
+
+.font-bangers {
+  font-family: var(--font-bangers);
+  letter-spacing: 0.05em;
+}
+
+.font-marker {
+  font-family: var(--font-marker);
+}
+
+.font-comic {
+  font-family: var(--font-comic);
+}
+
+/* Halftone Dot Patterns */
+.bg-halftone-dots {
+  background-color: #fef08a;
+  background-image: radial-gradient(#000000 18%, transparent 18%), radial-gradient(#000000 18%, transparent 18%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.bg-halftone-blue {
+  background-color: #bae6fd;
+  background-image: radial-gradient(#0284c7 20%, transparent 20%);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-pink {
+  background-color: #fbcfe8;
+  background-image: radial-gradient(#db2777 20%, transparent 20%);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-white {
+  background-color: #ffffff;
+  background-image: radial-gradient(#cbd5e1 25%, transparent 25%);
+  background-size: 12px 12px;
+}
+
+/* Comic Box Shadow Utilities */
+.shadow-comic {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.shadow-comic-lg {
+  box-shadow: 7px 7px 0px 0px #000000;
+}
+
+.shadow-comic-xl {
+  box-shadow: 10px 10px 0px 0px #000000;
+}
+
+.shadow-comic-sm {
+  box-shadow: 3px 3px 0px 0px #000000;
+}
+
+.shadow-comic-red {
+  box-shadow: 5px 5px 0px 0px #dc2626;
+}
+
+/* Comic Speech Bubble Tails */
+.comic-bubble {
+  position: relative;
+  border: 3px solid #000;
+  background: #ffffff;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.comic-bubble-tail-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 14px solid #000;
+}
+
+.comic-bubble-tail-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 32px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid #fff;
+  z-index: 1;
+}
+
+/* Comic Approved & Failed Stamps */
+.stamp-approved {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  color: #16a34a;
+  background-color: #dcfce7;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 900;
+  font-family: var(--font-bangers);
+  border: 6px solid #000;
+  padding: 0.5rem 2rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  animation: comic-stamp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 20;
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.stamp-failed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(12deg);
+  color: #dc2626;
+  background-color: #fee2e2;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 900;
+  font-family: var(--font-bangers);
+  border: 6px solid #000;
+  padding: 0.5rem 2rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  animation: comic-stamp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 20;
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+@keyframes comic-stamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.5) rotate(-30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-6px) rotate(-1deg); }
+  80% { transform: translateX(6px) rotate(1deg); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Comic Sans", sans-serif;
+  --font-comic: "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Comic Sans", sans-serif;
+  --font-bangers: "Bangers", system-ui, sans-serif;
+  
+  --color-comic-yellow: #ffde00;
+  --color-comic-red: #e72324;
+  --color-comic-blue: #0b53c1;
+  --color-comic-lightblue: #4ea8de;
+}
+
+body {
+  background-color: #f0f0f0;
+  background-image: radial-gradient(#cccccc 15%, transparent 15%), radial-gradient(#cccccc 15%, transparent 15%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  20% { transform: translate(-3px, 0px) rotate(-1deg); }
+  40% { transform: translate(3px, -2px) rotate(1deg); }
+  60% { transform: translate(-1px, 2px) rotate(0deg); }
+  80% { transform: translate(1px, -1px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out both;
+}
+
+@keyframes flash-red {
+  0% { background-color: rgba(231, 35, 36, 0.4); }
+  50% { background-color: rgba(231, 35, 36, 0); }
+  100% { background-color: rgba(231, 35, 36, 0); }
+}
+
+.animate-flash {
+  animation: flash-red 0.6s ease-in-out;
+}

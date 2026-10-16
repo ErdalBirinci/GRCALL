@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
+    background-color: #fffbeb;
+    color: #0f172a;
+    background-image: radial-gradient(#d97706 0.75px, transparent 0.75px);
+    background-size: 12px 12px;
+  }
+
+  h1, h2, h3, h4, .font-bangers {
+    font-family: 'Bangers', cursive, sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .font-marker {
+    font-family: 'Permanent Marker', cursive, sans-serif;
+  }
+
+  .font-comic {
+    font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
+  }
+}
+
+/* Comic / Pop-Art Utilities */
+
+.bg-halftone {
+  background-image: radial-gradient(#000 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.bg-halftone-yellow {
+  background-color: #fef08a;
+  background-image: radial-gradient(#eab308 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-cyan {
+  background-color: #cffafe;
+  background-image: radial-gradient(#06b6d4 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-rose {
+  background-color: #ffe4e6;
+  background-image: radial-gradient(#e11d48 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-dark {
+  background-color: #18181b;
+  background-image: radial-gradient(#3f3f46 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+/* Comic Borders & Solid Offset Shadows */
+
+.comic-panel {
+  border: 3.5px solid #000;
+  box-shadow: 5px 5px 0px 0px #000;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.comic-panel-lg {
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px 0px #000;
+  background-color: #ffffff;
+}
+
+.comic-panel-yellow {
+  border: 3.5px solid #000;
+  box-shadow: 5px 5px 0px 0px #000;
+  background-color: #fef08a;
+}
+
+.comic-panel-dark {
+  border: 3.5px solid #000;
+  box-shadow: 6px 6px 0px 0px #000;
+  background-color: #18181b;
+  color: #ffffff;
+}
+
+.comic-btn {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 0.05em;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+.comic-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000;
+}
+
+.comic-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.comic-btn-yellow {
+  background-color: #facc15;
+  color: #000;
+}
+
+.comic-btn-yellow:hover:not(:disabled) {
+  background-color: #fde047;
+}
+
+.comic-btn-teal {
+  background-color: #2dd4bf;
+  color: #000;
+}
+
+.comic-btn-teal:hover:not(:disabled) {
+  background-color: #5eead4;
+}
+
+.comic-btn-red {
+  background-color: #f87171;
+  color: #000;
+}
+
+.comic-btn-red:hover:not(:disabled) {
+  background-color: #fca5a5;
+}
+
+.comic-btn-blue {
+  background-color: #60a5fa;
+  color: #000;
+}
+
+.comic-btn-blue:hover:not(:disabled) {
+  background-color: #93c5fd;
+}
+
+.comic-badge {
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px 0px #000;
+  font-family: 'Bangers', cursive, sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.comic-tag-yellow {
+  background-color: #fef08a;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0px 0px #000;
+  font-weight: bold;
+}
+
+.comic-header-banner {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+  background-color: #fde047;
+  color: #000;
+  padding: 4px 12px;
+  font-family: 'Bangers', cursive, sans-serif;
+  display: inline-block;
+  transform: rotate(-1deg);
+}
+
+/* Custom Comic Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #fef3c7;
+  border-left: 2px solid #000;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 0px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}

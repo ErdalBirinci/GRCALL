@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Comic Neue', cursive, sans-serif;
+  --font-display: 'Bangers', cursive;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-2deg); }
+  75% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+}
+
+@keyframes pulse-fast {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-float-up {
+  animation: floatUp 1.5s ease-out forwards;
+}
+
+.animate-pulse-fast {
+  animation: pulse-fast 0.5s ease-in-out infinite;
+}
+
+.bg-halftone {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.bg-halftone-danger {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.2) 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+  background-color: #fca5a5;
+}
+
+.bg-halftone-success {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+  background-color: #86efac;
+}
+
+.bg-halftone-warning {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+  background-color: #fde047;
+}
+
+.comic-border {
+  border: 4px solid #000;
+}
+.comic-border-lg {
+  border: 6px solid #000;
+}
+
+.comic-shadow {
+  box-shadow: 6px 6px 0 0 #000;
+}
+
+.comic-shadow-lg {
+  box-shadow: 12px 12px 0 0 #000;
+}
+
+.comic-shadow-sm {
+  box-shadow: 4px 4px 0 0 #000;
+}
+
+.starburst {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.05) 10px,
+    rgba(0,0,0,0.05) 20px
+  );
+}
+
+.diagonal-stripes-danger {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(220, 38, 38, 0.2) 20px,
+    rgba(220, 38, 38, 0.2) 40px
+  );
+}

@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Neue", "Inter", cursive, sans-serif;
+  --font-neue: "Comic Neue", cursive, sans-serif;
+  --font-bangers: "Bangers", impact, sans-serif;
+  --font-marker: "Permanent Marker", cursive, sans-serif;
+}
+
+/* Halftone & Paper Backgrounds */
+.bg-halftone {
+  background-color: #fffdf5;
+  background-image: radial-gradient(#000000 0.75px, transparent 0.75px);
+  background-size: 12px 12px;
+}
+
+.bg-halftone-yellow {
+  background-color: #fef08a;
+  background-image: radial-gradient(#000000 0.8px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-cyan {
+  background-color: #cff4fc;
+  background-image: radial-gradient(#0891b2 0.8px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.bg-halftone-red {
+  background-color: #ffe4e6;
+  background-image: radial-gradient(#e11d48 0.8px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+/* Shadows & Borders */
+.hero-box {
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.hero-box-lg {
+  border: 4px solid #000000;
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+.hero-box-sm {
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.hero-btn {
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px 0px #000000;
+  transition: all 0.1s ease;
+  font-weight: 700;
+}
+
+.hero-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+
+.hero-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+/* Speech Bubble Pointer */
+.speech-bubble {
+  position: relative;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #000000;
+}
+
+.speech-bubble-white::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 26px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid #ffffff;
+  z-index: 10;
+}
+
+/* Text stroke */
+.hero-text-stroke {
+  -webkit-text-stroke: 1.5px #000000;
+  paint-order: stroke fill;
+}
+
+.hero-text-stroke-lg {
+  -webkit-text-stroke: 2.5px #000000;
+  paint-order: stroke fill;
+}
+

@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Comic Neue', cursive;
+  }
+}
+
+@layer utilities {
+  .font-bangers {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+  }
+  
+  .comic-border {
+    border: 4px solid #000;
+  }
+
+  .comic-shadow {
+    box-shadow: 6px 6px 0px 0px #000;
+  }
+
+  .comic-panel {
+    border: 4px solid #000;
+    box-shadow: 6px 6px 0px 0px #000;
+    border-radius: 8px;
+  }
+  
+  .comic-panel-sm {
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px 0px #000;
+    border-radius: 6px;
+  }
+  
+  .comic-badge {
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0px 0px #000;
+  }
+
+  .halftone-bg {
+    background-color: #fcd34d; /* yellow-300 */
+    background-image: radial-gradient(#000 15%, transparent 16%), radial-gradient(#000 15%, transparent 16%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .halftone-bg-light {
+    background-image: radial-gradient(#cbd5e1 15%, transparent 16%), radial-gradient(#cbd5e1 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+
+  .pipe-flow {
+    stroke-dasharray: 15;
+    stroke-linecap: round;
+  }
+  
+  .flow-paused {
+    stroke: transparent;
+  }
+  
+  .flow-active {
+    stroke: #10B981;
+    filter: drop-shadow(0 0 5px #10B981);
+    animation: flow-animate 1s linear infinite;
+  }
+  
+  .flow-leak {
+    stroke: #EF4444;
+    filter: drop-shadow(0 0 5px #EF4444);
+    animation: flow-animate 1s linear infinite, pulsate-leak 1s ease-in-out infinite;
+  }
+  
+  @keyframes flow-animate {
+    from {
+      stroke-dashoffset: 30;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pulsate-leak {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px #EF4444);
+    }
+    50% {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 2px #EF4444);
+    }
+  }
+}

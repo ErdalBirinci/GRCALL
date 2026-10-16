@@ -1,0 +1,129 @@
+{
+  "phases": [
+    {
+      "phase": 1,
+      "title": "Act 1: Terminology Bootcamp",
+      "subtitle": "ISO 27000 Vocabulary Cheatsheet",
+      "icon": "BookOpen",
+      "tips": [
+        {
+          "term": "CIA Triad",
+          "definition": "Confidentiality (authorized access), Integrity (data accuracy/completeness), Availability (accessible when needed).",
+          "detectiveNote": "Always check which leg of the CIA triad is threatened before selecting controls!"
+        },
+        {
+          "term": "Risk Assessment vs Risk Treatment",
+          "definition": "Assessment identifies and quantifies threats & vulnerabilities; Treatment applies controls (Mitigate, Avoid, Transfer, Accept).",
+          "detectiveNote": "You cannot treat a risk until you have assessed its impact and likelihood."
+        },
+        {
+          "term": "ISMS Scope",
+          "definition": "The exact boundaries (locations, systems, processes, business units) covered by the ISO 27001 implementation.",
+          "detectiveNote": "If a server is outside the ISMS Scope, it isn't governed by your certification!"
+        },
+        {
+          "term": "Statement of Applicability (SoA)",
+          "definition": "The master document listing all Annex A controls, justifying why each is included or excluded.",
+          "detectiveNote": "Auditors will ALWAYS demand to inspect the SoA first!"
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "Act 2: Stakeholder Battle",
+      "subtitle": "Boardroom Communication Strategy",
+      "icon": "Users",
+      "tips": [
+        {
+          "term": "CFO Language (ROI & Risk Exposure)",
+          "definition": "Translate technical vulnerabilities into financial impact (e.g. 'reduces potential regulatory fines by $2M').",
+          "detectiveNote": "Never use pure jargon like 'SHA-256 HMAC' with the CFO without linking it to revenue protection!"
+        },
+        {
+          "term": "CTO Language (Agility & SLA)",
+          "definition": "Focus on zero downtime, automated DevSecOps pipelines, and maintaining cloud service uptime SLAs.",
+          "detectiveNote": "Frame security controls as accelerators for rapid deployment, not bureaucratic roadblocks."
+        },
+        {
+          "term": "HR & Legal Alignment",
+          "definition": "Emphasize employee privacy, GDPR/CCPA regulatory compliance, and non-disclosure governance.",
+          "detectiveNote": "Legal cares about liabilities and statutory fines; HR cares about employee trust and policy clarity."
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "Act 3: Threat Attack & Risk Radar",
+      "subtitle": "ISO 27005 Threat Treatment Matrix",
+      "icon": "ShieldAlert",
+      "tips": [
+        {
+          "term": "Mitigate (Modify Risk)",
+          "definition": "Apply security controls (e.g., patching, firewalls, MFA) to reduce likelihood or impact.",
+          "detectiveNote": "Best for production servers and high-value customer databases!"
+        },
+        {
+          "term": "Avoid (Eliminate Risk)",
+          "definition": "Discontinue or alter the risky activity altogether (e.g., shutting down an legacy unencrypted portal).",
+          "detectiveNote": "Use when the risk exposure far outweighs the business value of the legacy feature."
+        },
+        {
+          "term": "Transfer (Share Risk)",
+          "definition": "Shift financial impact to a third party (e.g., purchasing Cyber Insurance or migrating physical servers to cloud SLA).",
+          "detectiveNote": "Ideal for catastrophic physical disasters like data center fires!"
+        },
+        {
+          "term": "Accept (Retain Risk)",
+          "definition": "Formally acknowledge low-impact risk without taking action when control costs exceed risk cost.",
+          "detectiveNote": "Only acceptable for low-impact sandbox dev servers with non-sensitive data!"
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "title": "Act 4: Policy Patrol",
+      "subtitle": "Internal Compliance Red Flags",
+      "icon": "Search",
+      "tips": [
+        {
+          "term": "Phishing & Email Leaks",
+          "definition": "Suspicious links, unauthorized external file sharing, or credentials sent via plain text.",
+          "detectiveNote": "Action: REJECT immediately & route to Organizational Security Controls (Annex A.5)."
+        },
+        {
+          "term": "Clean Desk & Screen Lock",
+          "definition": "Unattended unlocked laptops, written passwords on sticky notes, or cleartext keys on whiteboards.",
+          "detectiveNote": "Action: REJECT & route to Physical Security Controls (Annex A.7)."
+        },
+        {
+          "term": "Unapproved SaaS (Shadow IT)",
+          "definition": "Employees uploading confidential source code or PII to unsanctioned personal cloud storage.",
+          "detectiveNote": "Action: REJECT & enforce Technological Security Controls (Annex A.8)."
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "title": "Act 5: Auditor Boss Battle",
+      "subtitle": "Lead Auditor Compliance Formulas",
+      "icon": "Award",
+      "tips": [
+        {
+          "term": "Clause 4 (Context of Organization)",
+          "definition": "Determine internal and external issues, interested parties, and ISMS scope boundaries.",
+          "detectiveNote": "Auditor query: 'How do you determine interested parties?' -> Point to Scope Matrix!"
+        },
+        {
+          "term": "Clause 6 (Planning & Risk Assessment)",
+          "definition": "Define information security objectives and formally document risk treatment plans.",
+          "detectiveNote": "Auditor query: 'Where is your risk treatment methodology documented?' -> Reference ISO 27005 Plan!"
+        },
+        {
+          "term": "Clause 9 & 10 (Evaluation & Improvement)",
+          "definition": "Conduct management reviews, internal audits, and document corrective actions for non-conformities.",
+          "detectiveNote": "Auditor query: 'Show evidence of continuous improvement' -> Present Management Review Minutes!"
+        }
+      ]
+    }
+  ]
+}

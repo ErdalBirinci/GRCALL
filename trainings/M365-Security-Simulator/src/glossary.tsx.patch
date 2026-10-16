@@ -1,0 +1,51 @@
+--- src/glossary.tsx
++++ src/glossary.tsx
+@@ -34,2 +34,35 @@
+ 
++export const expertInsights: Record<string, string> = {
++  "Zero Trust": "Microsoft Learn: Implement a Zero Trust security model. Key pillars include verify explicitly, use least privilege access, and assume breach. https://learn.microsoft.com/en-us/security/zero-trust/",
++  "MFA": "Best Practice: Enable MFA for all administrative accounts immediately. Microsoft recommends using the Authenticator app with number matching over SMS. https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks",
++  "Multi-Factor Authentication": "Best Practice: Enable MFA for all administrative accounts immediately. Microsoft recommends using the Authenticator app with number matching over SMS.",
++  "Conditional Access": "Microsoft Learn: Conditional Access is the zero-trust policy engine. Start with 'Require MFA for admins' and 'Block legacy authentication'. https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
++  "Phishing": "Best Practice: Configure Microsoft Defender for Office 365 anti-phishing policies. Enable impersonation protection for executives. https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/anti-phishing-protection-about",
++  "MFA Fatigue": "Best Practice: Prevent MFA fatigue by enabling number matching and limiting the number of MFA prompts allowed per hour. https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match",
++  "Number Matching": "Microsoft Learn: Number matching prevents accidental approvals. It is now the default for Microsoft Authenticator push notifications.",
++  "Legacy Authentication": "Best Practice: Block legacy authentication (like POP3/IMAP) using Conditional Access, as it doesn't support MFA and is a common attack vector.",
++  "RBAC": "Microsoft Learn: Use RBAC to grant only the permissions users need. Avoid assigning the Global Administrator role to day-to-day users.",
++  "PIM": "Best Practice: Use Privileged Identity Management (PIM) for Just-In-Time and time-bound admin access. Require approval or MFA for activation.",
++  "Privileged Identity Management": "Best Practice: Use Privileged Identity Management (PIM) for Just-In-Time and time-bound admin access.",
++  "Defender for Office 365": "Microsoft Learn: Set up Safe Links and Safe Attachments policies in Defender for Office 365 to block malicious URLs and files in real-time.",
++  "Safe Attachments": "Best Practice: Enable Safe Attachments for SharePoint, OneDrive, and Microsoft Teams, not just Exchange emails.",
++  "Safe Links": "Best Practice: Ensure Safe Links is enabled for Office 365 Apps for Enterprise so users are protected within Word, Excel, and PowerPoint.",
++  "BEC": "Best Practice: Business Email Compromise often bypasses standard filters. Use advanced AI detection in Defender for Office 365 and enable DMARC/DKIM/SPF.",
++  "DLP": "Microsoft Learn: Create DLP policies to prevent accidental sharing of sensitive data (like credit cards or SSNs) outside your organization.",
++  "Data Loss Prevention": "Microsoft Learn: Create DLP policies to prevent accidental sharing of sensitive data (like credit cards or SSNs) outside your organization.",
++  "Sensitivity Labels": "Best Practice: Train users to apply sensitivity labels. Configure auto-labeling for highly sensitive regulatory data.",
++  "Secure Score": "Microsoft Learn: Microsoft Secure Score helps assess your security posture. Aim for a score above 65-70% and prioritize 'Regressed' actions.",
++  "Unified Audit Logs": "Best Practice: Enable Unified Audit Logging. It's essential for incident response, allowing you to trace attacker activities across M365."
++};
++
+ export const getEncounteredTerms = (
+@@ -62,3 +95,3 @@
+ 
+-export const parseGlossaryText = (text: string, onTermClick: (term: string, definition: string) => void) => {
++export const parseGlossaryText = (text: string, onTermClick: (term: string, definition: string) => void, expertMode: boolean = false) => {
+   if (!text) return text;
+@@ -87,4 +120,4 @@
+           }}
+-          className="cursor-pointer border-b-[2px] border-dashed border-[#00A4EF] text-[#00A4EF] hover:bg-blue-100 font-bold transition-colors px-1"
+-          title="Click for Intel"
++          className="group relative cursor-pointer border-b-[2px] border-dashed border-[#00A4EF] text-[#00A4EF] hover:bg-blue-100 font-bold transition-colors px-1"
++          title={expertMode ? undefined : "Click for Intel"}
+         >
+@@ -92,2 +125,12 @@
++          {expertMode && expertInsights[originalTermKey] && (
++            <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 p-3 bg-black text-white text-xs text-left rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 pointer-events-none">
++               <span className="block font-black text-purple-400 mb-1 uppercase tracking-wide border-b border-gray-700 pb-1">
++                 Deep Dive
++               </span>
++               {expertInsights[originalTermKey]}
++               <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black"></span>
++            </span>
++          )}
+         </span>

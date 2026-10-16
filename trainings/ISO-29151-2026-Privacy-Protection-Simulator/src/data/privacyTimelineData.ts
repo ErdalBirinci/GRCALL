@@ -1,0 +1,191 @@
+export interface TimelineMilestone {
+  id: string;
+  year: string;
+  title: string;
+  category: 'iso_standard' | 'legislation' | 'framework' | 'ai_era';
+  shortSummary: string;
+  fullDescription: string;
+  relationToIso29151: string;
+  keyControlsIntroduced: string[];
+  impactScore: number; // 1 to 10
+  isFeaturedStandard?: boolean; // Highlight ISO 29151
+  badgeIcon: string;
+  colorTheme: string; // Tailwind color class string
+}
+
+export const PRIVACY_TIMELINE_MILESTONES: TimelineMilestone[] = [
+  {
+    id: 'm1970-hessen',
+    year: '1970',
+    title: 'Hessen Data Protection Act',
+    category: 'legislation',
+    shortSummary: 'The world’s first formal data protection law passed in Hesse, Germany.',
+    fullDescription: 'Enacted in response to government mainframe database centralization. It introduced the concept of individual rights over automated record-keeping and created the first independent Data Protection Commissioner.',
+    relationToIso29151: 'Pioneered the fundamental human right to data privacy that ISO 29151 controls operationalize for modern cloud & enterprise IT systems.',
+    keyControlsIntroduced: [
+      'Independent supervisory authority oversight',
+      'Limits on state computer file linking',
+      'Individual right to inspect government records',
+    ],
+    impactScore: 8,
+    badgeIcon: '🏛️',
+    colorTheme: 'bg-blue-100 border-blue-600 text-blue-950',
+  },
+  {
+    id: 'm1980-oecd',
+    year: '1980',
+    title: 'OECD Privacy Guidelines',
+    category: 'framework',
+    shortSummary: 'The 8 Fair Information Practice Principles (FIPPs) adopted globally.',
+    fullDescription: 'The Organization for Economic Co-operation and Development published guidelines establishing international consensus on Collection Limitation, Data Quality, Purpose Specification, Use Limitation, Security Safeguards, Openness, Individual Participation, and Accountability.',
+    relationToIso29151: 'Directly forms the architectural backbone of ISO 29151 Clause 6 through 13 control categories.',
+    keyControlsIntroduced: [
+      'Purpose Specification at time of collection',
+      'Security safeguards against loss or unauthorized access',
+      'Accountability of data controllers',
+    ],
+    impactScore: 9,
+    badgeIcon: '🌐',
+    colorTheme: 'bg-purple-100 border-purple-600 text-purple-950',
+  },
+  {
+    id: 'm1995-eu-directive',
+    year: '1995',
+    title: 'EU Data Protection Directive (95/46/EC)',
+    category: 'legislation',
+    shortSummary: 'Unified privacy laws across the EU and regulated cross-border PII transfers.',
+    fullDescription: 'Established strict conditions for lawful processing, data subject consent, and prohibited transferring PII to non-EU nations lacking "adequate" data protection standards.',
+    relationToIso29151: 'Created global demand for international standard checklists (like ISO 29151) to prove baseline compliance during cross-border vendor risk assessments.',
+    keyControlsIntroduced: [
+      'Unambiguous consent requirements',
+      'Adequacy constraints on international data flows',
+      'Right to object to automated processing',
+    ],
+    impactScore: 9,
+    badgeIcon: '🇪🇺',
+    colorTheme: 'bg-indigo-100 border-indigo-600 text-indigo-950',
+  },
+  {
+    id: 'm2005-iso27001',
+    year: '2005',
+    title: 'ISO/IEC 27001 & 27002',
+    category: 'iso_standard',
+    shortSummary: 'The global standard benchmark for Information Security Management Systems (ISMS).',
+    fullDescription: 'Provided the structured risk-management framework, security controls, and auditing rigor for safeguarding information assets across physical, technical, and human domains.',
+    relationToIso29151: 'ISO 29151 was specifically created as an extension to ISO 27002, augmenting general security controls with PII-specific privacy protections.',
+    keyControlsIntroduced: [
+      'Risk assessment & treatment methodology',
+      'Access control & cryptographic key management',
+      'Supplier relationship security controls',
+    ],
+    impactScore: 10,
+    badgeIcon: '🔒',
+    colorTheme: 'bg-emerald-100 border-emerald-600 text-emerald-950',
+  },
+  {
+    id: 'm2011-iso29100',
+    year: '2011',
+    title: 'ISO/IEC 29100 Privacy Framework',
+    category: 'iso_standard',
+    shortSummary: 'High-level privacy principles & terminology for ICT systems processing PII.',
+    fullDescription: 'Standardized global privacy terminology (PII Principal, PII Controller, PII Processor) and set forth 11 fundamental Privacy Principles for software engineering and system architecture.',
+    relationToIso29151: 'ISO 29100 provides the theoretical framework, whereas ISO 29151 supplies the practical, step-by-step implementation controls.',
+    keyControlsIntroduced: [
+      'Standardized PII role definitions',
+      '11 Privacy Architecture Principles',
+      'Privacy-by-Design system lifecycle integration',
+    ],
+    impactScore: 8,
+    badgeIcon: '📐',
+    colorTheme: 'bg-teal-100 border-teal-600 text-teal-950',
+  },
+  {
+    id: 'm2017-iso29151',
+    year: '2017',
+    title: 'ISO/IEC 29151:2017 (Code of Practice)',
+    category: 'iso_standard',
+    shortSummary: 'The essential Code of Practice for PII Protection — the centerpiece of this simulator!',
+    fullDescription: 'Jointly developed by ISO, IEC, and ITU-T (X.1058), ISO 29151 provides comprehensive control guidance to prevent PII compromise, data leakage, and compliance breaches across enterprise applications.',
+    relationToIso29151: 'THIS IS THE FEATURED STANDARD YOU ARE MASTERING IN THIS SIMULATOR!',
+    keyControlsIntroduced: [
+      'PII classification & data flow mapping',
+      'De-identification, pseudonymization & masking rules',
+      'Explicit consent lifecycle & privacy notices',
+      'Data breach notification & incident response protocols',
+      'Third-party processor liability & audit mandates',
+    ],
+    impactScore: 10,
+    isFeaturedStandard: true,
+    badgeIcon: '⭐',
+    colorTheme: 'bg-yellow-300 border-black text-black ring-4 ring-purple-600',
+  },
+  {
+    id: 'm2018-gdpr',
+    year: '2018',
+    title: 'EU General Data Protection Regulation (GDPR)',
+    category: 'legislation',
+    shortSummary: 'Enforceable global privacy regulation with fines up to 4% of annual global turnover.',
+    fullDescription: 'Replaced Directive 95/46/EC with direct applicability across all EU member states. Granted individuals enforceable rights (Right to Erasure, Data Portability) and mandated 72-hour breach notifications.',
+    relationToIso29151: 'ISO 29151 controls serve as turnkey technical proof of "appropriate technical and organizational measures" required under GDPR Article 32.',
+    keyControlsIntroduced: [
+      'Mandatory 72-hour breach notification',
+      'Data Protection Impact Assessments (DPIA)',
+      'Data Protection Officer (DPO) appointment',
+      'Enforceable Right to be Forgotten',
+    ],
+    impactScore: 10,
+    badgeIcon: '⚖️',
+    colorTheme: 'bg-amber-100 border-amber-600 text-amber-950',
+  },
+  {
+    id: 'm2019-iso27701',
+    year: '2019',
+    title: 'ISO/IEC 27701 (PIMS Extension)',
+    category: 'iso_standard',
+    shortSummary: 'Certifiable extension to ISO 27001 for Privacy Information Management.',
+    fullDescription: 'Allowed organizations to receive formal third-party certification for their Privacy Information Management System (PIMS), bridging ISO security with global privacy regulations.',
+    relationToIso29151: 'ISO 27701 incorporates ISO 29151 control objectives directly into its management system auditing checklist.',
+    keyControlsIntroduced: [
+      'Certifiable PIMS management requirements',
+      'Mapping of ISO controls to GDPR articles',
+      'Joint PII Controller and Processor compliance matrix',
+    ],
+    impactScore: 9,
+    badgeIcon: '🏅',
+    colorTheme: 'bg-purple-100 border-purple-600 text-purple-950',
+  },
+  {
+    id: 'm2020-ccpa',
+    year: '2020',
+    title: 'CCPA & CPRA (California Privacy Rights)',
+    category: 'legislation',
+    shortSummary: 'Pioneered US state-level consumer privacy rights and "Do Not Sell/Share" mandates.',
+    fullDescription: 'Granted California residents rights to know what PII is collected, request deletion, opt-out of third-party data sales, and limit sensitive PII usage.',
+    relationToIso29151: 'ISO 29151’s consent and user access controls fulfill CCPA/CPRA consumer request processing obligations out-of-the-box.',
+    keyControlsIntroduced: [
+      'Opt-Out of PII Sale & Sharing link requirement',
+      'Expanded sensitive PII protection categories',
+      'Private right of action for data breaches',
+    ],
+    impactScore: 8,
+    badgeIcon: '🌴',
+    colorTheme: 'bg-rose-100 border-rose-600 text-rose-950',
+  },
+  {
+    id: 'm2024-ai-privacy',
+    year: '2024+',
+    title: 'AI Governance & EU AI Act Era',
+    category: 'ai_era',
+    shortSummary: 'Regulating PII in Generative AI training data, automated profiling & LLM weights.',
+    fullDescription: 'Introduced strict transparency rules for AI model training sets, synthetic PII generation, automated decision-making auditing, and rights to contest algorithmic outputs.',
+    relationToIso29151: 'ISO 29151’s purpose limitation and data minimization principles are critical safeguards preventing unconsented PII scraping into AI foundation models.',
+    keyControlsIntroduced: [
+      'AI Training Dataset PII auditing & provenance',
+      'Synthetic data de-identification validation',
+      'Algorithmic bias & automated profiling impact reviews',
+    ],
+    impactScore: 10,
+    badgeIcon: '🤖',
+    colorTheme: 'bg-cyan-100 border-cyan-600 text-cyan-950',
+  },
+];
