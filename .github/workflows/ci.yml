@@ -33,15 +33,21 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Builds all 93 training bundles and the shell. Offline by design: the vendored
+      # fonts, avatars and scripts are in the repository, so this must not need the network.
+      #
+      # This runs before Tests on purpose: `public/t/` is gitignored, so a fresh clone has no
+      # bundle until they are built, and `build:catalog` marks every training unavailable
+      # then. The tests below assert the opposite — a review that lists a completed training,
+      # a learning path that names only built bundles — so running them first made a clean
+      # clone fail with 0/93 bundles no matter what the sources said.
+      - name: Build
+        run: npm run build
+
       # Fails if a first-party source starts loading something the build does not rewrite,
       # or if a vendored asset a training names is missing from the repository.
       - name: Tests
         run: npm test
-
-      # Builds all 93 training bundles and the shell. Offline by design: the vendored
-      # fonts, avatars and scripts are in the repository, so this must not need the network.
-      - name: Build
-        run: npm run build
 
       - name: Serve the build
         run: |
