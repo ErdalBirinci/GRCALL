@@ -99,30 +99,63 @@ function readRaw(): string | null {
   }
 }
 
+/**
+ * Slugs a stored record may hold.
+ *
+ * The record is written by this module, but the same origin also runs 93 trainings and a
+ * restored backup, so it is read as untrusted data: strings only, no prototype keys, no
+ * duplicates, and a ceiling so a corrupted value cannot make every render walk a huge list.
+ */
+const MAX_SLUGS = 2_000;
+const UNSAFE_SLUGS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function slugList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const out: string[] = [];
+  for (const slug of value) {
+    if (typeof slug !== 'string' || slug === '' || slug.length > 200) continue;
+    if (UNSAFE_SLUGS.has(slug) || out.includes(slug)) continue;
+    out.push(slug);
+    if (out.length >= MAX_SLUGS) break;
+  }
+  return out;
+}
+
+/** `slug -> epoch ms`, with anything that is not a finite number dropped. */
+function timestampMap(value: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return out;
+  for (const [slug, at] of Object.entries(value as Record<string, unknown>)) {
+    if (slug === '' || UNSAFE_SLUGS.has(slug)) continue;
+    if (typeof at === 'number' && Number.isFinite(at)) out[slug] = at;
+  }
+  return out;
+}
+
 function parse(raw: string | null): LibraryState {
   if (!raw) return EMPTY;
 
   try {
     const parsed = JSON.parse(raw) as Partial<LibraryState>;
-    const completed = Array.isArray(parsed.completed) ? parsed.completed : [];
-    const stored = parsed.completedBy && typeof parsed.completedBy === 'object' ? parsed.completedBy : {};
+    const completed = slugList(parsed.completed);
+    const stored =
+      parsed.completedBy && typeof parsed.completedBy === 'object' ? parsed.completedBy : {};
     // A completion with no recorded source predates this field: the reader marked it.
     const completedBy: Record<string, CompletionSource> = {};
     const completedAt: Record<string, number> = {};
-    const storedAt =
-      parsed.completedAt && typeof parsed.completedAt === 'object' ? parsed.completedAt : {};
+    const storedAt = parsed.completedAt;
     for (const slug of completed) {
       completedBy[slug] = stored[slug] === 'simulation' ? 'simulation' : 'self';
-      const at = (storedAt as Record<string, unknown>)[slug];
+      const at = (storedAt as Record<string, unknown> | undefined)?.[slug];
       completedAt[slug] = typeof at === 'number' && Number.isFinite(at) ? at : 0;
     }
     return {
-      visited: Array.isArray(parsed.visited) ? parsed.visited : [],
+      visited: slugList(parsed.visited),
       completed,
       completedBy,
       completedAt,
-      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-      lastOpened: parsed.lastOpened && typeof parsed.lastOpened === 'object' ? parsed.lastOpened : {},
+      favorites: slugList(parsed.favorites),
+      lastOpened: timestampMap(parsed.lastOpened),
     };
   } catch {
     // A corrupt record is a real loss, and silence was the old behaviour. Report it once so the

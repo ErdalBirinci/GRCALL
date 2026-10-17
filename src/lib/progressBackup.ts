@@ -99,6 +99,17 @@ export type ParseBackup =
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
+/**
+ * Keys a document may carry but a map here must never adopt.
+ *
+ * A JSON object can name `__proto__` as an own property, and copying it into a plain object a
+ * different way (assignment rather than a spread) would replace that object's prototype. None
+ * of these are real training slugs or session keys, so they are dropped with everything else
+ * the format does not recognise.
+ */
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const isSafeKey = (key: string) => !UNSAFE_KEYS.has(key);
+
 /** Strings only, empty entries removed, duplicates collapsed, order preserved. */
 function stringList(value: unknown): string[] | null {
   if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) return null;
@@ -110,6 +121,7 @@ function timestamps(value: unknown): Record<string, number> | null {
   if (!isObject(value)) return null;
   const out: Record<string, number> = {};
   for (const [slug, at] of Object.entries(value)) {
+    if (!isSafeKey(slug)) continue;
     if (typeof at === 'number' && Number.isFinite(at) && at > 0) out[slug] = at;
   }
   return out;
@@ -287,7 +299,7 @@ function readNotesPayload(value: unknown, known: (slug: string) => boolean): Not
   const notes: NoteMap = {};
   for (const [slug, entry] of Object.entries(value)) {
     if (Object.keys(notes).length >= MAX_NOTES) break;
-    if (!known(slug) || !isObject(entry)) continue;
+    if (!isSafeKey(slug) || !known(slug) || !isObject(entry)) continue;
     if (typeof entry.text !== 'string' || entry.text.trim() === '') continue;
     notes[slug] = {
       text: entry.text.slice(0, MAX_NOTE_LENGTH),
@@ -321,7 +333,12 @@ function readSessions(value: unknown): { sessions: Record<string, string>; refus
   let total = 0;
 
   for (const [key, raw] of Object.entries(value)) {
-    if (typeof raw !== 'string' || !SESSION_KEY_PATTERN.test(key) || key.startsWith('grcall:')) {
+    if (
+      typeof raw !== 'string' ||
+      !isSafeKey(key) ||
+      !SESSION_KEY_PATTERN.test(key) ||
+      key.startsWith('grcall:')
+    ) {
       refused += 1;
       continue;
     }

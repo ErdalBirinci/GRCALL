@@ -22,6 +22,22 @@ import { defineConfig, type Connect, type Plugin, type UserConfig } from 'vite';
  * Registered in `configureServer`/`configurePreviewServer` (rather than as a returned post
  * hook) so it runs ahead of the internal static and fallback middlewares.
  */
+/**
+ * Resolve a bundle's index without letting the URL walk out of the bundle directory.
+ *
+ * The slug arrives percent-encoded, so `%2e%2e%2f` decodes to `../`: a plain `path.join`
+ * would then test (and potentially serve) a file outside `public/t`. Slugs are repository
+ * names, so a short allowlist is enough, and the resolved path is checked again.
+ */
+const SAFE_SLUG = /^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$/;
+
+function bundleIndex(bundleRoot: string, slug: string): string | null {
+  if (!SAFE_SLUG.test(slug) || slug.includes('..')) return null;
+  const base = path.resolve(bundleRoot);
+  const target = path.resolve(base, slug, 'index.html');
+  return target.startsWith(base + path.sep) ? target : null;
+}
+
 function trainingBundles(roots: { dev: string; preview: string }): Plugin {
   const rewrite =
     (bundleRoot: string): Connect.NextHandleFunction =>
@@ -41,7 +57,8 @@ function trainingBundles(roots: { dev: string; preview: string }): Plugin {
         res.end('Bad request');
         return;
       }
-      if (!fs.existsSync(path.join(bundleRoot, slug, 'index.html'))) {
+      const index = bundleIndex(bundleRoot, slug);
+      if (!index || !fs.existsSync(index)) {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 'no-store');
@@ -99,7 +116,18 @@ function servingContract(roots: { dev: string; preview: string }): Plugin {
       const topLevelFile = decoded.split('/').length === 2 && HAS_EXTENSION.test(decoded);
       if (!assetPath && !topLevelFile && !PUBLIC_FILES.has(decoded)) return next();
 
-      if (!fs.existsSync(path.join(root, decoded))) {
+      // Same guard as the bundle resolver: an encoded `../` must not probe outside the root.
+      const base = path.resolve(root);
+      const target = path.resolve(base, decoded.replace(/^\/+/, ''));
+      if (target !== base && !target.startsWith(base + path.sep)) {
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end('Not found');
+        return;
+      }
+
+      if (!fs.existsSync(target)) {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/plain; charset=utf-8');
         res.setHeader('Cache-Control', 'no-store');
@@ -173,13 +201,20 @@ const SECURITY_HEADERS: Record<string, string> = {
     "frame-src 'self'",
     "worker-src 'self' blob:",
     "object-src 'none'",
-    "base-uri 'self'",
+    // No <base> is shipped; forbidding one removes a whole class of injected-URL tricks.
+    "base-uri 'none'",
     "form-action 'self'",
+    // Same-origin framing is required: the runner puts a training in an iframe. A foreign
+    // page may not frame the shell, and X-Frame-Options keeps older browsers in line too.
+    "frame-ancestors 'self'",
   ].join('; '),
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Permissions-Policy':
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()',
 };
 
 /**

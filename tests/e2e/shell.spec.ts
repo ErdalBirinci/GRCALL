@@ -260,6 +260,62 @@ test('the production headers do not block the shell or a training', async ({ pag
   expect(violations, 'the CSP blocks code the app needs').toEqual([]);
 });
 
+test('every shell response carries the hardening headers', async ({ request }) => {
+  const response = await request.get('/trainings');
+  expect(response.status()).toBe(200);
+  const headers = response.headers();
+  const csp = headers['content-security-policy'] ?? '';
+
+  expect(csp).toContain("default-src 'self'");
+  expect(csp).toContain("object-src 'none'");
+  expect(csp).toContain("base-uri 'none'");
+  expect(csp).toContain("frame-ancestors 'self'");
+  expect(csp).not.toContain('https:');
+  expect(headers['referrer-policy']).toBe('no-referrer');
+  expect(headers['x-content-type-options']).toBe('nosniff');
+  expect(headers['x-frame-options']).toBe('SAMEORIGIN');
+  expect(headers['cross-origin-opener-policy']).toBe('same-origin');
+  expect(headers['cross-origin-resource-policy']).toBe('same-origin');
+});
+
+test('encoded traversal cannot escape the bundle or asset roots', async ({ request }) => {
+  const paths = [
+    '/t/%2e%2e%2fpackage.json/',
+    '/t/%2e%2e/%2e%2e/package.json',
+    '/assets/%2e%2e/%2e%2e/package.json',
+  ];
+  for (const path of paths) {
+    const response = await request.get(path);
+    expect([400, 404], `${path} answered ${response.status()}`).toContain(response.status());
+  }
+});
+
+test('learner-supplied text is rendered as text, never as markup', async ({ page }) => {
+  const payload = '<img src=x onerror="window.__grcallXss = 1">';
+  await page.addInitScript((text) => {
+    window.localStorage.setItem(
+      'grcall:notes:v1',
+      JSON.stringify({ 'GDPR-Comic-Quest': { text, updatedAt: 1 } })
+    );
+  }, payload);
+
+  await page.goto('/trainings');
+  await page.getByRole('button', { name: /details and notes for gdpr comic quest/i }).first().click();
+  await expect(
+    page.getByRole('textbox', { name: /notes for gdpr comic quest/i })
+  ).toHaveValue(payload);
+  expect(
+    await page.evaluate(() => (window as unknown as { __grcallXss?: number }).__grcallXss)
+  ).toBeUndefined();
+
+  await page.keyboard.press('Escape');
+  await page.goto(`/trainings?q=${encodeURIComponent(payload)}`);
+  await expect(page.getByRole('searchbox', { name: /search trainings/i })).toHaveValue(payload);
+  expect(
+    await page.evaluate(() => (window as unknown as { __grcallXss?: number }).__grcallXss)
+  ).toBeUndefined();
+});
+
 test('a blocked storage write is reported instead of pretended', async ({ page }) => {
   // Make the shell's own key reject writes, the way a full quota or a private window does.
   await page.addInitScript(() => {

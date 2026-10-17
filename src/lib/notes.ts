@@ -31,6 +31,16 @@ export type NoteMap = Record<string, StoredNote>;
 const clip = (text: string) =>
   text.length > MAX_NOTE_LENGTH ? text.slice(0, MAX_NOTE_LENGTH) : text;
 
+/**
+ * Slugs a note map may not hold under.
+ *
+ * Notes are read from storage and from imported files, so the key is attacker-controlled in
+ * both cases. Assigning one of these to a plain object writes its prototype rather than an
+ * entry; no training has such a slug, so they are ignored like any other unknown slug.
+ */
+const UNSAFE_SLUGS = new Set(['__proto__', 'constructor', 'prototype']);
+const isSafeSlug = (slug: string) => !UNSAFE_SLUGS.has(slug);
+
 function safeGet(key: string): string | null {
   try {
     return window.localStorage.getItem(key);
@@ -56,7 +66,7 @@ export function readNotes(): NoteMap {
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
     const out: NoteMap = {};
     for (const [slug, value] of Object.entries(parsed)) {
-      if (slug.length === 0 || slug.length > MAX_SLUG) continue;
+      if (slug.length === 0 || slug.length > MAX_SLUG || !isSafeSlug(slug)) continue;
       if (typeof value !== 'object' || value === null) continue;
       const { text, updatedAt } = value as { text?: unknown; updatedAt?: unknown };
       if (typeof text !== 'string' || text.trim() === '') continue;
@@ -105,7 +115,7 @@ export function importNotes(incoming: NoteMap): number {
   const notes = readNotes();
   let added = 0;
   for (const [slug, note] of Object.entries(incoming)) {
-    if (slug.length === 0 || slug.length > MAX_SLUG) continue;
+    if (slug.length === 0 || slug.length > MAX_SLUG || !isSafeSlug(slug)) continue;
     if (typeof note?.text !== 'string' || note.text.trim() === '') continue;
     if ((notes[slug]?.text ?? '').trim() !== '') continue;
     if (Object.keys(notes).length >= MAX_NOTES) break;

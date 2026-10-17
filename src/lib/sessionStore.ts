@@ -23,6 +23,21 @@ export const MAX_SESSION_VALUE = 256 * 1024;
 export const MAX_SESSION_TOTAL = 2 * 1024 * 1024;
 export const MAX_SESSION_KEYS = 400;
 
+/**
+ * Names a plain object would adopt as its prototype instead of as an entry.
+ *
+ * The pattern above allows underscores, so `__proto__` passes it; a session map keyed that way
+ * would either lose the entry or, with a non-string value, rewrite the map's prototype. No
+ * training stores state there, so the key is refused like a malformed one everywhere a session
+ * map is built or restored.
+ */
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+/** A key that may be copied between a device and a backup file. */
+export function isSessionKey(key: string): boolean {
+  return SESSION_KEY_PATTERN.test(key) && !key.startsWith(SHELL_PREFIX) && !UNSAFE_KEYS.has(key);
+}
+
 export interface SessionSnapshot {
   keys: Record<string, string>;
   /** Bytes-ish size of the values, for the export message. */
@@ -47,7 +62,7 @@ export function collectSessions(): SessionSnapshot {
       const key = window.localStorage.key(i);
       if (!key) continue;
       if (key.startsWith(SHELL_PREFIX)) continue;
-      if (!SESSION_KEY_PATTERN.test(key)) {
+      if (!isSessionKey(key)) {
         skipped += 1;
         continue;
       }
@@ -84,7 +99,7 @@ export function clearSessions(): number {
     const keys: string[] = [];
     for (let i = 0; i < window.localStorage.length; i += 1) {
       const key = window.localStorage.key(i);
-      if (key && !key.startsWith(SHELL_PREFIX) && SESSION_KEY_PATTERN.test(key)) keys.push(key);
+      if (key && isSessionKey(key)) keys.push(key);
     }
     for (const key of keys) {
       window.localStorage.removeItem(key);
@@ -115,7 +130,7 @@ export function restoreSessions(sessions: Record<string, string> | undefined): R
 
   let total = 0;
   for (const [key, value] of Object.entries(sessions)) {
-    if (!SESSION_KEY_PATTERN.test(key) || key.startsWith(SHELL_PREFIX) || typeof value !== 'string') {
+    if (!isSessionKey(key) || typeof value !== 'string') {
       result.refused += 1;
       continue;
     }

@@ -10,21 +10,24 @@ export function GameMockup() {
     >
       
       {/* Top Header */}
-      <div className="h-20 border-b border-gray-200 bg-[#fcfbf9] flex items-center justify-between px-6 shrink-0 relative z-10">
-        
+      {/* min-h-20 + flex-wrap: the right-hand block is wider than the space left beside a
+          wrapped title on a ~1000px viewport, so without wrapping the title overflowed this
+          fixed-height bar and painted over the sidebar label below it. */}
+      <div className="min-h-20 border-b border-gray-200 bg-[#fcfbf9] flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3 shrink-0 relative z-10">
+
         {/* Left Side */}
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[10px] font-bold text-teal-700 tracking-wider">MASTER OF RISK: OCEG GRCP</span>
             <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100 flex items-center gap-1">
               <Shield className="w-3 h-3" /> BE A GRCP
             </span>
           </div>
-          <div className="text-xl font-bold text-gray-900 tracking-tight">Company Security Roadmap</div>
+          <div className="text-xl font-bold text-gray-900 tracking-tight leading-tight">Company Security Roadmap</div>
         </div>
 
         {/* Center / Right Side */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 justify-end">
           
           {/* Level & Progress */}
           <div className="flex items-center gap-4 bg-white border border-gray-200 rounded-full py-1.5 px-3 shadow-sm">
@@ -60,7 +63,7 @@ export function GameMockup() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="h-9 px-3 bg-white border border-gray-200 rounded-lg flex items-center gap-2 text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm">
               <BarChart3 className="w-4 h-4 text-indigo-500" />
               Performance Trend
@@ -88,7 +91,9 @@ export function GameMockup() {
                <span className="text-xs font-bold text-gray-900">1. Phase 1</span>
             </div>
             <div className="flex flex-col items-end bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100">
-               <span className="text-[9px] font-bold text-blue-400 uppercase">Status</span>
+               {/* blue-700, not blue-400: this label sits on bg-blue-50 and 400 only
+                   reaches 2.4:1, below the 4.5:1 a 9px bold label needs. */}
+               <span className="text-[9px] font-bold text-blue-700 uppercase">Status</span>
                <span className="text-xs font-bold text-blue-700">Document Step</span>
             </div>
           </div>

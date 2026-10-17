@@ -314,6 +314,39 @@ describe('device transfer', () => {
     assert.equal((await transfer.decodeTransfer(other, known)).ok, false);
   });
 
+  it('refuses an oversized token before decoding it', async () => {
+    const parsed = await transfer.decodeTransfer(
+      `raw.${'A'.repeat(transfer.MAX_TRANSFER_TOKEN)}`,
+      known
+    );
+    assert.equal(parsed.ok, false);
+    assert.match(parsed.error, /too large/i);
+  });
+
+  it('refuses a raw payload larger than a backup file', async () => {
+    // Under the URL cap, over the four-megabyte backup ceiling.
+    const raw = Buffer.alloc(4 * 1024 * 1024 + 1).toString('base64url');
+    assert.ok(raw.length < transfer.MAX_TRANSFER_TOKEN);
+    const parsed = await transfer.decodeTransfer(`raw.${raw}`, known);
+    assert.equal(parsed.ok, false);
+    assert.match(parsed.error, /too large/i);
+  });
+
+  it('stops a gzip token that expands past the backup ceiling', async () => {
+    // A few kilobytes of gzip that would inflate to five megabytes: the bounded reader must
+    // stop at the same limit the file import uses instead of allocating the whole payload.
+    const zeros = new Uint8Array(5 * 1024 * 1024);
+    const packed = await new Response(
+      new Blob([zeros]).stream().pipeThrough(new CompressionStream('gzip'))
+    ).arrayBuffer();
+    const token = `gz.${Buffer.from(packed).toString('base64url')}`;
+    assert.ok(token.length < transfer.MAX_TRANSFER_TOKEN);
+
+    const parsed = await transfer.decodeTransfer(token, known);
+    assert.equal(parsed.ok, false);
+    assert.match(parsed.error, /too large/i);
+  });
+
   it('drops a completion whose slug this build does not know', async () => {
     const payload = await transfer.encodeTransfer(
       state({ completed: ['GDPR-Comic-Quest', 'Not-Here'], completedBy: { 'Not-Here': 'self' } })
