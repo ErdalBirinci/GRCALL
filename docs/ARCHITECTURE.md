@@ -129,7 +129,18 @@ reintroduce a remote URL, and the rewrites are enforced rather than assumed:
 - `scripts/verify.mjs` scans the **served** documents and their stylesheets and scripts for
   third-party hosts, for fetch-capable sinks in JavaScript (an injected `<script src>`,
   `fetch()`, a dynamic `import()`), and for the self-hosted font sheet's presence. Comments are
-  stripped first, so a licence banner that merely mentions a host is not a finding.
+  stripped first, so a licence banner that merely mentions a host is not a finding. It also
+  measures the shell's own `/assets/` files against a size budget (per file, and in total for
+  JavaScript and CSS, overridable with `--max-shell-file=`, `--max-shell-js=`,
+  `--max-shell-css=`): a static import that drags a library into the entry chunk slows every
+  visitor down while every other check still passes.
+- `tests/shell-smoke.test.mjs` reads the shell's sources and fails if a claim the landing page
+  cannot support comes back (the eight invented companies, the dated articles, the 98.5%
+  compliance score, `+2k` users, the join flow's plans and its code `123456`), if an in-page
+  link points at an id that no longer exists, if a form field loses its label, or if the
+  reduced-motion wiring, the skip link or the error boundary is dropped. It is a source-level
+  test on purpose: this repository has no DOM test environment, and the last generation of
+  these problems was entirely textual.
 
 Two of the assets could not be taken from upstream and are recorded as substitutions rather
 than silently replaced: two sound effects Google has retired (both HTTP 404, both mapped to the

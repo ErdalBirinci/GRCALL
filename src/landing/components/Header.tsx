@@ -1,15 +1,23 @@
-import { ShieldCheck, Menu, X, LogOut } from 'lucide-react';
+import { ShieldCheck, Menu, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserProfilePreview } from './UserProfilePreview';
+import { useProgress } from '../../lib/progress';
 
+/**
+ * The header no longer has a signed-in state.
+ *
+ * It used to swap between "Join the Platform" and a fake profile with a sign-out button,
+ * driven only by whether the reader had clicked through a modal that never contacted
+ * anything. There are no accounts, so there is no session to show: the chip appears when
+ * this browser actually holds progress, and the button opens the "how this works" dialog.
+ */
 interface HeaderProps {
   onJoinClick: () => void;
-  isLoggedIn?: boolean;
-  onLogout?: () => void;
 }
 
-export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
+export function Header({ onJoinClick }: HeaderProps) {
+  const progress = useProgress();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -54,26 +62,14 @@ export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
         </nav>
         
         <div className="hidden md:flex items-center gap-4">
-          {isLoggedIn ? (
-            <>
-              <UserProfilePreview />
-              <button 
-                onClick={onLogout}
-                aria-label="Sign out"
-                className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-black bg-white hover:bg-gray-100 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all"
-                title="Logout"
-              >
-                <LogOut className="w-4 h-4 text-black" />
-              </button>
-            </>
-          ) : (
-            <button
-              onClick={onJoinClick}
-              className="px-6 py-3 rounded-xl bg-[#7c3aed] text-white text-sm font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
-            >
-              Join the Platform
-            </button>
-          )}
+          {progress.hasProgress && <UserProfilePreview />}
+          <button
+            type="button"
+            onClick={onJoinClick}
+            className="px-6 py-3 rounded-xl bg-[#7c3aed] text-white text-sm font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+          >
+            How it works
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -111,30 +107,21 @@ export function Header({ onJoinClick, isLoggedIn, onLogout }: HeaderProps) {
                 </a>
               ))}
               <div className="pt-4 px-4">
-                {isLoggedIn ? (
-                  <div className="flex flex-col gap-4">
+                {progress.hasProgress && (
+                  <div className="flex flex-col gap-4 mb-4">
                     <UserProfilePreview />
-                    <button
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        if (onLogout) onLogout();
-                      }}
-                      className="block w-full text-center px-5 py-3 rounded-xl bg-white text-black font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-2"
-                    >
-                      <LogOut className="w-5 h-5" /> Logout
-                    </button>
                   </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      onJoinClick();
-                    }}
-                    className="block w-full text-center px-5 py-3 rounded-xl bg-[#7c3aed] text-white font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
-                  >
-                    Join the Platform
-                  </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onJoinClick();
+                  }}
+                  className="block w-full text-center px-5 py-3 rounded-xl bg-[#7c3aed] text-white font-bold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+                >
+                  How it works
+                </button>
               </div>
             </div>
           </motion.div>

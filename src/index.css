@@ -32,6 +32,37 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Motion in this shell is decoration: reveals, hover lifts, a marquee, a spinner. Readers
+ * who have asked their system for less of it get the same content standing still. The
+ * JavaScript-driven animations are handled at the source — `main.tsx` wraps the app in
+ * `MotionConfig reducedMotion="user"`, and the components that animate on their own (the
+ * framework strip, the warm-up quiz) check the same preference — this block covers what CSS
+ * drives: smooth scrolling, transitions and keyframes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /*
+   * One exception: the spinner is the only sign that a training bundle is still loading, and
+   * stopping a circle at a random angle reads as "stuck". Slowed is enough.
+   */
+  .grcall-spinner {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
 /* Keep the fixed landing header from covering anchored sections. */
 :target {
   scroll-margin-top: 7rem;
@@ -73,6 +104,12 @@ html {
 
 .grcall-spinner {
   animation: grcall-spin 0.8s linear infinite;
+}
+
+/* A keyboard focus ring that stays visible on white, yellow and purple alike. */
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
 }
 
 @media print {

@@ -93,17 +93,18 @@ having the same provenance as any other generated image and no clearer licence.
 `scripts/vendor-remote-assets.mjs` falls back to a locally drawn tiling SVG if the endpoint does
 not answer, so a rebuild does not depend on it being up.
 
-## Photographs — 4 files, `public/images/`
+## Photographs — none shipped
 
-From Unsplash, under the [Unsplash License](https://unsplash.com/license), which permits
-commercial use without attribution. Recorded for traceability:
+Four Unsplash photographs used to live in `public/images/` (from Unsplash, under the
+[Unsplash License](https://unsplash.com/license), which permits commercial use without
+attribution): a 302 KB office photograph as the background of the training-modules band
+(`photo-1516321318423-f06f85e504b3`), and three portraits shown as a stack of "community"
+avatars (`photo-1534528741775-53994a69daeb`, `photo-1506794778202-cad84cf45f1d`,
+`photo-1494790108377-be9c29b29330`).
 
-| File | Unsplash photo |
-| --- | --- |
-| `learn-bg.jpg` | `photo-1516321318423-f06f85e504b3` |
-| `avatar-1.jpg` | `photo-1534528741775-53994a69daeb` |
-| `avatar-2.jpg` | `photo-1506794778202-cad84cf45f1d` |
-| `avatar-3.jpg` | `photo-1494790108377-be9c29b29330` |
+All four were removed along with the claims they illustrated: the band now draws its texture in
+CSS, and the avatar stack was a user base that does not exist. Their provenance is recorded here
+so the decision is traceable rather than silent.
 
 ## Not from a third party
 

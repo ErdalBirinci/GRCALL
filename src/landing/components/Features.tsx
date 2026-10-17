@@ -1,46 +1,62 @@
 import { motion } from 'motion/react';
-import { BookOpen, Shield, LayoutDashboard, LineChart, Users, FileCheck } from 'lucide-react';
+import { BookOpen, FileCheck, LineChart, Search, ServerOff, Shield } from 'lucide-react';
+import { CATALOG_SUMMARY, TRAININGS } from '../../data/catalog';
 
+/**
+ * "What's inside the platform?"
+ *
+ * The six cards here used to describe a product that has never existed: a Central
+ * Management Dashboard that monitors and reports on an organization's compliance, live
+ * regulatory monitoring ("stay instantly informed about changes"), risk scoring for your
+ * organization's own profile, an "Expert Community" to connect with peers, and audit
+ * evidence management. Every card ended with a "Learn More →" affordance that was not a
+ * link, and each one hid a tooltip that only appeared on hover, so keyboard and touch users
+ * never saw it.
+ *
+ * The replacements describe the system as built: a catalog of interactive scenario
+ * trainings, progress that lives in the reader's own browser, a printable record, and a
+ * self-hosted deployment with no third-party requests.
+ */
 const features = [
   {
-    icon: <BookOpen className="w-5 h-5" />,
-    title: 'Comprehensive Training Modules',
-    description: 'Interactive and scenario-based training explaining GRC concepts from basics to advanced levels.',
-    tooltip: 'Master real-world compliance scenarios'
+    Icon: BookOpen,
+    title: 'Interactive Scenario Trainings',
+    description: `Every one of the ${CATALOG_SUMMARY.trainingCount} trainings is a scenario you play through in the browser, with your decisions judged inside the exercise.`,
   },
   {
-    icon: <LayoutDashboard className="w-5 h-5" />,
-    title: 'Central Management Dashboard',
-    description: 'Monitor, report, and manage all your compliance and risk processes from a single screen.',
-    tooltip: 'Single source of truth for GRC'
+    Icon: Search,
+    title: 'One Searchable Catalog',
+    description:
+      'The whole library sits in a single grid: filter by category, search by title or framework, sort by what you opened last.',
   },
   {
-    icon: <Shield className="w-5 h-5" />,
-    title: 'Up-to-Date Regulations',
-    description: 'Stay instantly informed about changes in GDPR, CCPA, ISO standards, and local regulations.',
-    tooltip: 'Never miss a regulatory update'
+    Icon: Shield,
+    title: 'Frameworks, Not Vague Claims',
+    description:
+      'The descriptions name the standards each training actually covers — GDPR, CCPA, ISO 27001 and its family, PCI DSS, the EU AI Act.',
   },
   {
-    icon: <LineChart className="w-5 h-5" />,
-    title: 'Risk Analysis and Scoring',
-    description: 'Map out your organization\'s risk profile, identify potential threats in advance, and score them.',
-    tooltip: 'Proactive threat identification'
+    Icon: LineChart,
+    title: 'Progress On Your Device',
+    description:
+      'Opened, marked-complete and favourite trainings are stored in this browser alone. No account, no server, nothing transmitted.',
   },
   {
-    icon: <Users className="w-5 h-5" />,
-    title: 'Expert Community',
-    description: 'Connect with GRC professionals, share experiences, and learn best practices.',
-    tooltip: 'Learn from industry peers'
+    Icon: FileCheck,
+    title: 'A Printable Record',
+    description:
+      'A print-friendly page summarises that local progress, including the notice that it is a self-reported record and not an accredited certificate.',
   },
   {
-    icon: <FileCheck className="w-5 h-5" />,
-    title: 'Audit Preparation',
-    description: 'Easily organize necessary documentation and evidence for internal and external audits.',
-    tooltip: 'Streamline your audit workflows'
+    Icon: ServerOff,
+    title: 'Nothing Leaves This Origin',
+    description:
+      'Fonts, avatars and scripts are self-hosted with the site, so reading or training works with no third-party requests at all.',
   },
 ];
 
 export function Features() {
+  const frameworks = new Set(TRAININGS.flatMap((t) => t.landingTerms)).size;
   const bgColors = ['bg-white', 'bg-[#ffdc58]', 'bg-[#ff6b6b]', 'bg-[#2dd4bf]', 'bg-white', 'bg-[#7c3aed]'];
   const textColors = ['text-black', 'text-black', 'text-white', 'text-black', 'text-black', 'text-white'];
   const descColors = ['text-gray-700', 'text-gray-900', 'text-white', 'text-gray-900', 'text-gray-700', 'text-purple-100'];
@@ -52,42 +68,30 @@ export function Features() {
           What's Inside the Platform?
         </h2>
         <p className="text-gray-800 font-bold text-xl bg-white border-2 border-black p-4 rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          A comprehensive ecosystem that goes beyond theoretical knowledge, showing you how to apply GRC processes in practice.
+          {CATALOG_SUMMARY.trainingCount} trainings, {CATALOG_SUMMARY.categoryCount} categories and{' '}
+          {frameworks} named frameworks — held together by a catalog, a runner and your own browser.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {features.map((feature, index) => {
+          const { Icon } = feature;
           return (
             <motion.div
-              key={index}
+              key={feature.title}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-              className={`relative ${bgColors[index]} ${textColors[index]} border-4 border-black rounded-[2rem] p-8 flex flex-col justify-between group shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all`}
+              transition={{ duration: 0.5, delay: index * 0.1, ease: 'easeOut' }}
+              className={`relative ${bgColors[index]} ${textColors[index]} border-4 border-black rounded-[2rem] p-8 flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all`}
             >
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 -translate-y-full opacity-0 group-hover:opacity-100 group-hover:-translate-y-full transition-all duration-300 pointer-events-none z-50 w-max max-w-[220px]">
-                <div className="bg-black text-white text-xs font-bold py-2 px-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(255,255,255,0.5)] border-2 border-white relative text-center">
-                  {feature.tooltip}
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-black border-b-2 border-r-2 border-white rotate-45"></div>
-                </div>
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 bg-white border-4 border-black text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:scale-110 transition-transform duration-300">
+                <Icon className="w-7 h-7" aria-hidden="true" />
               </div>
-              
-              <div>
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 bg-white border-4 border-black text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:scale-110 transition-transform duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="font-black text-2xl mb-4 uppercase leading-tight">{feature.title}</h3>
-                <p className={`font-bold text-base leading-relaxed mb-8 ${descColors[index]}`}>
-                  {feature.description}
-                </p>
-              </div>
-              <div className="pt-4 border-t-4 border-black/10">
-                <span className="font-black text-sm inline-flex items-center gap-2 group-hover:gap-4 transition-all uppercase">
-                  Learn More &rarr;
-                </span>
-              </div>
+              <h3 className="font-black text-2xl mb-4 uppercase leading-tight">{feature.title}</h3>
+              <p className={`font-bold text-base leading-relaxed ${descColors[index]}`}>
+                {feature.description}
+              </p>
             </motion.div>
           );
         })}

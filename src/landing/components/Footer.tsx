@@ -19,9 +19,13 @@ export function Footer() {
             </div>
             
             <div>
-              <h4 className="text-black font-black uppercase mb-3 text-sm">Join our newsletter</h4>
-              <form className="flex gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); const email = String(new FormData(e.currentTarget).get('email') || ''); window.location.href = `mailto:hello@grchub.eu?subject=${encodeURIComponent('Newsletter signup')}&body=${encodeURIComponent(email)}`; }}>
+              {/* There is no newsletter and no mailing list. The form hands the address to the
+                  reader's own mail client, so it is labelled as what it is. */}
+              <h4 className="text-black font-black uppercase mb-3 text-sm">Write to us</h4>
+              <form className="flex gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); const email = String(new FormData(e.currentTarget).get('email') || ''); window.location.href = `mailto:hello@grchub.eu?subject=${encodeURIComponent('Message from the GRCHub site')}&body=${encodeURIComponent(email)}`; }}>
+                <label htmlFor="footer-email" className="sr-only">Your email address</label>
                 <input 
+                  id="footer-email"
                   type="email" 
                   name="email" placeholder="Enter your email" 
                   className="flex-1 px-4 py-3 bg-gray-50 border-2 border-black rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-black/20 transition-all font-bold placeholder:text-gray-400 placeholder:font-bold"
@@ -31,7 +35,7 @@ export function Footer() {
                   type="submit"
                   className="px-6 py-3 bg-[#7c3aed] text-white font-black uppercase rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none transition-all"
                 >
-                  Subscribe
+                  Send
                 </button>
               </form>
             </div>
@@ -91,8 +95,8 @@ export function Footer() {
             CC BY 4.0
           </a>
           , and Avataaars by Pablo Stanley. Typefaces from Google Fonts under the SIL Open Font
-          License and Apache 2.0; photographs from Unsplash. Every one of these is served from
-          this site — the trainings load nothing from a third party.
+          License and Apache 2.0. Every one of these is served from this site — the trainings load
+          nothing from a third party.
         </p>
       </div>
     </footer>

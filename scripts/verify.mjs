@@ -235,6 +235,87 @@ async function checkShellRoute(route) {
   return problems;
 }
 
+/**
+ * A size budget for the shell's own assets.
+ *
+ * The shell is one document plus a handful of hashed chunks, and nothing in it is large. The
+ * failure this catches has no other symptom: an import that looked harmless pulls a dependency
+ * — or a whole training — into the shell bundle, and the page gets slower for every visitor
+ * while every check still passes. It therefore reports the heaviest files on every run and
+ * only fails on a size that cannot be accidental, so a real but modest regression is visible
+ * in the output instead of being a red build nobody can act on.
+ */
+const FILE_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-file='))?.split('=')[1] ?? 2 * 1024 * 1024);
+const JS_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-js='))?.split('=')[1] ?? 1_600_000);
+const CSS_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-css='))?.split('=')[1] ?? 400_000);
+const WARN_BUDGET = 512 * 1024;
+
+async function checkShellBudget() {
+  const home = await head(`${BASE}/`);
+  if (home.status !== 200) {
+    return {
+      summary: `HTTP ${home.status}`,
+      problems: [`the shell document answered HTTP ${home.status}`],
+    };
+  }
+
+  const refs = new Set();
+  for (const match of home.body.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) refs.add(match[1]);
+
+  // A dev server serves the sources instead of hashed chunks; there is nothing to budget then.
+  if (refs.size === 0) {
+    return { summary: 'skipped (no /assets/ references in the served document)', problems: [] };
+  }
+
+  const sizes = [];
+  for (const ref of refs) {
+    const asset = await head(`${BASE}${ref}`);
+    if (asset.status !== 200) {
+      return { summary: `${ref} -> HTTP ${asset.status}`, problems: [`${ref} -> HTTP ${asset.status}`] };
+    }
+    // Measured from the transferred body, which is what a reader actually downloads.
+    sizes.push({ ref, bytes: Buffer.byteLength(asset.body, 'utf8') });
+  }
+  sizes.sort((a, b) => b.bytes - a.bytes);
+
+  const problems = [];
+
+  // One outsized file: a library or a route that should have been split, pulled in statically.
+  for (const s of sizes.filter((x) => x.bytes > FILE_BUDGET)) {
+    problems.push(
+      `${s.ref} is ${formatBytes(s.bytes)}, over the per-file budget of ${formatBytes(FILE_BUDGET)} — is something imported statically that belongs to a lazy route?`
+    );
+  }
+
+  // And the total, which creeps up a few kilobytes at a time without any single culprit.
+  const totalOf = (ext) =>
+    sizes.filter((s) => s.ref.endsWith(ext)).reduce((sum, s) => sum + s.bytes, 0);
+  const js = totalOf('.js');
+  const css = totalOf('.css');
+  if (js > JS_BUDGET) {
+    problems.push(
+      `shell JavaScript totals ${formatBytes(js)}, over the ${formatBytes(JS_BUDGET)} budget — the landing page is a heavier download than this shell should ever be`
+    );
+  }
+  if (css > CSS_BUDGET) {
+    problems.push(
+      `shell CSS totals ${formatBytes(css)}, over the ${formatBytes(CSS_BUDGET)} budget — is a stylesheet scanning more than the shell's own sources?`
+    );
+  }
+
+  for (const s of sizes.filter((x) => x.bytes > WARN_BUDGET && x.bytes <= FILE_BUDGET)) {
+    notes.push(`${s.ref} is ${formatBytes(s.bytes)} — over the ${formatBytes(WARN_BUDGET)} warning line`);
+  }
+
+  const heaviest = sizes.slice(0, 3).map((s) => `${s.ref.split('/').pop()} ${formatBytes(s.bytes)}`);
+  return {
+    summary: `${sizes.length} file(s), ${formatBytes(sizes.reduce((sum, s) => sum + s.bytes, 0))} total — JS ${formatBytes(js)}, CSS ${formatBytes(css)} — heaviest: ${heaviest.join(', ')}`,
+    problems,
+  };
+}
+
+const formatBytes = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
+
 async function mapLimit(items, limit, fn) {
   const results = [];
   let index = 0;
@@ -258,6 +339,10 @@ async function main() {
     if (problems.length) failures.push({ target: route, problems });
   }
   console.log(`Shell routes: ${shellRoutes.length - failures.length}/${shellRoutes.length} ok`);
+
+  const budget = await checkShellBudget();
+  console.log(`Shell assets: ${budget.summary}`);
+  if (budget.problems.length) failures.push({ target: 'shell payload', problems: budget.problems });
 
   const allProblems = await mapLimit(catalog, CONCURRENCY, checkTraining);
   allProblems.forEach((problems, i) => {

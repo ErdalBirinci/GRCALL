@@ -33,7 +33,7 @@ npm run build     # catalog -> 93 training bundles -> shell bundle, all into dis
 npm run preview   # serve the built system
 npm run verify    # check every route and bundle over HTTP against a running server
 npm run typecheck # tsc over the shell (and the vendored landing page)
-npm test          # node --test: the asset and third-party invariants
+npm test          # node --test: the asset, third-party and shell-promise invariants
 ```
 
 CI runs exactly these, in this order, and then runs `verify` against the build it just
@@ -138,6 +138,14 @@ completed and favourite trainings — is stored in the browser under a single
 It also has no model provider. Nothing in the system calls Gemini or any other hosted AI
 API, and no API key is needed to install, build or run it — every training is a
 self-contained offline simulation.
+
+Nothing the landing page says about a learner is invented. The header chip, the milestones,
+the printable record and the panel closing the training band are all computed from that one
+local store by `src/lib/progress.ts`, and the printable record says on its face that a
+self-reported completion is not an accredited certificate. The page used to do the opposite:
+invented customers, dated articles, a 98.5% compliance score, a user base of “+2k” and a
+sign-up flow with plans, prices and a verification code of `123456`. `npm test` fails if any of
+those comes back, along with the shell's accessibility and error-boundary wiring.
 
 ## Attribution and licenses
 

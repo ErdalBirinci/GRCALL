@@ -33,7 +33,7 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const LANDING_TERMS = [
   { label: 'GDPR', where: 'Glossary, Roadmap, Features, FAQ', patterns: [/\bgdpr\b/i, /\bkvkk\b/i] },
   { label: 'CCPA', where: 'Glossary, Roadmap, Features, Achievements', patterns: [/\bccpa\b/i, /california consumer privacy/i] },
-  { label: 'ISO 27001', where: 'Glossary, Testimonials', patterns: [/iso[\s/]*27001\b/i, /\bisms\b/i, /iso 27000/i, /lumina/i, /splendid iso/i] },
+  { label: 'ISO 27001', where: 'Glossary, TrainingCatalog', patterns: [/iso[\s/]*27001\b/i, /\bisms\b/i, /iso 27000/i, /lumina/i, /splendid iso/i] },
   { label: 'ISO', where: 'Roadmap, Features, FAQ', patterns: [/\biso\b/i] },
   { label: 'PCI DSS', where: 'Glossary', patterns: [/pci[\s-]*dss/i, /\bpci\b/i, /cardholder/i] },
   { label: 'ERM', where: 'Glossary', patterns: [/\berm\b/i, /enterprise risk/i, /risk management/i, /iso 31000/i] },

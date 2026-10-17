@@ -20,6 +20,16 @@ export function TrainingRunner({ slug }: { slug: string }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [frameKey, setFrameKey] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  /**
+   * Whether this visit produced saved answers inside the training.
+   *
+   * The frame is same-origin, so its localStorage is this document's storage too — but the
+   * shell cannot attribute the keys already there to a particular training, because every
+   * training ever opened on this origin wrote into the same store. What it can see is which
+   * keys appear while this training is open, which is a fact about this visit and nothing
+   * more. That is the closest thing to "continue where you left off" that can be said here.
+   */
+  const [hasSavedState, setHasSavedState] = useState(false);
 
   useEffect(() => {
     if (training?.available) library.markOpened(slug);
@@ -27,18 +37,110 @@ export function TrainingRunner({ slug }: { slug: string }) {
 
   useEffect(() => {
     setLoaded(false);
+    setHasSavedState(false);
     setFrameKey((k) => k + 1);
   }, [slug]);
 
-  // Left/right arrows jump between trainings in the same category, like a course list.
+  /**
+   * "Continue where you left off", as far as it can be told.
+   *
+   * Snapshot the non-shell storage keys when the frame finishes loading, then diff that list
+   * while the reader works: keys this training added are keys that did not exist before it
+   * started. Polled rather than event-driven because a training writes to localStorage at
+   * moments the shell can neither see nor hook from outside, and `storage` events do not fire
+   * in the document that made the change.
+   */
+  useEffect(() => {
+    if (!loaded) return;
+
+    const keysNow = () => {
+      const keys = new Set<string>();
+      try {
+        for (let i = 0; i < window.localStorage.length; i += 1) {
+          const key = window.localStorage.key(i);
+          if (key && !key.startsWith('grcall:')) keys.add(key);
+        }
+      } catch {
+        /* Storage is unavailable (private mode, blocked cookies): nothing to report. */
+      }
+      return keys;
+    };
+
+    const before = keysNow();
+    const check = () => {
+      let added = false;
+      for (const key of keysNow()) {
+        if (!before.has(key)) {
+          added = true;
+          break;
+        }
+      }
+      setHasSavedState((current) => (current === added ? current : added));
+    };
+
+    check();
+    const timer = window.setInterval(check, 4000);
+    return () => window.clearInterval(timer);
+  }, [loaded, slug]);
+
+  // Left/right arrows jump between trainings in the same category, like a course list;
+  // Escape leaves for the hub. This handler covers the shell's own chrome, i.e. whenever
+  // focus is on the header, the toolbar or the footer nav rather than inside the training.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Escape') navigate('/trainings');
       if (e.key === 'ArrowRight' && next) navigate(next.route);
       if (e.key === 'ArrowLeft' && previous) navigate(previous.route);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  });
+
+  /**
+   * The same shortcuts, inside the training — one layer for all 93 of them.
+   *
+   * A key pressed while a simulation has focus never reaches this window: the training is a
+   * separate document and owns the keyboard, so the handler above is deaf to it. Because the
+   * frame is same-origin, the shell can attach its own listener to that document instead.
+   * Every training therefore answers Escape and the arrow keys exactly as the shell's chrome
+   * does, without injecting a line of code into 93 separately built bundles.
+   *
+   * Two guards, because a training's own interface may use the same keys: a key that another
+   * handler has already claimed (`defaultPrevented`) is left alone, and Escape is ignored
+   * while the training has a dialog open, so the dialog closes first.
+   */
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !loaded) return;
+    const doc = frame.contentDocument;
+    if (!doc) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+
+      const target = e.target as HTMLElement | null;
+      const typing =
+        !!target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName));
+      if (typing && e.key !== 'Escape') return;
+
+      if (doc.querySelector('dialog[open], [role="dialog"], [aria-modal="true"]')) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        navigate('/trainings');
+      } else if (e.key === 'ArrowRight' && next) {
+        e.preventDefault();
+        navigate(next.route);
+      } else if (e.key === 'ArrowLeft' && previous) {
+        e.preventDefault();
+        navigate(previous.route);
+      }
+    };
+
+    doc.addEventListener('keydown', onKey);
+    return () => doc.removeEventListener('keydown', onKey);
   });
 
   if (!training) {
@@ -87,6 +189,16 @@ export function TrainingRunner({ slug }: { slug: string }) {
         <span className="text-[11px] font-black uppercase tracking-widest text-black/50 shrink-0">
           {training.landingTerms.length ? `Landing terms: ${training.landingTerms.join(' · ')}` : 'Training'}
         </span>
+
+        {/* Set when this visit has written saved answers into the training's own storage. */}
+        {hasSavedState && (
+          <span
+            role="status"
+            className="shrink-0 text-[11px] font-black uppercase tracking-widest text-black bg-[#2dd4bf] border-2 border-black rounded-lg px-2 py-0.5"
+          >
+            Saved on this device — reopening this training continues where you left off
+          </span>
+        )}
 
         <div className="ml-auto flex items-center gap-2 shrink-0">
           <button

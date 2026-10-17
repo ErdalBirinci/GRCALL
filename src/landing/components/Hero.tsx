@@ -1,8 +1,13 @@
 import { motion } from 'motion/react';
 import { GameMockup } from './GameMockup';
-import { ArrowRight, ShieldAlert, CheckCircle2, ChevronRight, Star } from 'lucide-react';
+import { ArrowRight, ShieldCheck, CheckCircle2, ChevronRight, Star } from 'lucide-react';
+import { CATALOG_SUMMARY, TRAININGS } from '../../data/catalog';
 
 export function Hero() {
+  /** Frameworks the catalog's trainings actually cover — counted here, never claimed. */
+  const frameworkCount = new Set(
+    TRAININGS.filter((t) => t.available).flatMap((t) => t.landingTerms)
+  ).size;
   return (
     <section className="relative pt-10 pb-16 lg:pt-20 lg:pb-24 flex flex-col items-center text-center">
       
@@ -12,10 +17,10 @@ export function Hero() {
         transition={{ duration: 0.6 }}
         className="relative z-10 max-w-4xl mx-auto flex flex-col items-center"
       >
-        <a href="#features" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ffdc58] border-2 border-black text-black font-bold mb-8 hover:translate-y-[2px] hover:translate-x-[2px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">
-          <Star className="w-4 h-4 fill-black" />
-          GRCHub v2.0 is Live
-          <ChevronRight className="w-4 h-4" />
+        <a href="#trainings" className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ffdc58] border-2 border-black text-black font-bold mb-8 hover:translate-y-[2px] hover:translate-x-[2px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">
+          <Star className="w-4 h-4 fill-black" aria-hidden="true" />
+          {CATALOG_SUMMARY.trainingCount} trainings in one library
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </a>
         
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-8 text-black tracking-tight font-heading uppercase">
@@ -26,7 +31,8 @@ export function Hero() {
         </h1>
         
         <p className="text-lg md:text-xl text-gray-800 font-medium max-w-2xl leading-relaxed mb-10 border-2 border-black bg-white p-6 rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          Learn and manage Corporate Governance, Risk Management, and Compliance processes from a single hub. The smart platform that turns complexity into an advantage.
+          Work through Governance, Risk and Compliance scenarios from one library. Every training
+          runs in your browser, and what you complete stays in it.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
@@ -72,11 +78,11 @@ export function Hero() {
             className="absolute -bottom-8 -left-8 bg-white border-4 border-black p-4 rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 rotate-3 z-40"
           >
             <div className="p-3 bg-[#2dd4bf] rounded-xl border-2 border-black">
-              <CheckCircle2 className="w-8 h-8 text-black" />
+              <CheckCircle2 className="w-8 h-8 text-black" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm text-black font-bold uppercase">Compliance Score</div>
-              <div className="text-2xl font-black text-black">%98.5</div>
+              <div className="text-sm text-black font-bold uppercase">Trainings in the library</div>
+              <div className="text-2xl font-black text-black">{CATALOG_SUMMARY.trainingCount}</div>
             </div>
           </motion.div>
           <motion.div 
@@ -85,11 +91,11 @@ export function Hero() {
             className="absolute -top-8 -right-8 bg-white border-4 border-black p-4 rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 -rotate-3 z-40"
           >
             <div className="p-3 bg-[#ff6b6b] rounded-xl border-2 border-black">
-              <ShieldAlert className="w-8 h-8 text-white" />
+              <ShieldCheck className="w-8 h-8 text-white" aria-hidden="true" />
             </div>
             <div>
-              <div className="text-sm text-black font-bold uppercase">Active Risks</div>
-              <div className="text-2xl font-black text-black">2 Critical</div>
+              <div className="text-sm text-black font-bold uppercase">Frameworks covered</div>
+              <div className="text-2xl font-black text-black">{frameworkCount}</div>
             </div>
           </motion.div>
         </div>

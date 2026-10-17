@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Trophy, ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { navigate } from '../../lib/router';
 
 const questions = [
   {
@@ -25,7 +26,16 @@ const questions = [
   }
 ];
 
-export function Challenge({ onJoinClick }: { onJoinClick: () => void }) {
+/**
+ * The two-question warm-up.
+ *
+ * The result screen used to end on "Claim Your First Badge", which opened the sign-up modal
+ * and awarded nothing — there was no badge, no account and no record of the score. The quiz
+ * itself is real (it scores answers in this tab) but nothing is retained, so the closing
+ * action is now the only thing that leads somewhere: the training library.
+ */
+export function Challenge() {
+  const reduceMotion = useReducedMotion();
   const [currentQ, setCurrentQ] = useState(0);
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
@@ -41,14 +51,16 @@ export function Challenge({ onJoinClick }: { onJoinClick: () => void }) {
       setScore(s => s + 1);
     }
 
-    setTimeout(() => {
+    // Reduced motion needs no animated wait before the next scenario appears.
+    const delay = reduceMotion ? 0 : 1000;
+    window.setTimeout(() => {
       if (currentQ < questions.length - 1) {
         setCurrentQ(c => c + 1);
         setSelected(null);
       } else {
         setShowResult(true);
       }
-    }, 1000);
+    }, delay);
   };
 
   const resetGame = () => {
@@ -115,8 +127,10 @@ export function Challenge({ onJoinClick }: { onJoinClick: () => void }) {
                     return (
                       <button
                         key={idx}
+                        type="button"
                         onClick={() => handleAnswer(idx)}
                         disabled={selected !== null}
+                        aria-pressed={selected === idx}
                         className={`text-left p-4 md:p-5 border-4 rounded-xl font-bold text-lg md:text-xl transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:translate-x-[4px] active:shadow-none flex items-center justify-between gap-4 ${btnClass}`}
                       >
                         {opt}
@@ -141,19 +155,22 @@ export function Challenge({ onJoinClick }: { onJoinClick: () => void }) {
                   Score: {score} / {questions.length}
                 </h3>
                 
-                <p className="text-xl font-bold text-gray-700 mb-8 max-w-lg">
+                <p className="text-xl font-bold text-gray-700 mb-3 max-w-lg">
                   {score === questions.length 
-                    ? "Flawless instincts! You are ready to master advanced GRC frameworks."
-                    : "Good try! Compliance can be tricky, but our scenario-based training will make you an expert in no time."}
+                    ? "Both answers match the guidance the trainings teach."
+                    : "Two questions is a small sample. The trainings walk through the same situations in full."}
+                </p>
+                <p className="text-sm font-bold text-gray-500 uppercase tracking-wide mb-8 max-w-lg">
+                  Nothing was saved — this score lives in the tab until you reload.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
                   <button
-                    onClick={onJoinClick}
+                    onClick={() => navigate('/trainings')}
                     className="px-8 py-4 bg-[#7c3aed] text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] font-black text-lg uppercase transition-transform hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-2 active:shadow-none flex items-center justify-center gap-2"
                   >
-                    Claim Your First Badge
-                    <ArrowRight className="w-5 h-5" />
+                    Open the training library
+                    <ArrowRight className="w-5 h-5" aria-hidden="true" />
                   </button>
                   <button
                     onClick={resetGame}
