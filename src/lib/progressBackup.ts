@@ -1,5 +1,7 @@
+import type { DiagnosticRecord } from './diagnostics';
 import type { CompletionSource, LibraryState } from './library';
-import { MAX_SESSION_TOTAL, MAX_SESSION_VALUE, SESSION_KEY_PATTERN } from './sessionStore';
+import { MAX_NOTE_LENGTH, MAX_NOTES, type NoteMap } from './notes';
+import { MAX_SESSION_KEYS, MAX_SESSION_TOTAL, MAX_SESSION_VALUE, SESSION_KEY_PATTERN } from './sessionStore';
 
 /**
  * Backup and restore for the only record GRCALL keeps.
@@ -46,6 +48,8 @@ export interface BackupCounts {
   sessions: number;
   /** Session entries the format refused because they were malformed or oversized. */
   sessionsSkipped: number;
+  /** Notes carried by (or restored from) the file. */
+  notes: number;
 }
 
 export interface MergeCounts {
@@ -59,6 +63,10 @@ export interface BackupExtras {
   sessions?: Record<string, string>;
   /** The local error log, included so a backup can be sent to whoever maintains the build. */
   diagnostics?: unknown[];
+  /** Private notes, one per training. */
+  notes?: NoteMap;
+  /** The reader's weekly goal; the export timestamp is device state and is not carried. */
+  goal?: { weekly: number };
 }
 
 export interface BackupEnvelope {
@@ -69,10 +77,23 @@ export interface BackupEnvelope {
   library: LibraryState;
   sessions?: Record<string, string>;
   diagnostics?: unknown[];
+  notes?: NoteMap;
+  goal?: { weekly: number };
 }
 
 export type ParseBackup =
-  | { ok: true; library: LibraryState; sessions: Record<string, string>; counts: BackupCounts }
+  | {
+      ok: true;
+      library: LibraryState;
+      sessions: Record<string, string>;
+      /** The file's error log, validated and ready to merge into this device's log. */
+      diagnostics: DiagnosticRecord[];
+      /** The file's notes, validated; the caller merges them without overwriting local text. */
+      notes: NoteMap;
+      /** The weekly goal the file carried, or null when it had none. */
+      goalWeekly: number | null;
+      counts: BackupCounts;
+    }
   | { ok: false; error: string };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -108,6 +129,7 @@ export function toBackup(
       visited: [...new Set(state.visited)],
       completed: [...new Set(state.completed)],
       completedBy: { ...state.completedBy },
+      completedAt: { ...(state.completedAt ?? {}) },
       favorites: [...new Set(state.favorites)],
       lastOpened: { ...state.lastOpened },
     },
@@ -115,6 +137,8 @@ export function toBackup(
 
   if (extras.sessions && Object.keys(extras.sessions).length > 0) envelope.sessions = extras.sessions;
   if (extras.diagnostics && extras.diagnostics.length > 0) envelope.diagnostics = extras.diagnostics;
+  if (extras.notes && Object.keys(extras.notes).length > 0) envelope.notes = extras.notes;
+  if (extras.goal && extras.goal.weekly > 0) envelope.goal = { weekly: extras.goal.weekly };
 
   return envelope;
 }
@@ -182,14 +206,21 @@ export function parseBackup(text: string, known: (slug: string) => boolean): Par
   }
 
   const completedBy: Record<string, CompletionSource> = {};
+  const completedAtRaw = isObject(library.completedAt) ? library.completedAt : {};
+  const completedAt: Record<string, number> = {};
   for (const slug of keptCompleted) {
     completedBy[slug] = completedByRaw[slug] === 'simulation' ? 'simulation' : 'self';
+    const at = completedAtRaw[slug];
+    completedAt[slug] = typeof at === 'number' && Number.isFinite(at) && at >= 0 ? at : 0;
   }
 
   const keptLastOpened: Record<string, number> = {};
   for (const [slug, at] of Object.entries(lastOpened)) if (keep(slug)) keptLastOpened[slug] = at;
 
   const { sessions, refused: sessionsSkipped } = readSessions(raw.sessions);
+  const diagnostics = readDiagnostics(raw.diagnostics);
+  const notes = readNotesPayload(raw.notes, keep);
+  const goalWeekly = readGoalWeekly(raw.goal);
 
   return {
     ok: true,
@@ -197,18 +228,81 @@ export function parseBackup(text: string, known: (slug: string) => boolean): Par
       visited: keptVisited,
       completed: keptCompleted,
       completedBy,
+      completedAt,
       favorites: keptFavourites,
       lastOpened: keptLastOpened,
     },
     sessions,
+    diagnostics,
+    notes,
+    goalWeekly,
     counts: {
       opened: keptVisited.length,
       completed: keptCompleted.length,
       favourites: keptFavourites.length,
       sessions: Object.keys(sessions).length,
       sessionsSkipped,
+      notes: Object.keys(notes).length,
     },
   };
+}
+
+/**
+ * Validate the error log carried by a file.
+ *
+ * Only the three record fields are kept, each clipped to the limits the recorder itself uses,
+ * so an import cannot smuggle oversized strings into the local log. A malformed file simply
+ * contributes no entries.
+ */
+function readDiagnostics(value: unknown): DiagnosticRecord[] {
+  if (!Array.isArray(value)) return [];
+  const out: DiagnosticRecord[] = [];
+  for (const entry of value) {
+    if (!isObject(entry)) continue;
+    if (
+      typeof entry.at !== 'string' ||
+      typeof entry.message !== 'string' ||
+      typeof entry.source !== 'string'
+    ) {
+      continue;
+    }
+    out.push({
+      at: entry.at.slice(0, 40),
+      message: entry.message.slice(0, 300),
+      source: entry.source.slice(0, 120),
+    });
+    if (out.length === 50) break;
+  }
+  return out;
+}
+
+/**
+ * Notes carried by a file.
+ *
+ * Same rules as the notes store: known slugs only, string text, a length ceiling and a count
+ * ceiling. A note for a training this build does not know is dropped rather than written.
+ */
+function readNotesPayload(value: unknown, known: (slug: string) => boolean): NoteMap {
+  if (!isObject(value)) return {};
+  const notes: NoteMap = {};
+  for (const [slug, entry] of Object.entries(value)) {
+    if (Object.keys(notes).length >= MAX_NOTES) break;
+    if (!known(slug) || !isObject(entry)) continue;
+    if (typeof entry.text !== 'string' || entry.text.trim() === '') continue;
+    notes[slug] = {
+      text: entry.text.slice(0, MAX_NOTE_LENGTH),
+      updatedAt:
+        typeof entry.updatedAt === 'number' && Number.isFinite(entry.updatedAt) ? entry.updatedAt : 0,
+    };
+  }
+  return notes;
+}
+
+function readGoalWeekly(value: unknown): number | null {
+  if (!isObject(value)) return null;
+  const weekly = value.weekly;
+  if (typeof weekly !== 'number' || !Number.isFinite(weekly)) return null;
+  return Math.min(20, Math.max(1, Math.round(weekly)));
 }
 
 /**
@@ -228,6 +322,10 @@ function readSessions(value: unknown): { sessions: Record<string, string>; refus
 
   for (const [key, raw] of Object.entries(value)) {
     if (typeof raw !== 'string' || !SESSION_KEY_PATTERN.test(key) || key.startsWith('grcall:')) {
+      refused += 1;
+      continue;
+    }
+    if (Object.keys(sessions).length >= MAX_SESSION_KEYS) {
       refused += 1;
       continue;
     }
@@ -268,11 +366,22 @@ export function mergeLibrary(
     lastOpened[slug] = Math.max(lastOpened[slug] ?? 0, at);
   }
 
+  // A completion keeps the earliest believable time either side knows: a file exported
+  // before the field existed carries 0, which must not erase a real date on this device.
+  const completedAt: Record<string, number> = {};
+  for (const slug of completed) {
+    const mine = current.completedAt?.[slug] ?? 0;
+    const theirs = incoming.completedAt?.[slug] ?? 0;
+    const times = [mine, theirs].filter((at) => at > 0);
+    completedAt[slug] = times.length ? Math.min(...times) : 0;
+  }
+
   return {
     state: {
       visited: union(current.visited, incoming.visited),
       completed,
       completedBy,
+      completedAt,
       favorites: union(current.favorites, incoming.favorites),
       lastOpened,
     },

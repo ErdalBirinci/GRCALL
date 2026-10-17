@@ -32,7 +32,15 @@ function trainingBundles(roots: { dev: string; preview: string }): Plugin {
       const underTraining = /^\/t\/([^/]+)(?:\/|$)/.exec(pathname);
       if (!underTraining) return next();
 
-      const slug = decodeURIComponent(underTraining[1]);
+      let slug: string;
+      try {
+        slug = decodeURIComponent(underTraining[1]);
+      } catch {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end('Bad request');
+        return;
+      }
       if (!fs.existsSync(path.join(bundleRoot, slug, 'index.html'))) {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -54,6 +62,60 @@ function trainingBundles(roots: { dev: string; preview: string }): Plugin {
     },
     configurePreviewServer(server) {
       server.middlewares.use(rewrite(roots.preview));
+    },
+  };
+}
+
+/**
+ * Make `vite dev` and `vite preview` answer like the deploy contract does.
+ *
+ * Vite's history fallback served `index.html` for any unknown path, including a missing
+ * `/assets/*.js` (as `200 text/html`) and a malformed `%` escape (as a 500 from its own URL
+ * parsing). Both are wrong in ways the production configs already get right, so the same
+ * rules are applied here: a file-shaped request that does not exist is a 404, and an
+ * undecodable path is a 400.
+ */
+function servingContract(roots: { dev: string; preview: string }): Plugin {
+  const PUBLIC_FILES = new Set(['/sw.js', '/manifest.webmanifest', '/favicon.svg', '/404.html', '/noise.svg']);
+  const HAS_EXTENSION = /\.(js|mjs|css|json|webmanifest|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|wasm|mp3|ogg|wav|mp4|pdf)$/i;
+
+  const guard =
+    (root: string): Connect.NextHandleFunction =>
+    (req, res, next) => {
+      const pathname = (req.url ?? '').split('?')[0];
+      let decoded: string;
+      try {
+        decoded = decodeURIComponent(pathname);
+      } catch {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end('Bad request');
+        return;
+      }
+
+      const assetPath = /^\/(assets|fonts|avatars|icons|remote)\//.test(decoded);
+      // Only a top-level `name.ext` counts as a missing file: deeper paths belong to the dev
+      // server's module graph (`/src/main.tsx`), which must keep flowing to Vite.
+      const topLevelFile = decoded.split('/').length === 2 && HAS_EXTENSION.test(decoded);
+      if (!assetPath && !topLevelFile && !PUBLIC_FILES.has(decoded)) return next();
+
+      if (!fs.existsSync(path.join(root, decoded))) {
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end('Not found');
+        return;
+      }
+      next();
+    };
+
+  return {
+    name: 'grcall-serving-contract',
+    configureServer(server) {
+      server.middlewares.use(guard(roots.dev));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(guard(roots.preview));
     },
   };
 }
@@ -130,6 +192,11 @@ const SECURITY_HEADERS: Record<string, string> = {
  */
 export default defineConfig((): UserConfig => ({
   plugins: [
+    // Vite's own fallback would answer for missing files; this runs ahead of it.
+    servingContract({
+      dev: path.resolve(__dirname, 'public'),
+      preview: path.resolve(__dirname, 'dist'),
+    }),
     // Dev serves the bundles from public/, preview serves the ones Vite copied into dist/.
     trainingBundles({
       dev: path.resolve(__dirname, 'public', 't'),

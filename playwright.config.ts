@@ -29,7 +29,9 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npx vite preview --port 4319 --strictPort --host 127.0.0.1',
     url: 'http://127.0.0.1:4319/',
-    reuseExistingServer: !process.env.CI,
+    // Always start the server this run built. Reusing whatever was already on the port meant a
+    // local run could pass against a build that no longer matched the working tree.
+    reuseExistingServer: false,
     timeout: 180_000,
     stdout: 'ignore',
     stderr: 'pipe',

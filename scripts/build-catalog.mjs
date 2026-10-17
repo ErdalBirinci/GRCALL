@@ -224,6 +224,31 @@ const failedSlugs = new Set(
   fs.existsSync(buildReportFile) ? (readJson(buildReportFile).failed ?? []).map((f) => f.slug) : []
 );
 /**
+ * Editorial content review dates and minute estimates.
+ *
+ * These cannot be generated: a bundle's mtime says when it was compiled, not when a human last
+ * checked the regulation it teaches. The file is intentionally sparse — an omitted training is
+ * reported as "not recorded" instead of being given an inferred date.
+ */
+const reviewFile = path.join(ROOT, 'src', 'data', 'content-review.json');
+const reviewMeta = new Map();
+if (fs.existsSync(reviewFile)) {
+  const payload = readJson(reviewFile);
+  const entries = payload?.trainings && typeof payload.trainings === 'object' ? payload.trainings : {};
+  for (const [slug, meta] of Object.entries(entries)) {
+    const reviewed =
+      typeof meta?.reviewed === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(meta.reviewed)
+        ? meta.reviewed
+        : null;
+    const minutes =
+      typeof meta?.minutes === 'number' && Number.isFinite(meta.minutes) && meta.minutes >= 5 && meta.minutes <= 600
+        ? Math.round(meta.minutes)
+        : null;
+    if (reviewed || minutes) reviewMeta.set(slug, { reviewed, minutes });
+  }
+}
+
+/**
  * Which trainings report their own finish.
  *
  * The reviewed table in `src/data/completion-probes.json` is the source of truth; the flag is
@@ -237,13 +262,51 @@ const probeSlugs = new Set(
     : []
 );
 
+/**
+ * The storage keys a training writes, read from its own sources.
+ *
+ * The shell needs this to tell a started run from a finished one: `visited` only says a route
+ * was opened, while these keys say the simulation actually saved something. Literal
+ * `localStorage.getItem/setItem('key')` calls are the only form that can be attributed to one
+ * training; dynamically built keys stay out rather than being guessed.
+ */
+function sessionKeysFor(slug) {
+  const found = new Set();
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === '.git') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!/\.(tsx?|jsx?|mjs)$/.test(entry.name)) continue;
+      const text = fs.readFileSync(full, 'utf8');
+      for (const match of text.matchAll(/localStorage\.(?:getItem|setItem)\(\s*['"`]([^'"`$]{1,120})['"`]/g)) {
+        const key = match[1];
+        if (!key.startsWith('grcall:')) found.add(key);
+      }
+    }
+  };
+  try {
+    walk(path.join(ROOT, 'trainings', slug));
+  } catch {
+    return [];
+  }
+  return [...found].sort();
+}
+
 for (const entry of catalog) {
   const bundle = path.join(ROOT, 'public', 't', entry.slug, 'index.html');
   const built = fs.existsSync(bundle) ? fs.statSync(bundle) : null;
   entry.available = Boolean(built) && !failedSlugs.has(entry.slug);
-  // When the bundle was last built — the honest "regulation as of" date for the content.
+  // When the bundle was compiled. This is not a content review date; the card and the detail
+  // dialog label it as a build date and read the review date from the editorial file.
   entry.builtAt = built ? new Date(built.mtimeMs).toISOString() : null;
+  entry.contentReviewedAt = reviewMeta.get(entry.slug)?.reviewed ?? null;
+  entry.estimatedMinutes = reviewMeta.get(entry.slug)?.minutes ?? null;
   entry.reportsCompletion = probeSlugs.has(entry.slug);
+  entry.sessionKeys = sessionKeysFor(entry.slug);
   entry.href = `/t/${entry.slug}/`;
   entry.route = `/trainings/${encodeURIComponent(entry.slug)}`;
 }
@@ -290,8 +353,20 @@ export interface Training {
   available: boolean;
   /** ISO timestamp of the bundle's last build, or null when there is no bundle. */
   builtAt: string | null;
+  /**
+   * ISO date a human last checked the training's regulation content, or null when the review is
+   * not recorded. Deliberately separate from builtAt: a rebuild does not review anything.
+   */
+  contentReviewedAt: string | null;
+  /** Editorial estimate in minutes, or null when nobody has entered one. */
+  estimatedMinutes: number | null;
   /** True when the simulation records its own finish and the shell can auto-mark it. */
   reportsCompletion: boolean;
+  /**
+   * Literal localStorage keys this training writes, from its own sources. Used to tell whether
+   * a run has saved answers, and to clear exactly those keys on request.
+   */
+  sessionKeys: string[];
 }
 
 export interface CatalogSummary {

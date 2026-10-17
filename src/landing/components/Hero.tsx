@@ -25,7 +25,7 @@ export function Hero() {
         
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-8 text-black tracking-tight font-heading uppercase">
           Corporate Governance & Risk <br className="hidden md:block" />
-          <span className="inline-block bg-[#ff6b6b] text-white px-4 py-1 mt-2 border-4 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] -rotate-2">
+          <span className="inline-block bg-[#ff6b6b] text-black px-4 py-1 mt-2 border-4 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] -rotate-2">
             The New Standard.
           </span>
         </h1>

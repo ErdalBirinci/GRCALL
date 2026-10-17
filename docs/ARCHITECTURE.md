@@ -99,6 +99,23 @@ An absent entry means the training exposes no reviewed signal, not that the shel
 guess. Adding a training to the table is a source review, not a configuration flag, and
 `tests/training-signal.test.mjs` checks every entry against the training's own sources.
 
+### What the server must say
+
+The serving contract is the same in `vite dev`, `vite preview`, `scripts/serve-static.mjs` and
+the three `deploy/` files, and two answers matter:
+
+- a file-shaped request that does not exist is a **404**, never the SPA document. Vite's
+  history fallback used to answer `200 text/html` for a missing `/assets/*.js`; the service
+  worker then stored that HTML under the chunk's URL and the broken chunk stayed broken for
+  that reader. The worker now refuses to cache HTML under an asset key, and the dev/preview
+  middleware and the static server return 404.
+- a malformed `%` escape is a **400** at the server, and the client router turns it into its
+  not-found view instead of throwing during render.
+
+Offline, the runner's HEAD preflight treats a failed fetch while `navigator.onLine` is false as
+"let the worker try", not as "missing bundle"; a cached training therefore still opens. The
+worker's navigation fallback also refuses to put the shell document inside a training frame.
+
 ### One gotcha worth knowing
 
 The training bundles live under `public/t/<slug>/`, and a request for the bare directory
@@ -211,9 +228,39 @@ Three failures used to be invisible, and each has a named owner now:
 
 ## Sharing the hub state
 
-The hub keeps its filters in the query string (`q`, `category`, `term`, `sort`, `favourites`)
-with `replaceState`, so a filtered view can be linked and reloaded without flooding history;
-`popstate` restores it on Back/Forward. Landing-page embeds do not opt in.
+The hub keeps its filters in the query string (`q`, `category`, `term`, `sort`, `status`,
+`favourites`) with `replaceState`, so a filtered view can be linked and reloaded without
+flooding history; `popstate` restores it on Back/Forward. Landing-page embeds do not opt in.
+
+Three pieces of state live beside the library, each in its own namespaced key rather than
+inside `grcall:library:v1`: private notes (`grcall:notes:v1`), the weekly goal
+(`grcall:goal:v1`) and the trainings' own sessions, which the shell never writes. Keeping them
+separate means a change to one cannot corrupt, or be mistaken for, a completion record. All of
+them travel in the backup file and are merged additively on import. `status` filtering and the
+completion counts it exposes read only the library record, so two devices with the same file
+show the same result.
+
+## The hub's local features
+
+- **Learning paths** are editorial data (`src/data/paths.ts`), validated against the generated
+  catalog by `tests/paths.test.mjs`. Nothing is derived from training content at runtime.
+- **Saved work** comes from `sessionKeys` in the catalog: the catalog builder scans each
+training's own sources for literal `localStorage.getItem/setItem('key')` calls. A key built by
+string concatenation is not attributable, so it is left out and the training reports no saved
+session — an honest gap rather than a wrong claim. Clearing a training touches only its keys.
+- **Notes and the weekly goal** (`src/lib/notes.ts`, `src/lib/goal.ts`) are plain modules over
+  `localStorage` with defensive reads: corrupt storage behaves like "empty", never like a
+  crash. `tests/hub-features.test.mjs` exercises them against an in-memory storage.
+- **The offline copy** (`src/lib/offline.ts`) resolves the training document's `src`/`href`
+  references and its own stylesheets' `url()`s into the worker's runtime cache. The shared
+  font sheet is cached but not walked: it names 189 files, and "save this training" should not
+  download every font. `tests/hub-features.test.mjs` keeps `RUNTIME_CACHE` in step with
+  `public/sw.js`.
+- **The completion record** is a dialog with a `.grcall-print-area`; `src/index.css` hides the
+  rest of the document on paper, and the record repeats that a self-reported completion is not
+  a certificate.
+- **⌘K / Ctrl+K** opens `src/hub/CommandPalette.tsx` on every route; the hub's own search box
+  remains the filtered view, and the palette is the jump-to-one shortcut.
 
 ## Verification
 
@@ -233,7 +280,9 @@ Three layers, all looking at the system the way it is actually used:
   `deploy/` instead of Vite's middleware.
 - `npm run test:e2e` — Playwright against a real build on its own port: deep-link filters,
   marking complete, a simulation's own finish signal and its undo, backup export/import,
-  Escape inside the frame, a 390 px viewport, the production CSP, and an offline reload.
+  Escape inside the frame, a 390 px viewport, the production CSP, an offline reload, and an
+  axe scan of every shell route plus the hub's dialogs (the training frame is excluded: it is
+  that training's own application, not this shell).
 
 All four run in CI against the build CI itself produced,
 [.github/workflows/ci.yml](../.github/workflows/ci.yml).

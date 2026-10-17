@@ -11,7 +11,7 @@ export function Footer() {
                 <div className="w-12 h-12 bg-[#2dd4bf] border-4 border-black rounded-xl flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   <ShieldCheck className="w-8 h-8 text-black" />
                 </div>
-                <span className="text-3xl font-black tracking-tight text-black font-heading uppercase">GRC<span className="text-[#ff6b6b]">HUB</span></span>
+                <span className="text-3xl font-black tracking-tight text-black font-heading uppercase">GRC<span className="text-[#d92d20]">HUB</span></span>
               </div>
               <p className="text-gray-900 font-bold text-lg max-w-md leading-relaxed mb-8">
                 All the training and management tools you need in the field of Corporate Governance, Risk Management, and Compliance in a single platform.
@@ -42,7 +42,7 @@ export function Footer() {
           </div>
           
           <div className="bg-white border-4 border-black p-8 rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] rotate-1">
-            <h4 className="text-black font-black mb-6 text-xl uppercase bg-[#ff6b6b] text-white px-3 py-1 rounded-lg border-2 border-black inline-block w-fit">Platform</h4>
+            <h4 className="text-black font-black mb-6 text-xl uppercase bg-[#ff6b6b] text-black px-3 py-1 rounded-lg border-2 border-black inline-block w-fit">Platform</h4>
             <ul className="space-y-4">
               <li><a href="#features" className="text-lg text-gray-800 font-bold hover:text-[#7c3aed] transition-colors hover:underline decoration-4 underline-offset-4">Features</a></li>
               <li><a href="#learn" className="text-lg text-gray-800 font-bold hover:text-[#7c3aed] transition-colors hover:underline decoration-4 underline-offset-4">Training Modules</a></li>

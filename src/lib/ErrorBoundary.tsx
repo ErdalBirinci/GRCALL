@@ -49,7 +49,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children;
 
     return (
-      <div className="min-h-screen bg-[#Fdfbf7] text-black flex items-center justify-center p-6">
+      <main className="min-h-screen bg-[#Fdfbf7] text-black flex items-center justify-center p-6">
         <div className="w-full max-w-2xl bg-white border-4 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8">
           <h1 className="font-heading text-3xl font-black uppercase mb-3">This page stopped working</h1>
           <p className="font-bold text-black/70 mb-6">
@@ -77,7 +77,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </a>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 }

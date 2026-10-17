@@ -129,7 +129,11 @@ describe('the hub state lives in the URL', () => {
     assert.match(explorer, /new URLSearchParams/, 'the query string is never read');
     assert.match(explorer, /replaceState/, 'filtering would flood the back button');
     assert.match(explorer, /popstate/, 'back and forward do not restore filters');
-    assert.match(code('src/routes/Catalog.tsx'), /<TrainingExplorer onOpen=\{open\} syncUrl \/>/, 'the hub does not enable it');
+    assert.match(
+      code('src/routes/Catalog.tsx'),
+      /<TrainingExplorer[^>]*\bsyncUrl\b[^>]*\/>/,
+      'the hub does not enable it'
+    );
   });
 });
 
@@ -145,9 +149,11 @@ describe('the deploy contract is written down and enforced', () => {
   });
 
   it('ships host configs and a faithful local static server', () => {
-    for (const file of ['deploy/nginx.conf', 'deploy/Caddyfile', 'deploy/netlify.toml', 'deploy/vercel.json']) {
+    for (const file of ['deploy/nginx.conf', 'deploy/Caddyfile', 'deploy/netlify.toml']) {
       assert.ok(exists(file), `${file} is missing`);
     }
+    // Vercel was removed from the supported hosts; a stray config would advertise it again.
+    assert.equal(exists('deploy/vercel.json'), false, 'deploy/vercel.json is back');
     const server = code('scripts/serve-static.mjs');
     assert.match(server, /404/, 'a missing bundle must answer 404');
     assert.match(server, /index\.html/, 'the SPA fallback is missing');

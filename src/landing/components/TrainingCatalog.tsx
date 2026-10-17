@@ -48,7 +48,7 @@ export function TrainingCatalog({ onOpen }: { onOpen: (training: Training) => vo
             }`}
           >
             <div className="text-4xl font-black font-heading">{s.value}</div>
-            <div className="text-xs font-black uppercase tracking-widest mt-1 opacity-80">{s.label}</div>
+            <div className="text-xs font-black uppercase tracking-widest mt-1">{s.label}</div>
           </motion.div>
         ))}
       </div>

@@ -45,11 +45,11 @@ export function Header({ onJoinClick }: HeaderProps) {
           <div className="w-10 h-10 rounded-lg bg-[#ffdc58] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
             <ShieldCheck className="w-6 h-6 text-black" />
           </div>
-          <span className="font-heading text-2xl font-black tracking-tight text-black">GRC<span className="text-[#ff6b6b]">HUB</span></span>
+          <span className="font-heading text-2xl font-black tracking-tight text-black">GRC<span className="text-[#d92d20]">HUB</span></span>
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-8 items-center bg-white border-2 border-black px-6 py-2 rounded-full shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+        <nav aria-label="Primary" className="hidden md:flex gap-8 items-center bg-white border-2 border-black px-6 py-2 rounded-full shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
           {navLinks.map((link) => (
             <a
               key={link.name}

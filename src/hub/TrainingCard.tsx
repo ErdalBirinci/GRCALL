@@ -1,24 +1,36 @@
-import { BadgeCheck, BookOpen, CheckCircle2, ExternalLink, Gauge, Play, Star } from 'lucide-react';
+import { BadgeCheck, BookOpen, CheckCircle2, ExternalLink, Gauge, Info, Play, Star } from 'lucide-react';
 import type { Training } from '../data/catalog';
+import { useLocale } from '../lib/i18n';
 import { library } from '../lib/library';
 
 /** Theme names come from the curated upstream catalog (teal/yellow/violet/red/orange). */
 const THEME = {
   teal: 'bg-[#2dd4bf] text-black',
   yellow: 'bg-[#ffdc58] text-black',
-  red: 'bg-[#ff6b6b] text-white',
+  red: 'bg-[#ff6b6b] text-black',
   violet: 'bg-[#7c3aed] text-white',
   orange: 'bg-[#ff9f43] text-black',
-  blue: 'bg-blue-500 text-white',
+  blue: 'bg-blue-700 text-white',
 } as const;
+
+/**
+ * Card surfaces that carry white text.
+ *
+ * Kept in one place because the title, description and chips all have to agree: a chip that
+ * assumes a light card on a dark surface is exactly how the contrast regression happened.
+ */
+function isDarkSurface(theme: string): boolean {
+  return theme === 'violet' || theme === 'blue';
+}
 
 const ROLE_STYLE: Record<string, string> = {
   Intern: 'bg-[#55E6A5] text-black',
   Junior: 'bg-[#55E6A5] text-black',
   Specialist: 'bg-[#FF9F43] text-black',
   Senior: 'bg-[#FF9F43] text-black',
-  Manager: 'bg-[#FF5252] text-white',
-  'Lead Auditor': 'bg-[#FF5252] text-white',
+  // #FF5252 only reaches 3.2:1 with white; this darker red clears 4.5:1 while staying red.
+  Manager: 'bg-[#c81e1e] text-white',
+  'Lead Auditor': 'bg-[#c81e1e] text-white',
 };
 
 export function themeClass(theme: string): string {
@@ -36,6 +48,10 @@ interface Props {
   reportsCompletion?: boolean;
   /** ISO timestamp of the bundle build, shown as its date. */
   builtAt?: string;
+  /** Opens the detail dialog instead of launching the training. */
+  onDetails?: (training: Training) => void;
+  /** True when the training itself has answers stored on this device. */
+  hasSavedWork?: boolean;
 }
 
 export function TrainingCard({
@@ -47,7 +63,11 @@ export function TrainingCard({
   compact,
   reportsCompletion,
   builtAt,
+  onDetails,
+  hasSavedWork,
 }: Props) {
+  const { t } = useLocale();
+  const darkSurface = isDarkSurface(training.theme);
   const unavailable = !training.available;
   const builtDate = (() => {
     if (!builtAt) return null;
@@ -79,17 +99,25 @@ export function TrainingCard({
             )}
             {isCompleted && (
               <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-black text-white">
-                <CheckCircle2 className="w-3 h-3" /> Done
+                <CheckCircle2 className="w-3 h-3" /> {t('Done')}
               </span>
             )}
             {!isCompleted && isVisited && (
               <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black">
-                <Gauge className="w-3 h-3" /> Started
+                <Gauge className="w-3 h-3" /> {t('Started')}
+              </span>
+            )}
+            {!isCompleted && hasSavedWork && (
+              <span
+                title="This training has answers saved on this device."
+                className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-[#2dd4bf] text-black"
+              >
+                {t('Saved work')}
               </span>
             )}
             {unavailable && (
               <span className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black">
-                Build failed
+                {t('Build failed')}
               </span>
             )}
             {reportsCompletion && !unavailable && (
@@ -97,22 +125,22 @@ export function TrainingCard({
                 title="This simulation records its own finish, so GRCALL marks it complete when that state appears."
                 className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black"
               >
-                <BadgeCheck className="w-3 h-3" /> Finish reported
+                <BadgeCheck className="w-3 h-3" /> {t('Finish reported')}
               </span>
             )}
             {builtDate && (
               <span
-                title="Date the training bundle was last built; the regulation text reflects that date."
+                title={t('Build date of the bundle. Not a content review date.')}
                 className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black opacity-80"
               >
-                Built {builtDate}
+                {t('Built')} {builtDate}
               </span>
             )}
           </div>
 
           <button
             type="button"
-            aria-label={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
+            aria-label={isFavorite ? t('Remove from favourites') : t('Add to favourites')}
             onClick={(e) => {
               e.stopPropagation();
               library.toggleFavorite(training.slug);
@@ -130,7 +158,7 @@ export function TrainingCard({
         {!compact && (
           <p
             className={`text-sm font-medium leading-relaxed mb-4 flex-1 ${
-              training.theme === 'violet' ? 'text-white/90' : 'text-black/80'
+              darkSurface ? 'text-white' : 'text-black/80'
             }`}
           >
             {training.description}
@@ -158,7 +186,7 @@ export function TrainingCard({
               <span
                 key={term}
                 className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-black/40 ${
-                  training.theme === 'violet' ? 'bg-white/20 text-white' : 'bg-black/10 text-black/80'
+                  darkSurface ? 'bg-black/30 text-white' : 'bg-white/60 text-black'
                 }`}
               >
                 {term}
@@ -173,7 +201,7 @@ export function TrainingCard({
               <span
                 key={tag}
                 className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                  training.theme === 'violet' ? 'bg-white/20 text-white' : 'bg-white/70 text-black'
+                  darkSurface ? 'bg-black/30 text-white' : 'bg-white/70 text-black'
                 }`}
               >
                 {tag}
@@ -190,14 +218,25 @@ export function TrainingCard({
             className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-black bg-white text-black font-black text-xs uppercase tracking-widest shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:translate-x-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all"
           >
             <Play className="w-4 h-4" />
-            {unavailable ? 'Unavailable' : 'Start training'}
+            {unavailable ? t('Unavailable') : t('Start training')}
           </button>
+          {onDetails && (
+            <button
+              type="button"
+              onClick={() => onDetails(training)}
+              aria-label={t('Details and notes for {title}', { title: training.title })}
+              title={t('Details, notes and offline copy')}
+              className="grid place-items-center w-12 rounded-xl border-2 border-black bg-white text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+            >
+              <Info className="w-4 h-4" />
+            </button>
+          )}
           {!unavailable && (
             <a
               href={training.href}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open full screen in a new tab"
+              title={t('Open full screen in a new tab')}
               className="grid place-items-center w-12 rounded-xl border-2 border-black bg-white text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
             >
               <ExternalLink className="w-4 h-4" />

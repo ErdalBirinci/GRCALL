@@ -112,8 +112,57 @@ html {
   outline-offset: 2px;
 }
 
+/*
+ * The skip link is the first thing Tab reaches. It is visually hidden until focused, then sits
+ * above the sticky header so it is readable against the page rather than under it.
+ */
+.grcall-skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: 0.6rem 1rem;
+  border: 3px solid #000;
+  border-radius: 0.6rem;
+  background: #ffdc58;
+  font-weight: 900;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.grcall-skip-link:focus {
+  transform: translateY(0);
+}
+
 @media print {
   .grcall-no-print {
     display: none !important;
+  }
+
+  /*
+   * Printing a completion record: the dialog's chrome disappears and the record itself is
+   * lifted out of the overlay, so the paper carries only what the reader asked to print.
+   */
+  body:has(.grcall-print-area) * {
+    visibility: hidden;
+  }
+
+  body:has(.grcall-print-area) .grcall-print-area,
+  body:has(.grcall-print-area) .grcall-print-area * {
+    visibility: visible;
+  }
+
+  body:has(.grcall-print-area) .grcall-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  body:has(.grcall-print-area) {
+    background: #ffffff;
   }
 }

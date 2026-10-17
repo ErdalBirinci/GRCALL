@@ -18,7 +18,9 @@
  * name does not start with it.
  */
 
-const VERSION = 'grcall-v1';
+// Bumped to v2 to drop caches written by the first worker, which could hold an HTML SPA
+// fallback under a `/assets/*.js` key.
+const VERSION = 'grcall-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -50,8 +52,21 @@ function cacheable(response) {
   return !/no-store/i.test(control);
 }
 
-async function put(cacheName, request, response) {
-  if (!cacheable(response)) return response;
+/**
+ * A response that may be stored under an asset key.
+ *
+ * A missing hashed chunk used to be answered by the server's SPA fallback with `200 text/html`,
+ * and caching that under `/assets/x.js` made the broken chunk permanent. HTML is never a valid
+ * answer for a script, stylesheet, font or image request, so it is never stored here.
+ */
+function cacheableAsset(response) {
+  if (!cacheable(response)) return false;
+  const type = (response.headers.get('Content-Type') || '').toLowerCase();
+  return !type.includes('text/html');
+}
+
+async function put(cacheName, request, response, allowed = cacheable) {
+  if (!allowed(response)) return response;
   try {
     const cache = await caches.open(cacheName);
     await cache.put(request, response.clone());
@@ -87,10 +102,14 @@ async function networkFirstNavigation(request) {
     }
     return response;
   } catch {
-    const shell = await caches.open(SHELL_CACHE);
     const runtime = await caches.open(RUNTIME_CACHE);
+    const hit = await runtime.match(request);
+    if (hit) return hit;
+    // A training document must never be replaced by the shell document: doing so would mount
+    // the whole hub inside the frame. Only shell routes fall back to the cached shell.
+    if (!isShellRoute(pathname)) return offlineResponse();
+    const shell = await caches.open(SHELL_CACHE);
     return (
-      (await runtime.match(request)) ||
       (await shell.match(request)) ||
       (await shell.match('/index.html')) ||
       (await shell.match('/')) ||
@@ -104,7 +123,7 @@ async function cacheFirst(request) {
   const hit = await cache.match(request);
   if (hit) return hit;
   try {
-    return await put(RUNTIME_CACHE, request, await fetch(request));
+    return await put(RUNTIME_CACHE, request, await fetch(request), cacheableAsset);
   } catch {
     return new Response('', { status: 504, statusText: 'Offline' });
   }

@@ -44,24 +44,59 @@ export function recordError(message: unknown, source = 'app'): void {
   }
 }
 
+function isRecord(entry: unknown): entry is DiagnosticRecord {
+  return (
+    typeof entry === 'object' &&
+    entry !== null &&
+    typeof (entry as DiagnosticRecord).at === 'string' &&
+    typeof (entry as DiagnosticRecord).message === 'string' &&
+    typeof (entry as DiagnosticRecord).source === 'string'
+  );
+}
+
 export function readErrors(): DiagnosticRecord[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter(
-        (entry): entry is DiagnosticRecord =>
-          typeof entry === 'object' &&
-          entry !== null &&
-          typeof (entry as DiagnosticRecord).at === 'string' &&
-          typeof (entry as DiagnosticRecord).message === 'string' &&
-          typeof (entry as DiagnosticRecord).source === 'string'
-      )
-      .slice(-MAX_RECORDS);
+    return parsed.filter(isRecord).slice(-MAX_RECORDS);
   } catch {
     return [];
+  }
+}
+
+/**
+ * Add log entries from a backup to this device's log.
+ *
+ * The export has always carried the log, but the import used to drop it, so the panel's claim
+ * that a file holds "the local error log" was only half true. Entries are validated and
+ * deduplicated by their full identity, the same 50-record cap applies, and a storage failure
+ * simply leaves the log untouched. Returns how many entries were new.
+ */
+export function mergeErrors(records: unknown[]): number {
+  try {
+    const merged = readErrors();
+    const seen = new Set(merged.map((entry) => `${entry.at}\u0000${entry.source}\u0000${entry.message}`));
+    let added = 0;
+    for (const entry of records) {
+      if (!isRecord(entry)) continue;
+      const key = `${entry.at}\u0000${entry.source}\u0000${entry.message}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push({
+        at: clip(entry.at, 40),
+        message: clip(entry.message, MAX_MESSAGE),
+        source: clip(entry.source, MAX_SOURCE),
+      });
+      added += 1;
+    }
+    if (added > 0) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged.slice(-MAX_RECORDS)));
+    }
+    return added;
+  } catch {
+    return 0;
   }
 }
 

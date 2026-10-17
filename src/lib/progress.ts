@@ -1,4 +1,5 @@
 import { CATALOG_SUMMARY, TRAININGS, TRAININGS_BY_SLUG, type Training } from '../data/catalog';
+import { startOfWeek } from './goal';
 import { useLibrary, type LibraryState } from './library';
 
 /**
@@ -53,6 +54,10 @@ export interface Progress extends LibraryState {
   nextUp: Training | null;
   /** Tier index into TIERS, and how many more completions the next tier needs. */
   tier: { index: number; name: string; nextName: string | null; remaining: number | null };
+  /** Completions per category, for the hub dashboard. */
+  byCategory: { category: string; total: number; completed: number }[];
+  /** Completions recorded since Monday 00:00 local time. */
+  completedThisWeek: number;
   /** True once there is anything at all worth reporting. */
   hasProgress: boolean;
 }
@@ -87,8 +92,22 @@ export function summarize(state: LibraryState): Progress {
   for (let i = 0; i < TIERS.length; i += 1) if (completedCount >= TIERS[i].at) index = i;
   const next = TIERS[index + 1] ?? null;
 
+  // A training marked complete from the hub was never launched, so "visited" alone would
+  // recommend it again. Next up means opened neither way.
   const visitedAvailable = new Set(visitedReal);
-  const nextUp = AVAILABLE.find((t) => !visitedAvailable.has(t.slug)) ?? null;
+  const nextUp =
+    AVAILABLE.find((t) => !visitedAvailable.has(t.slug) && !completedSlugs.has(t.slug)) ?? null;
+
+  const byCategory = CATALOG_SUMMARY.categories.map((category) => {
+    const inCategory = AVAILABLE.filter((t) => t.category === category);
+    const done = inCategory.filter((t) => completedSlugs.has(t.slug)).length;
+    return { category, total: inCategory.length, completed: done };
+  });
+
+  const weekStart = startOfWeek();
+  const completedThisWeek = state.completed.filter(
+    (slug) => (state.completedAt?.[slug] ?? 0) >= weekStart
+  ).length;
 
   return {
     ...state,
@@ -98,6 +117,8 @@ export function summarize(state: LibraryState): Progress {
     completedCount,
     favouriteCount: favouriteTrainings.length,
     categoriesTouched,
+    byCategory,
+    completedThisWeek,
     categoryCount: CATALOG_SUMMARY.categoryCount,
     completedTrainings,
     inProgressTrainings,

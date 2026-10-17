@@ -23,7 +23,16 @@ export function parsePath(pathname: string): Route {
   if (clean === '/trainings') return { name: 'catalog' };
 
   const training = /^\/trainings\/([^/]+)$/.exec(clean);
-  if (training) return { name: 'training', slug: decodeURIComponent(training[1]) };
+  if (training) {
+    // A pasted URL such as `/trainings/100%` is not a training, not a crash. Decoding is a
+    // user-controlled operation, so a malformed escape becomes the not-found route instead
+    // of an uncaught `URIError` during render (which would blank the whole shell).
+    try {
+      return { name: 'training', slug: decodeURIComponent(training[1]) };
+    } catch {
+      return { name: 'notFound', path: clean };
+    }
+  }
 
   return { name: 'notFound', path: clean };
 }

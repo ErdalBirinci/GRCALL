@@ -71,6 +71,31 @@ export function collectSessions(): SessionSnapshot {
   return { keys, chars, skipped };
 }
 
+/**
+ * Remove every saved training session from this origin.
+ *
+ * "Reset my progress" used to clear only the catalog record, so reopening a training resumed
+ * the old run and the reader could not tell why. Only keys that look like training state are
+ * touched; the shell's own `grcall:` record has its own reset and is never removed here.
+ */
+export function clearSessions(): number {
+  let removed = 0;
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (key && !key.startsWith(SHELL_PREFIX) && SESSION_KEY_PATTERN.test(key)) keys.push(key);
+    }
+    for (const key of keys) {
+      window.localStorage.removeItem(key);
+      removed += 1;
+    }
+  } catch {
+    /* Storage unavailable: there is nothing to clear. */
+  }
+  return removed;
+}
+
 export interface RestoreResult {
   written: number;
   kept: number;
@@ -91,6 +116,12 @@ export function restoreSessions(sessions: Record<string, string> | undefined): R
   let total = 0;
   for (const [key, value] of Object.entries(sessions)) {
     if (!SESSION_KEY_PATTERN.test(key) || key.startsWith(SHELL_PREFIX) || typeof value !== 'string') {
+      result.refused += 1;
+      continue;
+    }
+    // The export caps the number of keys; a hand-made file must meet the same limit, or a
+    // 2 MB map of tiny values could become hundreds of thousands of writes and fill the quota.
+    if (result.written + result.kept >= MAX_SESSION_KEYS) {
       result.refused += 1;
       continue;
     }

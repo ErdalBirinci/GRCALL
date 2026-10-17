@@ -70,19 +70,35 @@ const notes = [];
  */
 const THIRD_PARTY_ALLOWED = [/cdnjs\.cloudflare\.com\/ajax\/libs\/pdfobject/];
 
-/** XML namespaces and loopback are not network requests. */
-const NOT_A_REQUEST = /w3\.org|schema\.org|127\.0\.0\.1|localhost/;
+/** Hosts that are namespaces or loopback, never a third-party request. */
+const ALLOWED_HOSTS = new Set(['127.0.0.1', 'localhost', 'w3.org', 'www.w3.org', 'schema.org']);
 
 /** Keep failure lines readable: some vendored addresses are a 250-character prompt. */
 const shorten = (text, max = 90) => (text.length > max ? `${text.slice(0, max)}…` : text);
 
-const EXTERNAL_URL = /https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g;
+/**
+ * Any absolute or protocol-relative URL with a real host.
+ *
+ * Matching used to require a lowercase TLD and a scheme, so `https://Evil.COM/x.js` and
+ * `//cdn.example.com/x.js` were invisible. The host is now parsed and compared exactly, which
+ * also stops `https://localhost.evil.tld` from being excused by a substring match.
+ */
+const EXTERNAL_URL = /(?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?::\d+)?[^\s"'`<>()]*/gi;
+
+function permitted(candidate) {
+  try {
+    const url = new URL(candidate.startsWith('//') ? `https:${candidate}` : candidate);
+    if (ALLOWED_HOSTS.has(url.hostname.toLowerCase())) return true;
+    return THIRD_PARTY_ALLOWED.some((allowed) => allowed.test(candidate));
+  } catch {
+    return true;
+  }
+}
 
 function externalHosts(text) {
   const found = new Set();
   for (const match of text.matchAll(EXTERNAL_URL)) {
-    if (NOT_A_REQUEST.test(match[0])) continue;
-    if (THIRD_PARTY_ALLOWED.some((allowed) => allowed.test(match[0]))) continue;
+    if (permitted(match[0])) continue;
     found.add(match[0]);
   }
   return [...found];
@@ -94,22 +110,26 @@ function externalHosts(text) {
  * The cases that matter are an injected `<script src="https://cdn...">` inside a string, a
  * `fetch('https://...')`, a dynamic `import('https://...')`, or an assignment to `.src`.
  */
+const SINK_URL = /["'`](?:https?:)?\/\/[a-z0-9][a-z0-9.-]*\.[a-z]{2,}/gi;
 const NETWORK_SINK = [
-  /<script[^>]+src\s*=\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/gi,
-  /<link[^>]+href\s*=\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/gi,
-  /\bfetch\s*\(\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g,
-  /\bimport\s*\(\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g,
-  /\.src\s*=\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g,
-  /\.href\s*=\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g,
-  /new\s+URL\s*\(\s*["'`]https?:\/\/[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-z]{2,}/g,
+  new RegExp(`<script[^>]+src\\s*=\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`<link[^>]+href\\s*=\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bfetch\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bimport\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bimportScripts\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bnew\\s+Worker\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\.open\\s*\\([^)]*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bsendBeacon\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\.src\\s*=\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\.href\\s*=\\s*${SINK_URL.source}`, 'gi'),
+  new RegExp(`\\bnew\\s+URL\\s*\\(\\s*${SINK_URL.source}`, 'gi'),
 ];
 
 function runtimeNetworkRefs(js) {
   const found = new Set();
   for (const pattern of NETWORK_SINK) {
     for (const match of js.matchAll(pattern)) {
-      if (NOT_A_REQUEST.test(match[0])) continue;
-      if (THIRD_PARTY_ALLOWED.some((allowed) => allowed.test(match[0]))) continue;
+      if (permitted(match[0])) continue;
       found.add(match[0].slice(0, 90));
     }
   }
@@ -136,13 +156,23 @@ async function head(url) {
   }
 }
 
-/** Asset URLs referenced by a training's index.html, restricted to its own bundle path. */
+/**
+ * Asset URLs referenced by a training's index.html.
+ *
+ * The bundle's own files, and the shared files every training needs: the font sheet, the
+ * avatars, the icons and the manifest. Restricted to the bundle, a deleted `/fonts/*.woff2`
+ * passed verification even though every simulation would render with fallback type.
+ */
 function assetRefs(html, slug) {
   const prefix = `/t/${slug}/`;
   const refs = new Set();
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url = m[1];
-    if (!url.startsWith(prefix)) continue;
+    if (!url.startsWith('/') || url.startsWith('//')) continue;
+    const inBundle = url.startsWith(prefix);
+    const shared =
+      /^\/(fonts|avatars|icons)\//.test(url) || url === '/manifest.webmanifest' || url === '/favicon.svg';
+    if (!inBundle && !shared) continue;
     if (url.endsWith('/index.html')) continue;
     refs.add(url);
   }
@@ -245,8 +275,11 @@ async function checkShellRoute(route) {
  * only fails on a size that cannot be accidental, so a real but modest regression is visible
  * in the output instead of being a red build nobody can act on.
  */
-const FILE_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-file='))?.split('=')[1] ?? 2 * 1024 * 1024);
-const JS_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-js='))?.split('=')[1] ?? 1_600_000);
+// A doubling of the shell is the regression these budgets exist for; 2 MB and 1.6 MB could
+// not see one. The current entry is ~555 KB, so 700/900 KB leaves room for real work and
+// still fails a dependency pulled into the landing page.
+const FILE_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-file='))?.split('=')[1] ?? 700_000);
+const JS_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-js='))?.split('=')[1] ?? 900_000);
 const CSS_BUDGET = Number(args.find((a) => a.startsWith('--max-shell-css='))?.split('=')[1] ?? 400_000);
 const WARN_BUDGET = 512 * 1024;
 
@@ -362,6 +395,42 @@ async function main() {
     });
   }
   console.log(`Missing-bundle 404: ${missing.status === 404 ? 'ok' : `got ${missing.status}`}`);
+
+  // A missing hashed chunk must never come back as the SPA document. Returning 200 HTML made a
+  // broken script look successful, and the service worker then cached it under the chunk URL.
+  const missingAsset = await head(`${BASE}/assets/__grcall-missing-asset__.js`);
+  const assetLookedLikeHtml = /text\/html/.test(missingAsset.type);
+  if (missingAsset.status !== 404 || assetLookedLikeHtml) {
+    failures.push({
+      target: '/assets/__grcall-missing-asset__.js',
+      problems: [
+        `HTTP ${missingAsset.status} (${missingAsset.type || 'no type'}), expected 404 — a missing chunk must not be answered with the shell document`,
+      ],
+    });
+  }
+  console.log(
+    `Missing-asset 404: ${missingAsset.status === 404 && !assetLookedLikeHtml ? 'ok' : 'got HTML'}`
+  );
+
+  // The shared files a shell or training needs; a deleted icon or font sheet used to pass.
+  const sharedFiles = [
+    '/manifest.webmanifest',
+    '/sw.js',
+    '/favicon.svg',
+    '/404.html',
+    '/icons/icon-192.png',
+    '/fonts/fonts.css',
+  ];
+  const sharedProblems = [];
+  for (const ref of sharedFiles) {
+    const res = await head(`${BASE}${ref}`);
+    if (res.status !== 200) sharedProblems.push(`${ref} -> HTTP ${res.status}`);
+    else if (/text\/html/.test(res.type) && !ref.endsWith('.html')) {
+      sharedProblems.push(`${ref} -> unexpected ${res.type}`);
+    }
+  }
+  if (sharedProblems.length) failures.push({ target: 'shared assets', problems: sharedProblems });
+  console.log(`Shared assets: ${sharedFiles.length - sharedProblems.length}/${sharedFiles.length} ok`);
 
   const unavailable = catalog.filter((t) => !t.available);
   if (unavailable.length) notes.push(`${unavailable.length} training(s) flagged unavailable in the catalog`);

@@ -44,6 +44,7 @@ const libraryState = (over = {}) => ({
   visited: ['Alpha'],
   completed: ['Alpha'],
   completedBy: { Alpha: 'self' },
+  completedAt: { Alpha: 2000 },
   favorites: ['Beta'],
   lastOpened: { Alpha: 1000 },
   ...over,
@@ -62,6 +63,7 @@ describe('progress backup: the file it writes', () => {
       opened: 1,
       completed: 1,
       favourites: 1,
+      notes: 0,
       sessions: 0,
       sessionsSkipped: 0,
     });
@@ -98,6 +100,51 @@ describe('progress backup: the file it writes', () => {
     assert.equal(parsed.ok, true);
     assert.deepEqual(parsed.sessions, { doraGameState: '{"phase":2}' });
     assert.equal(parsed.counts.sessions, 1);
+    // The export has always carried the log; the import used to throw it away.
+    assert.equal(parsed.diagnostics.length, 1);
+    assert.equal(parsed.diagnostics[0].message, 'boom');
+  });
+
+  it('carries notes and the weekly goal, and drops a note for an unknown slug', () => {
+    const text = backup.serializeBackup(libraryState(), {
+      notes: {
+        Alpha: { text: 'revisit clause 8', updatedAt: 3000 },
+        Unknown: { text: 'not in this build', updatedAt: 4000 },
+      },
+      goal: { weekly: 7 },
+    });
+    const parsed = backup.parseBackup(text, known);
+    assert.equal(parsed.ok, true);
+    assert.deepEqual(Object.keys(parsed.notes), ['Alpha']);
+    assert.equal(parsed.notes.Alpha.text, 'revisit clause 8');
+    assert.equal(parsed.counts.notes, 1);
+    assert.equal(parsed.goalWeekly, 7);
+  });
+
+  it('validates the imported error log instead of trusting it', () => {
+    const parsed = backup.parseBackup(
+      envelope(libraryState(), {
+        diagnostics: [
+          { at: '2026-01-01T00:00:00.000Z', message: 'ok', source: 'window' },
+          { at: '2026-01-01T00:00:00.000Z', message: 42, source: 'window' },
+          'not a record',
+          { at: '2026-01-01T00:00:00.000Z', message: 'x'.repeat(400), source: 'window' },
+        ],
+      }),
+      known
+    );
+    assert.equal(parsed.ok, true);
+    assert.equal(parsed.diagnostics.length, 2);
+    assert.equal(parsed.diagnostics[1].message.length, 300);
+  });
+
+  it('caps the number of session keys a file can carry', () => {
+    const sessions = {};
+    for (let i = 0; i <= 400; i += 1) sessions[`session_${i}`] = 'x';
+    const parsed = backup.parseBackup(envelope(libraryState(), { sessions }), known);
+    assert.equal(parsed.ok, true);
+    assert.equal(parsed.counts.sessions, 400);
+    assert.ok(parsed.counts.sessionsSkipped >= 1, 'the entry past the cap was not counted');
   });
 
   it('keeps provenance for a completion a simulation reported', () => {
@@ -187,6 +234,7 @@ describe('progress backup: what it accepts', () => {
       opened: 0,
       completed: 0,
       favourites: 0,
+      notes: 0,
       sessions: 0,
       sessionsSkipped: 0,
     });
@@ -239,7 +287,10 @@ describe('progress backup: importing is additive', () => {
       favorites: [],
       lastOpened: {},
     });
-    assert.deepEqual(state, current);
+    // `completedAt` is normalised onto every completion; a completion the source did not
+    // date carries 0 rather than an invented timestamp, and nothing else may change.
+    assert.deepEqual({ ...state, completedAt: undefined }, { ...current, completedAt: undefined });
+    assert.equal(state.completedAt.Alpha, 2000);
   });
 
   it('keeps the simulation as the source when either side reported one', () => {

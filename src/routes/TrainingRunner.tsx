@@ -63,8 +63,10 @@ export function TrainingRunner({ slug }: { slug: string }) {
   const declined = useRef(false);
 
   useEffect(() => {
-    if (training?.available) library.markOpened(slug);
-  }, [slug, training?.available]);
+    // Only once the document has answered. A slug whose bundle is missing must not be recorded
+    // as "Started" just because the catalog still lists it.
+    if (preflight === 'ready') library.markOpened(slug);
+  }, [slug, preflight]);
 
   useEffect(() => {
     setLoaded(false);
@@ -92,9 +94,11 @@ export function TrainingRunner({ slug }: { slug: string }) {
         if (!cancelled) setPreflight(response.ok ? 'ready' : 'missing');
       })
       .catch(() => {
-        // A failed fetch (offline, blocked, aborted) is not proof of a missing bundle, but the
-        // frame cannot be trusted either; the panel offers a retry rather than a blank page.
-        if (!cancelled) setPreflight('missing');
+        if (cancelled) return;
+        // Offline is not "missing": the service worker may hold this document and the frame
+        // can serve it. A failure while the browser reports a connection is a broken deploy,
+        // and the panel explains that instead.
+        setPreflight(navigator.onLine ? 'missing' : 'ready');
       });
 
     return () => {
@@ -263,7 +267,7 @@ export function TrainingRunner({ slug }: { slug: string }) {
     return (
       <div className="min-h-screen bg-[#Fdfbf7]">
         <ShellHeader showBack />
-        <main className="max-w-3xl mx-auto px-6 py-24 text-center">
+        <main tabIndex={-1} className="max-w-3xl mx-auto px-6 py-24 text-center">
           <h1 className="font-heading text-4xl font-black uppercase mb-4">Training not found</h1>
           <p className="font-bold text-black/70 mb-8">
             There is no training called <code className="bg-black/10 px-2 py-0.5 rounded">{slug}</code> in the
@@ -290,13 +294,13 @@ export function TrainingRunner({ slug }: { slug: string }) {
   const showReported = reported !== null && completedBy === 'simulation';
 
   return (
-    <div className="h-screen flex flex-col bg-[#Fdfbf7]">
+    <main tabIndex={-1} className="h-screen flex flex-col bg-[#Fdfbf7]">
       <ShellHeader
         showBack
         center={
           <div className="min-w-0 text-center hidden sm:block">
-            <p className="font-black uppercase tracking-wider text-sm truncate">{training.title}</p>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-black/50 truncate">
+            <h1 className="font-black uppercase tracking-wider text-sm truncate">{training.title}</h1>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-black/70 truncate">
               {training.category}
             </p>
           </div>
@@ -312,7 +316,7 @@ export function TrainingRunner({ slug }: { slug: string }) {
         accessible name and hides only its label.
       */}
       <div className="grcall-no-print flex flex-wrap items-center gap-x-3 gap-y-2 px-3 sm:px-4 py-2 border-b-2 border-black bg-white">
-        <span className="hidden xl:inline text-[11px] font-black uppercase tracking-widest text-black/50">
+        <span className="hidden xl:inline text-[11px] font-black uppercase tracking-widest text-black/70">
           {training.landingTerms.length ? `Landing terms: ${training.landingTerms.join(' · ')}` : 'Training'}
         </span>
 
@@ -336,7 +340,7 @@ export function TrainingRunner({ slug }: { slug: string }) {
           <button
             type="button"
             onClick={() => library.toggleFavorite(training.slug)}
-            aria-label={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
+            aria-pressed={Boolean(isFavorite)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-black text-[11px] font-black uppercase tracking-wider transition-colors ${
               isFavorite ? 'bg-[#ffdc58]' : 'bg-white hover:bg-[#ffdc58]'
             }`}
@@ -347,7 +351,11 @@ export function TrainingRunner({ slug }: { slug: string }) {
 
           <button
             type="button"
-            onClick={() => library.toggleCompleted(training.slug)}
+            onClick={() =>
+              isCompleted && completedBy === 'simulation'
+                ? undoReported()
+                : library.toggleCompleted(training.slug)
+            }
             title={
               isCompleted && completedBy === 'simulation'
                 ? 'Marked complete because the simulation reported a finished run. Click to undo.'
@@ -516,7 +524,10 @@ export function TrainingRunner({ slug }: { slug: string }) {
         )}
       </div>
 
-      <nav className="grcall-no-print flex items-stretch border-t-4 border-black bg-[#Fdfbf7]">
+      <nav
+        aria-label="Training navigation"
+        className="grcall-no-print flex items-stretch border-t-4 border-black bg-[#Fdfbf7]"
+      >
         <button
           type="button"
           disabled={!previous}
@@ -525,7 +536,7 @@ export function TrainingRunner({ slug }: { slug: string }) {
         >
           <ChevronLeft className="w-5 h-5 shrink-0" />
           <span className="min-w-0 overflow-hidden">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-black/50">Previous</span>
+            <span className="block text-[10px] font-black uppercase tracking-widest text-black/70">Previous</span>
             <span className="block font-bold text-sm truncate">{previous?.title ?? '—'}</span>
           </span>
         </button>
@@ -539,12 +550,12 @@ export function TrainingRunner({ slug }: { slug: string }) {
           className="flex-1 min-w-0 flex items-center justify-end gap-3 px-3 sm:px-4 py-3 text-right disabled:opacity-40 hover:bg-white transition-colors"
         >
           <span className="min-w-0 overflow-hidden">
-            <span className="block text-[10px] font-black uppercase tracking-widest text-black/50">Next</span>
+            <span className="block text-[10px] font-black uppercase tracking-widest text-black/70">Next</span>
             <span className="block font-bold text-sm truncate">{next?.title ?? '—'}</span>
           </span>
           <ChevronRight className="w-5 h-5 shrink-0" />
         </button>
       </nav>
-    </div>
+    </main>
   );
 }

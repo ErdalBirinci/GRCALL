@@ -176,7 +176,7 @@ export const narrativeNodes: Record<string, NarrativeNode> = {
   },
   boutique_auditor: {
     id: 'boutique_auditor',
-    narrative_text: 'You partner with a boutique CPA firm that specializes in SaaS startups. Their kickoff is via Zoom, and they immediately understand your tech stack (AWS, GitHub, Vercel).\n\nThey provide a streamlined, practical framework for the gap assessment.',
+    narrative_text: 'You partner with a boutique CPA firm that specializes in SaaS startups. Their kickoff is via Zoom, and they immediately understand your tech stack (AWS, GitHub and a serverless host).\n\nThey provide a streamlined, practical framework for the gap assessment.',
     evidence_content: {
       sender: 'Boutique Auditor',
       subject: 'Kickoff Next Steps',

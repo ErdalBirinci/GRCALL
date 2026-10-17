@@ -27,6 +27,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -154,13 +155,54 @@ function sendFile(req, res, target, pathname) {
   const stat = statOrNull(target);
   if (!stat || !stat.isFile()) return false;
 
+  const type = MIME[path.extname(target).toLowerCase()] ?? 'application/octet-stream';
+  const etag = `W/"${stat.size}-${Math.floor(stat.mtimeMs)}"`;
+  const cache = cacheControl(pathname);
+
+  // Revalidation. The ETag was written but never honoured, so every visit re-downloaded the
+  // whole entry chunk even when nothing had changed.
+  const offered = (req.headers['if-none-match'] ?? '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  if (offered.includes(etag)) {
+    res.writeHead(304, { ...SECURITY_HEADERS, 'Cache-Control': cache, ETag: etag });
+    res.end();
+    return true;
+  }
+
+  const compressible = /^(text\/|application\/(javascript|json|xml|wasm)|image\/svg)/.test(type);
+  const acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] ?? '');
+
+  if (compressible && acceptsGzip && stat.size > 1024) {
+    let body;
+    try {
+      body = zlib.gzipSync(fs.readFileSync(target));
+    } catch {
+      body = null;
+    }
+    if (body) {
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        'Content-Type': type,
+        'Content-Length': body.length,
+        'Content-Encoding': 'gzip',
+        Vary: 'Accept-Encoding',
+        'Cache-Control': cache,
+        ETag: etag,
+      });
+      if (req.method === 'HEAD') res.end();
+      else res.end(body);
+      return true;
+    }
+  }
+
   res.writeHead(200, {
     ...SECURITY_HEADERS,
-    'Content-Type': MIME[path.extname(target).toLowerCase()] ?? 'application/octet-stream',
+    'Content-Type': type,
     'Content-Length': stat.size,
-    'Cache-Control': cacheControl(pathname),
-    // Same-name files across deploys differ; let clients revalidate cheaply.
-    ETag: `W/"${stat.size}-${Math.floor(stat.mtimeMs)}"`,
+    'Cache-Control': cache,
+    ETag: etag,
   });
 
   if (req.method === 'HEAD') {
@@ -221,6 +263,21 @@ const server = http.createServer((req, res) => {
 
   // A directory request serves its index.
   if (statOrNull(full)?.isDirectory() && sendFile(req, res, path.join(full, 'index.html'), pathname)) return;
+
+  // A file-shaped request that does not exist is a 404, never the shell. Returning the SPA
+  // document for `/assets/missing.js` made a broken chunk look like a successful script (and
+  // the service worker stored that HTML under the chunk's URL), so it stayed broken.
+  const lastSegment = pathname.split('/').pop() ?? '';
+  const assetNamespace = /^\/(assets|fonts|avatars|icons|remote)\//.test(pathname);
+  if (assetNamespace || /\.[a-z0-9]{1,8}$/i.test(lastSegment)) {
+    res.writeHead(404, {
+      ...SECURITY_HEADERS,
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+    });
+    res.end('Not found');
+    return;
+  }
 
   // Shell fallback: the client router renders its own not-found view for unknown paths.
   if (!sendFile(req, res, INDEX, '/index.html')) {

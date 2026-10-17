@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
   <!--
     Locally generated replacement for the landing page's decorative noise texture.
-    The upstream landing page loaded this from grainy-gradients.vercel.app, which now
+    The upstream landing page loaded this from a third-party gradient service that now
     answers 402 and left a broken request on every page load. Hosting it here keeps
     GRCALL fully self-contained.
   -->

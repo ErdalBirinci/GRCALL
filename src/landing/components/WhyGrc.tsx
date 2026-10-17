@@ -45,7 +45,7 @@ export function WhyGrc() {
                 <Target className="w-8 h-8 text-black" />
               </div>
               <div>
-                <h4 className="font-bold text-black mb-1 text-xl uppercase">Complex Regulations, Simple Solutions</h4>
+                <h3 className="font-bold text-black mb-1 text-xl uppercase">Complex Regulations, Simple Solutions</h3>
                 <p className="text-black/70 font-medium leading-snug">
                   Each training takes one regulation or standard and walks you through it decision by
                   decision, in the situations where it actually applies.
@@ -58,7 +58,7 @@ export function WhyGrc() {
                 <Zap className="w-8 h-8 text-black" />
               </div>
               <div>
-                <h4 className="font-bold text-black mb-1 text-xl uppercase">Silo-Breaking Approach</h4>
+                <h3 className="font-bold text-black mb-1 text-xl uppercase">Silo-Breaking Approach</h3>
                 <p className="text-black/70 font-medium leading-snug">
                   The library spans {CATALOG_SUMMARY.categoryCount} categories and {frameworks} named
                   frameworks, so a privacy scenario, an audit and a risk exercise can be run side by side.

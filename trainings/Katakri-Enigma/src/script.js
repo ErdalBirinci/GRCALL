@@ -696,7 +696,7 @@ function initGame() {
                 loadGame();
             } else {
                 printToTerminal("Starting new audit...", "log-system");
-                localStorage.removeItem('katakri_save');
+                localStorage.removeItem('katakri_enigma_save');
                 printToTerminal("Welcome, Auditor. You have 3 strikes and 45 minutes to clear all 3 Katakri subdivisions.", "log-system");
                 printToTerminal("Type 'help' for available commands or 'start' to begin the audit.", "log-system");
             }
@@ -735,7 +735,7 @@ function initGame() {
       }
     });
 
-    if (localStorage.getItem('katakri_save')) {
+    if (localStorage.getItem('katakri_enigma_save')) {
        printToTerminal("PREVIOUS SESSION DETECTED. Resume? (Y/N)", "log-system");
        GameState.isAwaitingLoadPrompt = true;
     } else {
@@ -810,11 +810,11 @@ window.saveGame = function() {
     VirtualFS,
     TerminalState
   };
-  localStorage.setItem('katakri_save', JSON.stringify(saveObj));
+  localStorage.setItem('katakri_enigma_save', JSON.stringify(saveObj));
 };
 
 window.loadGame = function() {
-  const saved = localStorage.getItem('katakri_save');
+  const saved = localStorage.getItem('katakri_enigma_save');
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -1364,7 +1364,7 @@ function handleCommand(input) {
       break;
 
     case 'reset_session':
-      localStorage.removeItem('katakri_save');
+      localStorage.removeItem('katakri_enigma_save');
       location.reload();
       break;
       

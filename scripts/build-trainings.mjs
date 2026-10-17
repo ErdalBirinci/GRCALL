@@ -179,6 +179,21 @@ async function main() {
     process.exit(1);
   }
 
+  // The document-title plugin reads data/catalog.json, which is generated. On a clean checkout
+  // it did not exist yet, so every title fell back to the directory name until a later catalog
+  // rebuild — and because an up-to-date bundle is skipped, the wrong title then persisted.
+  const catalogFile = path.join(ROOT, 'data', 'catalog.json');
+  if (!fs.existsSync(catalogFile)) {
+    await new Promise((resolve) => {
+      const child = spawn(process.execPath, [path.join(ROOT, 'scripts', 'build-catalog.mjs')], {
+        cwd: ROOT,
+        stdio: 'inherit',
+      });
+      child.on('close', resolve);
+      child.on('error', resolve);
+    });
+  }
+
   let slugs = fs
     .readdirSync(TRAININGS, { withFileTypes: true })
     .filter((e) => e.isDirectory())
@@ -255,8 +270,9 @@ async function main() {
   if (failed.length) {
     console.log(`Failures: ${failed.map((f) => f.slug).join(', ')}`);
     // A partial failure must not abort the whole system build: the shell degrades
-    // gracefully. Exit non-zero only when *everything* failed.
-    if (failed.length === results.length) process.exit(1);
+    // gracefully. Exit non-zero only when everything that was actually attempted failed —
+    // skipped (already built) trainings are not evidence that this run produced anything.
+    if (pending.length > 0 && failed.length === pending.length) process.exit(1);
   }
 }
 
