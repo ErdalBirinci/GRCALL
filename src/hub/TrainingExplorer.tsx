@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Filter, Search, X } from 'lucide-react';
 import { CATEGORIES, CATALOG_SUMMARY, TRAININGS, type Training } from '../data/catalog';
 import { useLibrary } from '../lib/library';
@@ -9,17 +9,99 @@ interface Props {
   /** Landing-page embeds show a shorter list; the hub route shows everything. */
   limit?: number;
   initialCategory?: string | null;
+  /** Keep the filters in the query string, so a hub view can be linked and reloaded. */
+  syncUrl?: boolean;
 }
 
 type Sort = 'curated' | 'title' | 'recent';
 
-export function TrainingExplorer({ onOpen, limit, initialCategory = null }: Props) {
+const SORTS: readonly Sort[] = ['curated', 'title', 'recent'];
+
+interface FilterState {
+  query: string;
+  category: string | null;
+  term: string | null;
+  sort: Sort;
+  favoritesOnly: boolean;
+}
+
+/**
+ * Read the hub's filters from the query string.
+ *
+ * Unknown values are dropped rather than trusted: a hand-edited `?category=Everything`
+ * should show the whole catalog, not an empty result list that looks like a broken page.
+ */
+function readUrlState(fallbackCategory: string | null): FilterState {
+  const params = new URLSearchParams(window.location.search);
+  const rawSort = params.get('sort');
+  const rawCategory = params.get('category');
+  const rawTerm = params.get('term');
+
+  return {
+    query: params.get('q') ?? '',
+    category:
+      rawCategory && (CATEGORIES as readonly string[]).includes(rawCategory)
+        ? rawCategory
+        : fallbackCategory,
+    term:
+      rawTerm && TRAININGS.some((training) => training.landingTerms.includes(rawTerm))
+        ? rawTerm
+        : null,
+    sort: SORTS.includes(rawSort as Sort) ? (rawSort as Sort) : 'curated',
+    favoritesOnly: params.get('favourites') === '1',
+  };
+}
+
+export function TrainingExplorer({ onOpen, limit, initialCategory = null, syncUrl = false }: Props) {
   const lib = useLibrary();
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<string | null>(initialCategory);
-  const [term, setTerm] = useState<string | null>(null);
-  const [sort, setSort] = useState<Sort>('curated');
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  // One lazy read for the five inputs: parsing the query string five times would let them
+  // disagree if the URL changed between renders.
+  const [start] = useState<FilterState>(() =>
+    syncUrl
+      ? readUrlState(initialCategory)
+      : { query: '', category: initialCategory, term: null, sort: 'curated', favoritesOnly: false }
+  );
+  const [query, setQuery] = useState(start.query);
+  const [category, setCategory] = useState<string | null>(start.category);
+  const [term, setTerm] = useState<string | null>(start.term);
+  const [sort, setSort] = useState<Sort>(start.sort);
+  const [favoritesOnly, setFavoritesOnly] = useState(start.favoritesOnly);
+
+  useEffect(() => {
+    if (!syncUrl) return;
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    const put = (key: string, value: string | null) => {
+      if (value) params.set(key, value);
+      else params.delete(key);
+    };
+
+    put('q', query.trim() === '' ? null : query);
+    put('category', category);
+    put('term', term);
+    put('sort', sort === 'curated' ? null : sort);
+    put('favourites', favoritesOnly ? '1' : null);
+
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    // replaceState, not push: typing a search should not put a history entry per keystroke,
+    // while Back still has to leave the hub rather than undo filters one character at a time.
+    if (next !== current) window.history.replaceState({}, '', next);
+  }, [syncUrl, query, category, term, sort, favoritesOnly]);
+
+  useEffect(() => {
+    if (!syncUrl) return;
+    const syncFromUrl = () => {
+      const next = readUrlState(initialCategory);
+      setQuery(next.query);
+      setCategory(next.category);
+      setTerm(next.term);
+      setSort(next.sort);
+      setFavoritesOnly(next.favoritesOnly);
+    };
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [syncUrl, initialCategory]);
 
   const allTerms = useMemo(
     () => [...new Set(TRAININGS.flatMap((t) => t.landingTerms))].sort(),
@@ -64,7 +146,7 @@ export function TrainingExplorer({ onOpen, limit, initialCategory = null }: Prop
             />
           </label>
 
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <label className="relative">
               <span className="sr-only">Sort trainings</span>
               <select
@@ -155,6 +237,8 @@ export function TrainingExplorer({ onOpen, limit, initialCategory = null }: Prop
               isFavorite={lib.favorites.includes(training.slug)}
               isCompleted={lib.completed.includes(training.slug)}
               isVisited={lib.visited.includes(training.slug)}
+              builtAt={training.builtAt ?? undefined}
+              reportsCompletion={training.reportsCompletion}
             />
           ))}
         </div>

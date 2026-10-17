@@ -1,0 +1,247 @@
+[
+  {
+    "slug": "Aura-The-ATT-CK-Navigator",
+    "key": "aura_save",
+    "path": ["currentPhase"],
+    "done": { "equals": 6 },
+    "evidence": "trainings/Aura-The-ATT-CK-Navigator/script.js:595 — this.state.currentPhase += 1 in nextPhase (guarded by currentPhase < 6); phase 6 is the certificate screen rendered by renderPhase6 (line 1819)"
+  },
+  {
+    "slug": "DORA-The-Operational-Resilience-Protocol",
+    "key": "doraGameState",
+    "path": ["status"],
+    "done": { "equals": "victory" },
+    "evidence": "trainings/DORA-The-Operational-Resilience-Protocol/src/App.tsx:265 — return { ...prev, status: 'victory' } on the last scene"
+  },
+  {
+    "slug": "DPDP-Act-2023-India---Training-Simulation",
+    "key": "dpdp_act_2023_simulation_v1",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/DPDP-Act-2023-India---Training-Simulation/src/App.tsx:176 — examCompleted: passed"
+  },
+  {
+    "slug": "Digital-Guardians-EU-AI-Act-Protocol",
+    "key": "euAiActState",
+    "path": ["chapterIndex"],
+    "done": { "equals": -1 },
+    "evidence": "trainings/Digital-Guardians-EU-AI-Act-Protocol/src/App.tsx:63 — chapterIndex: -1 is the end state that renders the certificate"
+  },
+  {
+    "slug": "FedRAMP-Guardian",
+    "key": "fedramp_guardian_progress_v2",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/FedRAMP-Guardian/src/App.tsx:232 — examCompleted: currentEpisode.id === 8 ? true : prev.examCompleted"
+  },
+  {
+    "slug": "IRAP-ISM-Cyber-Assessor-Training-Simulator",
+    "key": "irap_ism_simulation_progress_v2",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/IRAP-ISM-Cyber-Assessor-Training-Simulator/src/App.tsx:155 — examCompleted: true in handlePassExam"
+  },
+  {
+    "slug": "ISO-14064-Training-Simulator",
+    "key": "iso14064_simulation_progress_v1",
+    "path": ["examPassed"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-14064-Training-Simulator/src/App.tsx:154 — examPassed: true in handlePassExam"
+  },
+  {
+    "slug": "ISO-20000-1-Simulation",
+    "key": "iso20k_progress",
+    "path": ["examCompletedDate"],
+    "done": { "present": true },
+    "evidence": "trainings/ISO-20000-1-Simulation/src/components/ExamMode.tsx:61 — examCompletedDate: new Date().toISOString().split('T')[0] in handleSubmitExam"
+  },
+  {
+    "slug": "ISO-21434-Academy",
+    "key": "iso21434_examPassed",
+    "path": [],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-21434-Academy/src/App.tsx:118 — setItem('iso21434_examPassed', JSON.stringify(examPassed)); set at line 178 in handlePassExam"
+  },
+  {
+    "slug": "ISO-22301-Resilience-Heroes-Training-Simulation",
+    "key": "iso22301_Sim_progress",
+    "path": ["examPassed"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-22301-Resilience-Heroes-Training-Simulation/src/components/FinalExam.tsx:95 — examPassed: isPassed"
+  },
+  {
+    "slug": "ISO-27017-27018-Master-Training-Simulation",
+    "key": "iso_exam_passed",
+    "path": [],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-27017-27018-Master-Training-Simulation/src/App.tsx:261 — setItem('iso_exam_passed', passed ? 'true' : 'false')"
+  },
+  {
+    "slug": "ISO-27701-Master---Privacy-Training-Simulation",
+    "key": "iso27701_comic_sim_progress_v1",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-27701-Master---Privacy-Training-Simulation/src/components/ExamViewer.tsx:78 — examCompleted: true in the final exam's onUpdateProgress"
+  },
+  {
+    "slug": "ISO-29151-2026-Privacy-Protection-Simulator",
+    "key": "iso29151_exam_passed",
+    "path": [],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-29151-2026-Privacy-Protection-Simulator/src/App.tsx:156 — setItem('iso29151_exam_passed', examPassed.toString())"
+  },
+  {
+    "slug": "ISO-30415-Storybook-Academy",
+    "key": "iso_30415_storybook_academy_progress_v1",
+    "path": ["examPassed"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-30415-Storybook-Academy/src/App.tsx:119 — examPassed: true in handlePassExam"
+  },
+  {
+    "slug": "ISO-31000-Risk-Academy",
+    "key": "iso31000_risk_academy_progress_v2",
+    "path": ["examSubmitted"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-31000-Risk-Academy/src/App.tsx:119 — examSubmitted: true in handleSubmitExam"
+  },
+  {
+    "slug": "ISO-37001-Illustrated-Compliance-Masterclass",
+    "key": "iso37001_simulation_progress_v1",
+    "path": ["isCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-37001-Illustrated-Compliance-Masterclass/src/App.tsx:91 — isCompleted: completedChapters.length === ISO_CHAPTERS.length"
+  },
+  {
+    "slug": "ISO-37301-Compliance-Academy",
+    "key": "iso37301_compliance_progress_v1",
+    "path": ["examPassed"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-37301-Compliance-Academy/src/App.tsx:68 — examPassed: passed in handleUpdateExamResult"
+  },
+  {
+    "slug": "ISO-45001-OH-S-Master-Simulator",
+    "key": "iso45001_master_simulator_progress_v1",
+    "path": ["isCertified"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-45001-OH-S-Master-Simulator/src/App.tsx:69 — isCertified: completed.length === ISO_MODULES.length"
+  },
+  {
+    "slug": "ISO-9001-Quality-Mastery-Simulation",
+    "key": "ISO_9001_COMIC_SIM_PROGRESS_V1",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/ISO-9001-Quality-Mastery-Simulation/src/App.tsx:146 — examCompleted: true in handleCompleteExam"
+  },
+  {
+    "slug": "K-ISMS-ISMS-P-Masterclass-Simulation",
+    "key": "k_isms_progress",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/K-ISMS-ISMS-P-Masterclass-Simulation/src/App.tsx:116 — examCompleted: passed in handleUpdateExam"
+  },
+  {
+    "slug": "LGPD-Hero-Brazil-Data-Protection-Quest",
+    "key": "lgpd_hero_user",
+    "path": ["completedAt"],
+    "done": { "present": true },
+    "evidence": "trainings/LGPD-Hero-Brazil-Data-Protection-Quest/src/App.tsx:82 — completedAt: new Date().toISOString() in handlePassExam"
+  },
+  {
+    "slug": "Lumina-The-ISMS-Architect",
+    "key": "lumina_save",
+    "path": ["currentPhase"],
+    "done": { "equals": 6 },
+    "evidence": "trainings/Lumina-The-ISMS-Architect/src/App.tsx:176 — currentPhase advances to 6, the certificate screen"
+  },
+  {
+    "slug": "Mission-In-POS-sible",
+    "key": "cardguard_save_state",
+    "path": ["currentPhase"],
+    "done": { "equals": 8 },
+    "evidence": "trainings/Mission-In-POS-sible/src/App.tsx:258 — saveState({ ...gameState, currentPhase: 8 }) before FinalReport"
+  },
+  {
+    "slug": "NESA-UAE-Cybersecurity-Training-Simulator",
+    "key": "NESA_UAE_SIMULATOR_STATE_V1",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/NESA-UAE-Cybersecurity-Training-Simulator/src/App.tsx:185 — examCompleted: true on exam submission"
+  },
+  {
+    "slug": "NIS2-MEET-YOU",
+    "key": "nis2_isFinished",
+    "path": [],
+    "done": { "equals": true },
+    "evidence": "trainings/NIS2-MEET-YOU/src/App.tsx:249 — setIsFinished(true) after the last module's last step"
+  },
+  {
+    "slug": "Nova-The-CRA-Blueprint",
+    "key": "nova_save_state",
+    "path": ["currentPhase"],
+    "done": { "equals": 6 },
+    "evidence": "trainings/Nova-The-CRA-Blueprint/src/App.tsx:905 — currentPhase advances to 6, the certificate screen"
+  },
+  {
+    "slug": "PDPA-Master-Singapore-Data-Protection-Simulation",
+    "key": "pdpa_hero_progress_v1",
+    "path": ["examCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/PDPA-Master-Singapore-Data-Protection-Simulation/src/App.tsx:124 — examCompleted: true on exam submission"
+  },
+  {
+    "slug": "PDPL-Saudi-Arabia-Training-Simulator",
+    "key": "pdpl_ksa_progress_v1",
+    "path": ["finalExamPassed"],
+    "done": { "equals": true },
+    "evidence": "trainings/PDPL-Saudi-Arabia-Training-Simulator/src/App.tsx:137 — finalExamPassed on the last module with quizScore >= 75"
+  },
+  {
+    "slug": "PIPEDA-Guardian",
+    "key": "pipeda_guardian_progress_v2",
+    "path": ["examScore", "passed"],
+    "done": { "equals": true },
+    "evidence": "trainings/PIPEDA-Guardian/src/App.tsx:131 — examScore: scoreData in handlePassExam; passed is the exam's own pass flag (FinalBossAudit.tsx:46)"
+  },
+  {
+    "slug": "PIPL-Compliance-Quest",
+    "key": "pipl_quest_progress_v1",
+    "path": ["examCompletedAt"],
+    "done": { "present": true },
+    "evidence": "trainings/PIPL-Compliance-Quest/src/components/ExamView.tsx:64 — examCompletedAt: new Date().toISOString() in the exam's onUpdateProgress"
+  },
+  {
+    "slug": "Prisma-The-Attribute-Architect",
+    "key": "prismaGameState",
+    "path": ["currentPhase"],
+    "done": { "equals": 6 },
+    "evidence": "trainings/Prisma-The-Attribute-Architect/src/App.tsx:213 — currentPhase > 5 renders the Certificate; advanceWorkshop caps the phase at 6 (line 86)"
+  },
+  {
+    "slug": "Quantitative-Risk-Analyst-Boardroom-Defense",
+    "key": "quant_risk_game_state_v2",
+    "path": ["gameCompleted"],
+    "done": { "equals": true },
+    "evidence": "trainings/Quantitative-Risk-Analyst-Boardroom-Defense/src/components/Module5Verification.tsx:68 — gameCompleted: true"
+  },
+  {
+    "slug": "Sanity-Check",
+    "key": "atlas_grc_save",
+    "path": ["gameOverReason"],
+    "done": { "equals": "VICTORY" },
+    "evidence": "trainings/Sanity-Check/src/context/GameContext.tsx:285 — gameOverReason = 'VICTORY' after the last turn"
+  },
+  {
+    "slug": "The-AI-Shadow-IT-Dilemma",
+    "key": "shadowItGameState",
+    "path": ["isComplete"],
+    "done": { "equals": true },
+    "evidence": "trainings/The-AI-Shadow-IT-Dilemma/src/App.tsx:222 — isComplete: true at the end of the run"
+  },
+  {
+    "slug": "The-CEO-s-Urgent-Audio-Request",
+    "key": "ceo-game-save",
+    "path": ["status"],
+    "done": { "equals": "victory" },
+    "evidence": "trainings/The-CEO-s-Urgent-Audio-Request/src/App.tsx:143 — updateState({ status: 'victory' })"
+  }
+]

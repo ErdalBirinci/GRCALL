@@ -223,9 +223,27 @@ const buildReportFile = path.join(ROOT, 'data', 'build-report.json');
 const failedSlugs = new Set(
   fs.existsSync(buildReportFile) ? (readJson(buildReportFile).failed ?? []).map((f) => f.slug) : []
 );
+/**
+ * Which trainings report their own finish.
+ *
+ * The reviewed table in `src/data/completion-probes.json` is the source of truth; the flag is
+ * copied onto the catalog entry so a card can show it without every page importing the probe
+ * table (and its evidence strings) into the landing bundle.
+ */
+const probesFile = path.join(ROOT, 'src', 'data', 'completion-probes.json');
+const probeSlugs = new Set(
+  fs.existsSync(probesFile)
+    ? JSON.parse(fs.readFileSync(probesFile, 'utf8')).map((entry) => entry.slug)
+    : []
+);
+
 for (const entry of catalog) {
   const bundle = path.join(ROOT, 'public', 't', entry.slug, 'index.html');
-  entry.available = fs.existsSync(bundle) && !failedSlugs.has(entry.slug);
+  const built = fs.existsSync(bundle) ? fs.statSync(bundle) : null;
+  entry.available = Boolean(built) && !failedSlugs.has(entry.slug);
+  // When the bundle was last built — the honest "regulation as of" date for the content.
+  entry.builtAt = built ? new Date(built.mtimeMs).toISOString() : null;
+  entry.reportsCompletion = probeSlugs.has(entry.slug);
   entry.href = `/t/${entry.slug}/`;
   entry.route = `/trainings/${encodeURIComponent(entry.slug)}`;
 }
@@ -270,6 +288,10 @@ export interface Training {
   route: string;
   /** False when the bundle is missing, i.e. that training failed to build. */
   available: boolean;
+  /** ISO timestamp of the bundle's last build, or null when there is no bundle. */
+  builtAt: string | null;
+  /** True when the simulation records its own finish and the shell can auto-mark it. */
+  reportsCompletion: boolean;
 }
 
 export interface CatalogSummary {

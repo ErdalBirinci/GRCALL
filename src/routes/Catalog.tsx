@@ -1,6 +1,8 @@
 import { BookOpen, CheckCircle2, RotateCcw, Star } from 'lucide-react';
 import { CATALOG_SUMMARY, TRAININGS, type Training } from '../data/catalog';
+import { ProgressBackup } from '../hub/ProgressBackup';
 import { ShellHeader } from '../hub/ShellHeader';
+import { StorageWarning } from '../hub/StorageWarning';
 import { TrainingExplorer } from '../hub/TrainingExplorer';
 import { library, useLibrary } from '../lib/library';
 import { navigate } from '../lib/router';
@@ -14,6 +16,7 @@ export function Catalog() {
   return (
     <div className="min-h-screen bg-[#Fdfbf7]">
       <ShellHeader />
+      <StorageWarning />
 
       <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-10">
@@ -52,9 +55,11 @@ export function Catalog() {
           </section>
         )}
 
-        <TrainingExplorer onOpen={open} />
+        <TrainingExplorer onOpen={open} syncUrl />
 
-        <div className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t-4 border-black pt-6">
+        <ProgressBackup />
+
+        <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t-4 border-black pt-6">
           <p className="text-xs font-bold text-black/60 max-w-2xl">
             Progress is stored in this browser only — no account, no server, no cookie.
             Every training was built from its own upstream repository in the GRCHUB-NATION organization.

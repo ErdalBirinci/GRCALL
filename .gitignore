@@ -23,6 +23,11 @@ src/data/catalog.ts
 # Local tooling scratch space (upstream checkouts used by scripts/vendor-trainings.mjs)
 .cache/
 
+# Browser test output
+playwright-report/
+test-results/
+blob-report/
+
 # Logs
 *.log
 npm-debug.log*

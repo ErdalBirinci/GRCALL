@@ -29,11 +29,11 @@ const faqs = [
   },
   {
     question: "Do I get a certificate when I finish a training?",
-    answer: "No. Completion is something you mark for yourself, the record is stored in your own browser, and the printable version states on its face that it is not an accredited certificate. There is no invigilation, no assessment score kept and nobody to verify it."
+    answer: "No. A training you have finished can be marked complete by you, and for some simulations the shell records the finish when that simulation's own state says it was completed — either way the record is stored in your own browser and the printable version states on its face that it is not an accredited certificate. There is no invigilation, no score kept by GRCALL and nobody to verify it."
   },
   {
     question: "Do I need an account or a subscription?",
-    answer: `No. All ${CATALOG_SUMMARY.trainingCount} trainings are open, there is no sign-up, no payment and no plan to choose, and none of your activity is sent anywhere. Everything is served from this site, so no page loads a CDN, a font host, an analytics script or a tracking pixel. What you mark as complete is kept in this browser under a single local storage key: the reset button in the header clears it, clearing site data in your browser deletes it for good, and no copy is left anywhere to restore.`
+    answer: `No. All ${CATALOG_SUMMARY.trainingCount} trainings are open, there is no sign-up, no payment and no plan to choose, and none of your activity is sent anywhere. Everything is served from this site, so no page loads a CDN, a font host, an analytics script or a tracking pixel. What you mark as complete is kept in this browser under a single local storage key: the reset button on the hub clears it, clearing site data in your browser deletes it, and no copy is kept anywhere. The hub can export that record to a JSON file and merge a file back, which is the only way it moves between browsers — the file stays on your device.`
   }
 ];
 

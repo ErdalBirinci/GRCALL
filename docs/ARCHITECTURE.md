@@ -78,6 +78,27 @@ isolation real at runtime, but it is also same-origin, so the shell can still:
 - track learner progress in `localStorage`;
 - offer "open full screen" to the bare bundle.
 
+### Completion signals
+
+The runner knows a training was launched because it writes `lastOpened` itself, and it knows
+the reader clicked "Mark complete" because that is an event in its own chrome. Neither says
+the training was finished. A third fact is available for some trainings: the simulation
+persists its own finish state — an exam passed, a certificate screen reached, a victory flag
+— and because the frame is same-origin the runner can read it.
+
+That reading is driven by a reviewed table, `src/data/completion-probes.json`. Each entry
+names the training, the literal storage key, a path into the parsed value, the value written
+at the finish, and the source line that writes it. `src/lib/trainingSignal.ts` evaluates an
+entry against a `read` function, which keeps it pure: missing keys are `waiting`, malformed
+JSON is `unreadable`, and neither is ever treated as completion. When an entry reads as `met`
+the runner records the completion with `completedBy: 'simulation'`, shows a status strip that
+says where it came from, and offers Undo; after an undo the runner stops polling for that
+visit so the undo is not immediately overwritten.
+
+An absent entry means the training exposes no reviewed signal, not that the shell should
+guess. Adding a training to the table is a source review, not a configuration flag, and
+`tests/training-signal.test.mjs` checks every entry against the training's own sources.
+
 ### One gotcha worth knowing
 
 The training bundles live under `public/t/<slug>/`, and a request for the bare directory
@@ -171,9 +192,32 @@ in its chrome, and what makes the home page's claims verifiable.
 `data/catalog.json` is the canonical machine-readable output; `src/data/catalog.ts` is the
 same data as a typed module; `docs/TRAINING-MAP.md` is the human-readable table.
 
+## Failure handling
+
+Three failures used to be invisible, and each has a named owner now:
+
+- **Storage.** `library.ts` publishes `StorageHealth`; a failed write (quota, private mode,
+  blocked cookies) or a corrupt record sets it, `useStorageHealth` exposes it, and
+  `StorageWarning` renders it in the hub and the runner. The last 50 errors also go to
+  `grcall:errors:v1` (`diagnostics.ts`), including route crashes and unhandled rejections.
+- **A training that will not load.** The catalog's `available` only knows what the last build
+  produced. The runner sends a HEAD request before trusting the frame, shows a real panel when
+  the server answers 404, and after 15 seconds without a `load` event offers reload and a
+  direct link rather than an endless spinner.
+- **Offline.** `public/sw.js` precaches the shell, keeps navigations network-first with a
+  cached fallback, and caches `/assets/` and `/t/` cache-first. Training navigations are kept
+  out of the shell cache; mixing them was the bug that made an offline reload open a random
+  simulation.
+
+## Sharing the hub state
+
+The hub keeps its filters in the query string (`q`, `category`, `term`, `sort`, `favourites`)
+with `replaceState`, so a filtered view can be linked and reloaded without flooding history;
+`popstate` restores it on Back/Forward. Landing-page embeds do not opt in.
+
 ## Verification
 
-Two layers, both looking at the system the way it is actually used:
+Three layers, all looking at the system the way it is actually used:
 
 - `npm test` — the invariants that hold without running anything: no first-party source may
   load a host the build does not rewrite, every `@font-face` must point at a file in the
@@ -184,10 +228,14 @@ Two layers, both looking at the system the way it is actually used:
   every `/t/<slug>/` returns that training's **own** document (not the fallback), every
   asset that document references resolves with a plausible content-type and a non-trivial
   body, a slug with no bundle answers **404** rather than the landing page, and neither a
-  document nor any asset it loads names a third-party host. Run against both the dev server
-  and the production build.
+  document nor any asset it loads names a third-party host. It runs against `vite preview`
+  and can run against `npm run serve:static`, which implements the production contract from
+  `deploy/` instead of Vite's middleware.
+- `npm run test:e2e` — Playwright against a real build on its own port: deep-link filters,
+  marking complete, a simulation's own finish signal and its undo, backup export/import,
+  Escape inside the frame, a 390 px viewport, the production CSP, and an offline reload.
 
-All three run in CI against the build CI itself produced,
+All four run in CI against the build CI itself produced,
 [.github/workflows/ci.yml](../.github/workflows/ci.yml).
 
 ## Known limitations
@@ -209,6 +257,12 @@ All three run in CI against the build CI itself produced,
   published to no longer exist. Their addresses survive only in `data/upstream-catalog.json`,
   the extraction input that supplied the curated categories and tags; the catalog, the shell
   and the training bundles reference none of them.
+- **Completion coverage is partial.** The reviewed table only lists trainings whose finish is
+  one unambiguous stored value — an exam submitted or passed, a certificate phase reached.
+  Many simulations end on a score, a chapter counter or a choice of endings (including
+  failures), and none of those is treated as completion; those trainings keep the manual
+  "Mark complete" flow. The count is whatever the table holds, and `tests/training-signal.test.mjs`
+  is what keeps it honest.
 - **Two frameworks with no training.** The landing page glossary lists `KYC` and `SOX`;
   no repository in the organization covers them, so they appear in no training's
   `landingTerms`. Closing that gap means building two new trainings.

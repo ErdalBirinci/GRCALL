@@ -1,0 +1,64 @@
+# GRCALL — Netlify configuration.
+#
+# Publish `dist/` (`npm run build`). Two rules matter:
+#
+#   1. `/t/*` answers 404 for anything that is not a real file. Netlify serves static files
+#      before redirects, so an existing bundle is never touched; only a missing one gets the
+#      404. Without this rule the SPA redirect below would answer every broken simulation
+#      with the landing page and a 200.
+#   2. The SPA redirect catches the shell's three routes and the app's own not-found view.
+#
+# There is no `404.html` in the build, so Netlify renders its own 404 body for a missing
+# bundle. That is intentional: it keeps the shell document out of a 404 response. Add a
+# `public/404.html` if a branded body is wanted.
+
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+# Static files win; this only applies to paths with nothing behind them.
+[[redirects]]
+  from = "/t/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# `index.html`, the worker and every bundle index revalidate so a deploy reaches returning
+# readers; only the hashed chunks above are immutable.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/t/*"
+  [headers.values]
+    Cache-Control = "no-cache"

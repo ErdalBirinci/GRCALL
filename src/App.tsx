@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ErrorBoundary } from './lib/ErrorBoundary';
 import { Home } from './routes/Home';
 import { NotFound } from './routes/NotFound';
@@ -43,6 +43,8 @@ function RouteFallback() {
 
 export default function App() {
   const route = useRoute();
+  const [announcement, setAnnouncement] = useState('');
+  const hasRendered = useRef(false);
 
   // Keep the document title in step with the route so browser history stays readable.
   useEffect(() => {
@@ -73,6 +75,42 @@ export default function App() {
         ? `not-found:${route.path}`
         : route.name;
 
+  /**
+   * Announce the new view and move focus to it.
+   *
+   * Client-side navigation replaces the page without a document load, so without this a
+   * screen reader stays on the old page and keyboard focus is left on a link that may no longer
+   * exist. The label goes into a polite live region, and the new page's heading (or its main
+   * landmark) receives focus once the lazy route has rendered. The first render is skipped —
+   * there is nothing to announce on arrival, and focusing the heading then would fight the
+   * reader's own starting point.
+   */
+  useEffect(() => {
+    const label =
+      route.name === 'home'
+        ? 'Home'
+        : route.name === 'catalog'
+          ? `Training hub, ${CATALOG_SUMMARY.trainingCount} trainings`
+          : route.name === 'training'
+            ? (TRAININGS_BY_SLUG.get(route.slug)?.title ?? 'Unknown training')
+            : 'Page not found';
+    setAnnouncement(label);
+
+    const focusPage = (attempt = 0) => {
+      const main = document.querySelector('main');
+      const target = main?.querySelector('h1') ?? main;
+      if (target instanceof HTMLElement) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        return;
+      }
+      if (attempt < 6) requestAnimationFrame(() => focusPage(attempt + 1));
+    };
+
+    if (hasRendered.current) requestAnimationFrame(() => focusPage());
+    hasRendered.current = true;
+  }, [routeKey]);
+
   const view = (() => {
     switch (route.name) {
       case 'home':
@@ -89,6 +127,10 @@ export default function App() {
   return (
     <ErrorBoundary resetKey={routeKey}>
       <Suspense fallback={<RouteFallback />}>{view}</Suspense>
+      {/* Announces route changes; the visible page supplies the heading that receives focus. */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </div>
     </ErrorBoundary>
   );
 }

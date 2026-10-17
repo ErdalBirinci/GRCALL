@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { recordError } from './diagnostics';
 
 /**
  * The shell's error boundary.
@@ -31,8 +32,10 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // Keep the component stack in the console: it is the only record of which subtree threw.
+    // Keep the component stack in the console, and in the local log: the console is gone as
+    // soon as the reader reloads, and this is the only record of which subtree threw.
     console.error('[grcall] route crashed', error, info.componentStack);
+    recordError(`${error.message}\n${info.componentStack ?? ''}`, 'error-boundary');
   }
 
   componentDidUpdate(previous: Props) {

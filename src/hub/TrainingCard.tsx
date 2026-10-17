@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, ExternalLink, Gauge, Play, Star } from 'lucide-react';
+import { BadgeCheck, BookOpen, CheckCircle2, ExternalLink, Gauge, Play, Star } from 'lucide-react';
 import type { Training } from '../data/catalog';
 import { library } from '../lib/library';
 
@@ -32,10 +32,28 @@ interface Props {
   isCompleted?: boolean;
   isVisited?: boolean;
   compact?: boolean;
+  /** True when this simulation persists its own finish state, so the shell can mark it. */
+  reportsCompletion?: boolean;
+  /** ISO timestamp of the bundle build, shown as its date. */
+  builtAt?: string;
 }
 
-export function TrainingCard({ training, onOpen, isFavorite, isCompleted, isVisited, compact }: Props) {
+export function TrainingCard({
+  training,
+  onOpen,
+  isFavorite,
+  isCompleted,
+  isVisited,
+  compact,
+  reportsCompletion,
+  builtAt,
+}: Props) {
   const unavailable = !training.available;
+  const builtDate = (() => {
+    if (!builtAt) return null;
+    const date = new Date(builtAt);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10);
+  })();
 
   return (
     <article
@@ -72,6 +90,22 @@ export function TrainingCard({ training, onOpen, isFavorite, isCompleted, isVisi
             {unavailable && (
               <span className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black">
                 Build failed
+              </span>
+            )}
+            {reportsCompletion && !unavailable && (
+              <span
+                title="This simulation records its own finish, so GRCALL marks it complete when that state appears."
+                className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black"
+              >
+                <BadgeCheck className="w-3 h-3" /> Finish reported
+              </span>
+            )}
+            {builtDate && (
+              <span
+                title="Date the training bundle was last built; the regulation text reflects that date."
+                className="text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md border-2 border-black bg-white text-black opacity-80"
+              >
+                Built {builtDate}
               </span>
             )}
           </div>

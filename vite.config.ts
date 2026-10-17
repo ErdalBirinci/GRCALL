@@ -91,6 +91,36 @@ function missingBundlePage(slug: string) {
 }
 
 /**
+ * Headers the production host must send, applied here on `vite preview` so a local check sees
+ * the same document the deploy will.
+ *
+ * `script-src` allows inline code because 93 independently built trainings are served from this
+ * origin and several bootstrap themselves from inline tags; the header still forbids every
+ * remote origin, which is what the privacy claim depends on. `unsafe-eval` is not allowed.
+ * `wasm-unsafe-eval` is limited to WebAssembly compilation and is needed by a few simulations.
+ */
+const SECURITY_HEADERS: Record<string, string> = {
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "media-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "frame-src 'self'",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; '),
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+
+/**
  * GRCALL shell build.
  *
  * The shell owns `/`, `/trainings` and `/trainings/:slug`. The training simulations
@@ -123,10 +153,20 @@ export default defineConfig((): UserConfig => ({
     port: Number(process.env.PORT) || 4173,
     host: true,
     allowedHosts: true,
+    headers: SECURITY_HEADERS,
   },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    /**
+     * 1.2 MB, not the default 500 KB.
+     *
+     * The landing page's entry is ~530 KB because it contains React, Motion and the icon set —
+     * all of which it actually uses — plus the generated catalog. Splitting those into vendor
+     * chunks was measured and made the first load *worse* (the same bytes over four requests,
+     * 157 KB gzip instead of 153 KB), so the warning is accepted rather than gamed. The routes
+     * that are genuinely optional (the hub and the runner) are split at the router.
+     */
     chunkSizeWarningLimit: 1200,
   },
 }));

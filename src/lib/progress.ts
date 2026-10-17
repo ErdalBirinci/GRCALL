@@ -11,11 +11,12 @@ import { useLibrary, type LibraryState } from './library';
  *
  * Two of those numbers deserve their own note, because they are easy to overstate:
  *
- *   - **Completion is self-reported.** No training reports back to the shell that it was
- *     finished, and none of them score anything the shell can see. The only two facts the
- *     shell knows are "this training was launched" (`lastOpened`, written by the runner) and
- *     "the reader clicked Mark complete". The interface must never call either of those an
- *     assessment result, a pass or a score.
+ *   - **Completion is not an assessment.** The shell knows three facts: "this training was
+ *     launched" (`lastOpened`), "the reader clicked Mark complete", and — for the trainings in
+ *     `completion-probes.json` whose own state records a finished run — "the simulation
+ *     reported it finished" (`completedBy: 'simulation'`). The first two are the reader's
+ *     activity, the third is the training's own verdict; none of them is a score, a pass mark
+ *     or a qualification, and the interface must not present any of them as one.
  *   - **A tier is a local scale, not a qualification.** "Practitioner" below is a label for a
  *     count of completions in this browser, nothing more. It is not a certification and is not
  *     presented as one; the printable record says so on its face.

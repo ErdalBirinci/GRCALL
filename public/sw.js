@@ -1,0 +1,173 @@
+/*
+ * GRCALL offline worker.
+ *
+ * Everything the system serves already comes from this origin, but until now a reload with the
+ * network down failed anyway: the documents were local, the browser had no copy. This worker
+ * makes the claim testable — after one visit the shell and every training opened are served
+ * from cache, and a navigation with no network lands on the last shell document instead of the
+ * browser's error page.
+ *
+ * The rules are deliberately conservative:
+ *   - only GET, only same-origin, never `/sw.js` itself;
+ *   - navigations are network-first (a redeploy is picked up immediately) with the cached shell
+ *     as the fallback;
+ *   - `/assets/` and `/t/` are content-addressed by the build, so cache-first is safe and fast;
+ *   - everything else is stale-while-revalidate, which keeps the UI instant and still updates.
+ *
+ * Bump VERSION on a release that changes caching behaviour; activate deletes every cache whose
+ * name does not start with it.
+ */
+
+const VERSION = 'grcall-v1';
+const SHELL_CACHE = `${VERSION}-shell`;
+const RUNTIME_CACHE = `${VERSION}-runtime`;
+
+const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/fonts/fonts.css'];
+
+const OFFLINE_PAGE = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline — GRCALL</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fdfbf7;color:#000;font-family:system-ui,sans-serif}
+  .box{max-width:32rem;padding:2rem;border:4px solid #000;border-radius:1rem;background:#fff;box-shadow:8px 8px 0 0 #000}
+  h1{margin:0 0 .75rem;font-size:1.4rem;text-transform:uppercase}
+  p{margin:.5rem 0;line-height:1.5}
+  a{display:inline-block;margin-top:1.25rem;padding:.7rem 1.1rem;border:2px solid #000;border-radius:.7rem;background:#ffdc58;color:#000;font-weight:700;text-decoration:none}
+</style></head>
+<body><div class="box"><h1>Offline</h1>
+<p>This page was not saved on this device, and there is no network to fetch it.</p>
+<p>The trainings and the hub you have already opened work offline.</p>
+<a href="/">Back to the home page</a></div></body></html>`;
+
+const offlineResponse = () =>
+  new Response(OFFLINE_PAGE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+
+/** Cache a response only when it is a real, complete, cacheable success. */
+function cacheable(response) {
+  if (!response || !response.ok) return false;
+  if (response.type !== 'basic' && response.type !== 'default') return false;
+  const control = response.headers.get('Cache-Control') || '';
+  return !/no-store/i.test(control);
+}
+
+async function put(cacheName, request, response) {
+  if (!cacheable(response)) return response;
+  try {
+    const cache = await caches.open(cacheName);
+    await cache.put(request, response.clone());
+  } catch {
+    /* Quota or an opaque response: caching is an optimisation, never a requirement. */
+  }
+  return response;
+}
+
+/**
+ * A navigation that belongs to the shell, as opposed to a training document.
+ *
+ * Training iframes also arrive as navigation requests. Caching one of those under the shell's
+ * `/index.html` key would make an offline reload open a random simulation instead of the
+ * landing page, so only these paths are allowed to refresh the shell document.
+ */
+function isShellRoute(pathname) {
+  return (
+    pathname === '/' ||
+    pathname === '/index.html' ||
+    pathname === '/trainings' ||
+    pathname.startsWith('/trainings/')
+  );
+}
+
+async function networkFirstNavigation(request) {
+  const { pathname } = new URL(request.url);
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      if (isShellRoute(pathname)) await put(SHELL_CACHE, '/index.html', response.clone());
+      else await put(RUNTIME_CACHE, request, response.clone());
+    }
+    return response;
+  } catch {
+    const shell = await caches.open(SHELL_CACHE);
+    const runtime = await caches.open(RUNTIME_CACHE);
+    return (
+      (await runtime.match(request)) ||
+      (await shell.match(request)) ||
+      (await shell.match('/index.html')) ||
+      (await shell.match('/')) ||
+      offlineResponse()
+    );
+  }
+}
+
+async function cacheFirst(request) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const hit = await cache.match(request);
+  if (hit) return hit;
+  try {
+    return await put(RUNTIME_CACHE, request, await fetch(request));
+  } catch {
+    return new Response('', { status: 504, statusText: 'Offline' });
+  }
+}
+
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const hit = await cache.match(request);
+  const network = fetch(request)
+    .then((response) => put(RUNTIME_CACHE, request, response))
+    .catch(() => null);
+
+  if (hit) return hit;
+  const response = await network;
+  return response || new Response('', { status: 504, statusText: 'Offline' });
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(SHELL_CACHE);
+      // addAll is all-or-nothing; one missing optional file must not fail the install.
+      await Promise.all(
+        SHELL_URLS.map(async (url) => {
+          try {
+            await cache.add(new Request(url, { cache: 'reload' }));
+          } catch {
+            /* The worker still works; that URL simply needs a visit before it is offline. */
+          }
+        })
+      );
+      await self.skipWaiting();
+    })()
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(names.filter((name) => !name.startsWith(VERSION)).map((name) => caches.delete(name)));
+      await self.clients.claim();
+    })()
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirstNavigation(request));
+    return;
+  }
+
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/t/')) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
+
+  event.respondWith(staleWhileRevalidate(request));
+});
