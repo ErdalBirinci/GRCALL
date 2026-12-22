@@ -20,7 +20,7 @@ if (!container) throw new Error('#root container is missing from index.html');
  */
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((error: unknown) => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((error: unknown) => {
       recordError(String(error), 'service-worker');
     });
   });

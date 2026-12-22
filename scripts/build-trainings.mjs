@@ -23,6 +23,17 @@ const OUT_ROOT = path.join(ROOT, 'public', 't');
 const CONFIG = path.join(ROOT, 'build', 'training.vite.config.mts');
 const VITE = path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js');
 
+/**
+ * The path the finished site is mounted under — `/` normally, `/GRCALL-demo/` for a GitHub
+ * Pages project site. Mirrors the normalisation in `vite.config.ts`, which has not been
+ * imported yet at this point in the build.
+ */
+const RAW_BASE = process.env.GRCALL_BASE_PATH ?? '/';
+const BASE =
+  RAW_BASE === '/' || RAW_BASE === '' ? '/' : `/${RAW_BASE.replace(/^\/+|\/+$/g, '')}/`;
+/** A root-absolute application path, as it must appear inside the built bundles. */
+const at = (pathname) => BASE + pathname.slice(1);
+
 const args = process.argv.slice(2);
 const FORCE = args.includes('--force');
 const ONLY = args.filter((a) => a.startsWith('--only=')).map((a) => a.slice('--only='.length));
@@ -62,12 +73,25 @@ const GOOGLE_FONT_IMPORT =
  * true for every asset, not just the ones Vite compiles.
  */
 function localizeFonts(text, isHtml) {
-  if (!/fonts\.(?:googleapis|gstatic)\.com/.test(text)) return text;
+  const hasGoogle = /fonts\.(?:googleapis|gstatic)\.com/.test(text);
+  // The mount-point normalisation below has to run on files that merely link the sheet too,
+  // not only on the ones that still name Google: a copied upstream document can do one
+  // without the other, and it would keep asking the origin root for a file that lives under
+  // the site's own path.
+  if (!hasGoogle && !/\/fonts\/fonts\.css/.test(text)) return text;
+  const sheet = at('/fonts/fonts.css');
   const out = text
     .replace(GOOGLE_FONT_TAG, '')
-    .replace(GOOGLE_FONT_IMPORT, "@import url('/fonts/fonts.css');");
-  if (isHtml && !out.includes('/fonts/fonts.css')) {
-    return out.replace(/<\/head>/i, '  <link rel="stylesheet" href="/fonts/fonts.css" />\n</head>');
+    .replace(GOOGLE_FONT_IMPORT, `@import url('${sheet}');`)
+    // One pass, over the whole path rather than just its tail: `/fonts/fonts.css` and a
+    // base-aware `/GRCALL-demo/fonts/fonts.css` both collapse onto the mounted one, and
+    // because the match includes the prefix the rule can never be applied twice.
+    .replace(/\/(?:[A-Za-z0-9._-]+\/)*fonts\/fonts\.css/g, sheet);
+  if (isHtml && !out.includes(`href="${sheet}"`)) {
+    return out.replace(
+      /<\/head>/i,
+      `  <link rel="stylesheet" href="${sheet}" />\n</head>`
+    );
   }
   return out;
 }
@@ -109,8 +133,24 @@ const REMOTE_ASSETS = (() => {
 /** Point any remaining remote runtime asset at its vendored copy. */
 function localizeRemoteAssets(text) {
   let out = text;
-  for (const [remote, local] of REMOTE_ASSETS) out = out.split(remote).join(local);
+  // `local` is a site-root path from the manifest, so the mount point goes on here — once, at
+  // the same place the plugin adds it, rather than being re-derived by a later sweep.
+  for (const [remote, local] of REMOTE_ASSETS) out = out.split(remote).join(at(local));
   return out;
+}
+
+/**
+ * A bundle that ships its own worker registers it with a root-absolute URL.
+ *
+ * On a root deployment that URL happens to resolve to the *shell's* worker, which is what has
+ * always happened here; under a mount path it would resolve to a 404 instead, and the
+ * registration would reject. Pointing it at the same mounted URL keeps the behaviour identical
+ * rather than silently dropping the worker for that one simulation.
+ */
+function localizeWorkerRegistration(text, isHtml) {
+  if (!isHtml) return text;
+  const target = at('/sw.js');
+  return text.replace(/(serviceWorker\s*\.\s*register\s*\(\s*)(['"])\/sw\.js\2/g, `$1$2${target}$2`);
 }
 
 function sanitizeBundle(outDir) {
@@ -125,7 +165,8 @@ function sanitizeBundle(outDir) {
       if (!TEXT_EXT.has(ext)) continue;
       if (fs.statSync(p).size > 5 * 1024 * 1024) continue;
       const raw = fs.readFileSync(p, 'utf8');
-      const next = localizeRemoteAssets(localizeFonts(raw, ext === '.html' || ext === '.htm'));
+      const isHtml = ext === '.html' || ext === '.htm';
+      const next = localizeWorkerRegistration(localizeRemoteAssets(localizeFonts(raw, isHtml)), isHtml);
       if (next !== raw) fs.writeFileSync(p, next);
     }
   };
@@ -143,7 +184,8 @@ function buildOne(slug) {
         ...process.env,
         GRCALL_TRAINING_ROOT: trainingDir,
         GRCALL_TRAINING_OUT: outDir,
-        GRCALL_TRAINING_BASE: `/t/${slug}/`,
+        GRCALL_TRAINING_BASE: `${BASE}t/${slug}/`,
+        GRCALL_SITE_BASE: BASE,
         NODE_ENV: 'production',
       },
       stdio: ['ignore', 'pipe', 'pipe'],

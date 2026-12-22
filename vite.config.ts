@@ -5,6 +5,30 @@ import path from 'node:path';
 import { defineConfig, type Connect, type Plugin, type UserConfig } from 'vite';
 
 /**
+ * Where the site is mounted, as a path that always starts and ends with `/`.
+ *
+ * `/` by default, so nginx, Caddy and Netlify keep behaving exactly as `deploy/` describes.
+ * A GitHub Pages *project* site is the case that needs it: Pages serves every repository under
+ * `https://<owner>.github.io/<repo>/`, and a build that assumes `/` would ask for
+ * `https://<owner>.github.io/assets/*.js` — a 404 for every script, style and font on the page.
+ *
+ * `GRCALL_BASE_PATH` is the single switch (`/GRCALL-demo/`, say). The same normalisation is
+ * repeated in `scripts/build-trainings.mjs` and `scripts/build-pages.mjs`; those run before
+ * this module is ever imported and cannot share code with it without dragging a TypeScript
+ * loader into the build scripts.
+ */
+const RAW_BASE = process.env.GRCALL_BASE_PATH ?? '/';
+const BASE_PATH =
+  RAW_BASE === '/' || RAW_BASE === '' ? '/' : `/${RAW_BASE.replace(/^\/+|\/+$/g, '')}/`;
+
+/** Strip `BASE_PATH` from an incoming URL path, leaving other paths untouched. */
+function stripBase(urlPath: string): string {
+  if (BASE_PATH === '/') return urlPath;
+  if (urlPath === BASE_PATH.slice(0, -1)) return '/';
+  return urlPath.startsWith(BASE_PATH) ? urlPath.slice(BASE_PATH.length - 1) : urlPath;
+}
+
+/**
  * Serve `/t/<slug>/` as the training's own `index.html`, and answer 404 when that training
  * has no bundle.
  *
@@ -43,7 +67,8 @@ function trainingBundles(roots: { dev: string; preview: string }): Plugin {
     (bundleRoot: string): Connect.NextHandleFunction =>
     (req, res, next) => {
       const url = req.url ?? '';
-      const [pathname, ...rest] = url.split('?');
+      const [rawPath, ...rest] = url.split('?');
+      const pathname = stripBase(rawPath);
 
       const underTraining = /^\/t\/([^/]+)(?:\/|$)/.exec(pathname);
       if (!underTraining) return next();
@@ -66,8 +91,10 @@ function trainingBundles(roots: { dev: string; preview: string }): Plugin {
         return;
       }
 
+      // The rewrite has to be applied to the URL as the client sent it — Vite's static
+      // handler resolves `req.url` against the root, base path included.
       if (/^\/t\/[^/]+\/$/.test(pathname)) {
-        req.url = `${pathname}index.html${rest.length ? `?${rest.join('?')}` : ''}`;
+        req.url = `${rawPath}index.html${rest.length ? `?${rest.join('?')}` : ''}`;
       }
       next();
     };
@@ -99,7 +126,7 @@ function servingContract(roots: { dev: string; preview: string }): Plugin {
   const guard =
     (root: string): Connect.NextHandleFunction =>
     (req, res, next) => {
-      const pathname = (req.url ?? '').split('?')[0];
+      const pathname = stripBase((req.url ?? '').split('?')[0]);
       let decoded: string;
       try {
         decoded = decodeURIComponent(pathname);
@@ -226,6 +253,10 @@ const SECURITY_HEADERS: Record<string, string> = {
  * by Vite's ordinary public-directory handling — no extra copy step is needed.
  */
 export default defineConfig((): UserConfig => ({
+  // Vite rewrites every URL it finds in index.html against this: the hashed chunks, the
+  // manifest link, the favicon and the font sheet. Without it a project site would ask the
+  // origin root for files that only exist under the repository's own path.
+  base: BASE_PATH,
   plugins: [
     // Vite's own fallback would answer for missing files; this runs ahead of it.
     servingContract({

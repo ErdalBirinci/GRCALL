@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { recordError } from './diagnostics';
+import { withBase } from './router';
 
 /**
  * The shell's error boundary.
@@ -70,7 +71,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Reload the page
             </button>
             <a
-              href="/trainings"
+              href={withBase('/trainings')}
               className="px-6 py-3 rounded-xl border-2 border-black bg-[#ffdc58] font-black uppercase text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none transition-all"
             >
               Go to the training hub

@@ -18,10 +18,21 @@ import { defineConfig, type Plugin, type UserConfig } from 'vite';
 const TRAINING_ROOT = process.env.GRCALL_TRAINING_ROOT ?? '';
 const OUT_DIR = process.env.GRCALL_TRAINING_OUT ?? '';
 const BASE = process.env.GRCALL_TRAINING_BASE ?? '';
+/**
+ * Where the *finished site* is mounted, e.g. `/GRCALL-demo/`.
+ *
+ * Distinct from `BASE`, which is where this bundle lives inside it. The shared files every
+ * training links — the font sheet, the avatars, the vendored remote assets — live at the
+ * site root, not inside the bundle, so pointing them at `BASE` would ask for
+ * `/GRCALL-demo/t/<slug>/fonts/fonts.css`, a path nothing serves.
+ */
+const SITE = process.env.GRCALL_SITE_BASE ?? '/';
+/** A shared file's path as the mounted site serves it. */
+const site = (pathname: string) => SITE + pathname.slice(1);
 
-if (!TRAINING_ROOT || !OUT_DIR || !BASE) {
+if (!TRAINING_ROOT || !OUT_DIR || !BASE || !SITE) {
   throw new Error(
-    'training.vite.config.mts requires GRCALL_TRAINING_ROOT, GRCALL_TRAINING_OUT and GRCALL_TRAINING_BASE'
+    'training.vite.config.mts requires GRCALL_TRAINING_ROOT, GRCALL_TRAINING_OUT, GRCALL_TRAINING_BASE and GRCALL_SITE_BASE'
   );
 }
 
@@ -89,7 +100,13 @@ function trainingTitle(): Plugin {
  * files once; this rewrites the tags at build time so `npm run vendor` cannot undo it.
  */
 function localFonts(): Plugin {
-  const LOCAL_LINK = '<link rel="stylesheet" href="/fonts/fonts.css" />';
+  // Same mount point the shell builds with, so a bundle never asks the origin root for a
+  // stylesheet that only exists under the site's own path.
+  const sheet = site('/fonts/fonts.css');
+  const LOCAL_LINK = `<link rel="stylesheet" href="${sheet}" />`;
+  /** Re-point any absolute reference to the sheet onto the path the site is mounted under. */
+  const mountSheet = (text: string) =>
+    text.replace(/\/(?:[A-Za-z0-9._-]+\/)*fonts\/fonts\.css/g, sheet);
   // A whole `@import url('https://fonts.googleapis.com/css2?...')` statement, as it appears
   // in a stylesheet.
   const GOOGLE_IMPORT = /@import\s+(?:url\()?["']?https:\/\/fonts\.googleapis\.com\/css2\?[^"')]+["']?\)?\s*;?/g;
@@ -106,16 +123,16 @@ function localFonts(): Plugin {
       // Stylesheets drop the import entirely — the document links the local sheet.
       if (/\.css(?:$|\?)/.test(id)) return code.replace(GOOGLE_IMPORT, '');
       // Code that builds CSS as a string keeps a valid statement, pointed at the local sheet.
-      if (/\.[cm]?[jt]sx?(?:$|\?)/.test(id)) return code.replace(GOOGLE_IMPORT_URL, "url('/fonts/fonts.css')");
+      if (/\.[cm]?[jt]sx?(?:$|\?)/.test(id)) return code.replace(GOOGLE_IMPORT_URL, `url('${sheet}')`);
       return null;
     },
     transformIndexHtml(html) {
-      const stripped = html.replace(/<link\b[^>]*>/gi, (tag) =>
+      const stripped = mountSheet(html.replace(/<link\b[^>]*>/gi, (tag) =>
         /fonts\.(?:googleapis|gstatic)\.com/.test(tag) ? '' : tag
-      );
+      ));
       // Link the local sheet unconditionally: almost half the trainings only reference the
       // fonts from their stylesheet, so "did index.html link Google?" is the wrong test.
-      if (stripped.includes('/fonts/fonts.css')) return stripped;
+      if (stripped.includes(sheet)) return stripped;
       return stripped.replace(/<\/head>/i, `  ${LOCAL_LINK}\n  </head>`);
     },
   };
@@ -184,11 +201,14 @@ function localAvatars(): Plugin {
       let needsHelper = false;
       let out = code.replace(TEMPLATE_URL, (_whole, style: string, expression: string) => {
         const expr = expression.trim();
-        if (SIMPLE_IDENTIFIER.test(expr)) return `/avatars/${style}/\${${expr}}.svg`;
+        // No backticks here: the match starts *inside* the document's own template literal
+        // and replaces the URL between them. Wrapping it in another pair would emit a
+        // nested literal that no parser accepts.
+        if (SIMPLE_IDENTIFIER.test(expr)) return `${SITE}avatars/${style}/\${${expr}}.svg`;
         needsHelper = true;
         return `\${__grcallAvatar('${style}', ${expr})}`;
       });
-      out = out.replace(STATIC_URL, (_whole, style: string, seed: string) => `/avatars/${style}/${seed}.svg`);
+      out = out.replace(STATIC_URL, (_whole, style: string, seed: string) => `${SITE}avatars/${style}/${seed}.svg`);
 
       // Only reached for the unbounded case, so trainings that need nothing stay untouched.
       return needsHelper ? `import { grcallAvatar as __grcallAvatar } from '${AVATAR_MODULE}';\n${out}` : out;
@@ -217,7 +237,9 @@ function remoteAssets(): Plugin {
 
   const rewrite = (text: string) => {
     let out = text;
-    for (const [remote, local] of entries) out = out.split(remote).join(local);
+    // The manifest maps onto files in `public/remote/`, which the shell serves from the site
+    // root — so the replacement has to carry the mount point, not the bundle's own path.
+    for (const [remote, local] of entries) out = out.split(remote).join(site(local));
     return out;
   };
 

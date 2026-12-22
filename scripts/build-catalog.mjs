@@ -21,6 +21,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TRAININGS = path.join(ROOT, 'trainings');
 const LANDING_SRC = path.join(ROOT, 'src', 'landing');
 
+/**
+ * Where the finished site is mounted: `/` normally, `/GRCALL-demo/` on a GitHub Pages project
+ * host. A training's `href` is a real URL the shell links to and saves offline, so it has to
+ * carry the mount point; `route` deliberately does not, because it is an application path that
+ * `navigate()` prefixes for us. Same normalisation as `vite.config.ts`.
+ */
+const RAW_BASE = process.env.GRCALL_BASE_PATH ?? '/';
+const SITE_BASE =
+  RAW_BASE === '/' || RAW_BASE === '' ? '/' : `/${RAW_BASE.replace(/^\/+|\/+$/g, '')}/`;
+
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 /* ------------------------------------------------------------------ landing page terms */
@@ -307,7 +317,7 @@ for (const entry of catalog) {
   entry.estimatedMinutes = reviewMeta.get(entry.slug)?.minutes ?? null;
   entry.reportsCompletion = probeSlugs.has(entry.slug);
   entry.sessionKeys = sessionKeysFor(entry.slug);
-  entry.href = `/t/${entry.slug}/`;
+  entry.href = `${SITE_BASE}t/${entry.slug}/`;
   entry.route = `/trainings/${encodeURIComponent(entry.slug)}`;
 }
 

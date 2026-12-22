@@ -24,7 +24,30 @@ const VERSION = 'grcall-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/fonts/fonts.css'];
+/**
+ * The path the site is mounted under, read from where this worker itself lives.
+ *
+ * Registration points at `<base>sw.js`, so the directory this worker lives in *is* the
+ * mount point. Deriving it here means the worker needs no build step and no injected constant:
+ * a copy deployed under `/` computes an empty prefix and behaves exactly as it did before, and
+ * one deployed under `/GRCALL-demo/` caches the same names relative to that prefix instead of
+ * to the origin root, where none of them exist.
+ */
+const BASE = self.location.pathname.slice(0, -'sw.js'.length).replace(/\/$/, '');
+
+/** Map a request path onto its path relative to `BASE`, leaving foreign paths untouched. */
+function relative(pathname) {
+  if (BASE === '') return pathname;
+  if (pathname === BASE) return '/';
+  return pathname.startsWith(`${BASE}/`) ? pathname.slice(BASE.length) : pathname;
+}
+
+/** `BASE` plus an application path, which is what a cache key or a precache URL needs. */
+const at = (pathname) => BASE + pathname;
+
+const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/fonts/fonts.css'].map(
+  at
+);
 
 const OFFLINE_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,7 +62,7 @@ const OFFLINE_PAGE = `<!doctype html>
 <body><div class="box"><h1>Offline</h1>
 <p>This page was not saved on this device, and there is no network to fetch it.</p>
 <p>The trainings and the hub you have already opened work offline.</p>
-<a href="/">Back to the home page</a></div></body></html>`;
+<a href="${BASE}/">Back to the home page</a></div></body></html>`;
 
 const offlineResponse = () =>
   new Response(OFFLINE_PAGE, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -94,10 +117,13 @@ function isShellRoute(pathname) {
 
 async function networkFirstNavigation(request) {
   const { pathname } = new URL(request.url);
+  // Training iframes arrive here too, so the route test is always made against the path
+  // relative to the mount point — `/GRCALL-demo/trainings/x` is the `/trainings/x` route.
+  const shell = isShellRoute(relative(pathname));
   try {
     const response = await fetch(request);
     if (response.ok) {
-      if (isShellRoute(pathname)) await put(SHELL_CACHE, '/index.html', response.clone());
+      if (shell) await put(SHELL_CACHE, at('/index.html'), response.clone());
       else await put(RUNTIME_CACHE, request, response.clone());
     }
     return response;
@@ -107,12 +133,12 @@ async function networkFirstNavigation(request) {
     if (hit) return hit;
     // A training document must never be replaced by the shell document: doing so would mount
     // the whole hub inside the frame. Only shell routes fall back to the cached shell.
-    if (!isShellRoute(pathname)) return offlineResponse();
-    const shell = await caches.open(SHELL_CACHE);
+    if (!shell) return offlineResponse();
+    const shellCache = await caches.open(SHELL_CACHE);
     return (
-      (await shell.match(request)) ||
-      (await shell.match('/index.html')) ||
-      (await shell.match('/')) ||
+      (await shellCache.match(request)) ||
+      (await shellCache.match(at('/index.html'))) ||
+      (await shellCache.match(at('/'))) ||
       offlineResponse()
     );
   }
@@ -176,14 +202,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname === '/sw.js') return;
+  const path = relative(url.pathname);
+  if (path === '/sw.js') return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request));
     return;
   }
 
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/t/')) {
+  if (path.startsWith('/assets/') || path.startsWith('/t/')) {
     event.respondWith(cacheFirst(request));
     return;
   }

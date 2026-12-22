@@ -9,6 +9,7 @@
  *
  * The rules, and why each exists:
  *
+ *   - A path outside `GRCALL_BASE_PATH` is a 404: a project site does not own the origin root.
  *   - `/t/<slug>/` and `/t/<slug>/<file>` come from that bundle; a missing bundle is a 404
  *     with a small HTML body. Falling through to the shell here is the classic silent
  *     failure: every simulation would render the landing page and still answer 200.
@@ -44,6 +45,29 @@ const option = (name, fallback) => {
 
 const HOST = option('host', '127.0.0.1');
 const PORT = Number(option('port', '4173'));
+
+/**
+ * The mount path, normalised the same way `vite.config.ts` and `scripts/build-pages.mjs` do it,
+ * so `GRCALL_BASE_PATH=/GRCALL-demo/ npm run serve:static` answers exactly the URLs the site
+ * will have on a project host. Root is the default and needs no flag.
+ */
+const RAW_BASE = process.env.GRCALL_BASE_PATH ?? '/';
+const BASE =
+  RAW_BASE === '/' || RAW_BASE === '' ? '/' : `/${RAW_BASE.replace(/^\/+|\/+$/g, '')}/`;
+
+/**
+ * The path relative to `BASE`, or `null` when the request falls outside the site.
+ *
+ * A project site owns one subtree. `https://host/` and `https://host/other` belong to
+ * whatever else is served there, so answering them with this app would be wrong — GitHub
+ * Pages 404s them, and so does this server.
+ */
+function withoutBase(pathname) {
+  if (BASE === '/') return pathname;
+  if (pathname === BASE.slice(0, -1)) return '/';
+  if (!pathname.startsWith(BASE)) return null;
+  return pathname.slice(BASE.length - 1);
+}
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy':
@@ -231,6 +255,14 @@ const server = http.createServer((req, res) => {
     res.end('Bad request');
     return;
   }
+
+  const mounted = withoutBase(pathname);
+  if (mounted === null) {
+    res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+    return;
+  }
+  pathname = mounted;
 
   const resolved = resolveInside(pathname);
   if (resolved.error) {

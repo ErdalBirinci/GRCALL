@@ -90,7 +90,12 @@ describe('the shell works offline and can be installed', () => {
   it('registers the worker only in a production build', () => {
     const main = code('src/main.tsx');
     assert.match(main, /import\.meta\.env\.PROD/, 'the worker would cache the dev server');
-    assert.match(main, /serviceWorker\.register\('\/sw\.js'\)/, 'the worker is never registered');
+    assert.match(main, /serviceWorker\.register\(/, 'the worker is never registered');
+    assert.match(main, /sw\.js/, 'the registration does not point at the worker');
+    // A project site (GitHub Pages) serves the repository under a sub-path, so the worker must
+    // be registered at `<base>sw.js`; a root-absolute `/sw.js` would 404 and silently disable
+    // the offline guarantee.
+    assert.match(main, /BASE_URL/, 'the worker URL is not relative to the site base path');
   });
 
   it('ships a manifest whose icons are real PNG files', () => {

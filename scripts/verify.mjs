@@ -25,6 +25,16 @@ const args = process.argv.slice(2);
 const BASE = (args.find((a) => a.startsWith('--base='))?.split('=')[1] ?? 'http://127.0.0.1:5199').replace(/\/$/, '');
 const CONCURRENCY = Number(args.find((a) => a.startsWith('--concurrency='))?.split('=')[1] ?? 6);
 
+/**
+ * The path `BASE` is mounted under — `/` at the origin root, `/GRCALL-demo` on a project host.
+ *
+ * Every request below is built as `${BASE}${path}`, so the paths themselves stay root-relative
+ * to the *site* and this only has to be undone when a path is read back out of a document,
+ * where it appears with the mount point already on it.
+ */
+const SITE = new URL(BASE).pathname.replace(/\/$/, '');
+const sitePath = (url) => (SITE !== '' && url.startsWith(`${SITE}/`) ? url.slice(SITE.length) : url);
+
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'catalog.json'), 'utf8'));
 
 /**
@@ -167,7 +177,7 @@ function assetRefs(html, slug) {
   const prefix = `/t/${slug}/`;
   const refs = new Set();
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    const url = m[1];
+    const url = sitePath(m[1]);
     if (!url.startsWith('/') || url.startsWith('//')) continue;
     const inBundle = url.startsWith(prefix);
     const shared =
@@ -293,7 +303,12 @@ async function checkShellBudget() {
   }
 
   const refs = new Set();
-  for (const match of home.body.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) refs.add(match[1]);
+  // Matched on the tail, not the head: on a project host the attribute is
+  // `href="/GRCALL-demo/assets/x.js"`, and a pattern anchored at `"/assets/` would see no
+  // payload at all and quietly report the budget as skipped.
+  for (const match of home.body.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)) {
+    refs.add(sitePath(match[1]));
+  }
 
   // A dev server serves the sources instead of hashed chunks; there is nothing to budget then.
   if (refs.size === 0) {

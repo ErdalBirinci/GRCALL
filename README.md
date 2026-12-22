@@ -402,6 +402,22 @@ npm run serve:static            # http://127.0.0.1:4173
 node scripts/verify.mjs --base=http://127.0.0.1:4173
 ```
 
+### GitHub Pages
+
+The live site is published from this repository's `main` branch by
+`.github/workflows/pages.yml` at <https://erdalbirinci.github.io/GRCALL/>.
+
+Pages serves a project site under `/<repo>/` and has no SPA history fallback. Set
+`GRCALL_BASE_PATH=/GRCALL/` for both the build and any local server that should match it;
+`npm run build` then mounts every URL under that path and writes a real `index.html` for
+`/trainings` and every `/trainings/<slug>`, so deep links and reloads work without a fallback.
+
+```bash
+GRCALL_BASE_PATH=/GRCALL/ npm run build
+GRCALL_BASE_PATH=/GRCALL/ npm run serve:static
+node scripts/verify.mjs --base=http://127.0.0.1:4173/GRCALL
+```
+
 ## Testing
 
 - `npm test` — source invariants (see above), plus the backup format, completion signals,

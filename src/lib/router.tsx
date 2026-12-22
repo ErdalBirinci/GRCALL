@@ -16,8 +16,32 @@ export type Route =
 
 const NAVIGATE_EVENT = 'grcall:navigate';
 
+/**
+ * The path the site is mounted under (`/`, or `/GRCALL-demo/` on a GitHub Pages project site).
+ *
+ * Vite replaces `import.meta.env.BASE_URL` at build time. The optional chain is what keeps the
+ * module loadable when it is bundled by something that is not Vite — `tests/router.test.mjs`
+ * compiles this file with esbuild, where `import.meta.env` does not exist at all.
+ */
+const BASE_URL: string = import.meta.env?.BASE_URL ?? '/';
+const BASE = BASE_URL === '/' ? '' : BASE_URL.replace(/\/$/, '');
+
+/** Prefix an application path with the mount point, leaving anything else alone. */
+export function withBase(path: string): string {
+  if (BASE === '') return path;
+  if (!path.startsWith('/')) return path;
+  return path === '/' ? BASE_URL : `${BASE}${path}`;
+}
+
+/** Remove the mount point so the rest of the router only ever sees application paths. */
+function withoutBase(pathname: string): string {
+  if (BASE === '') return pathname;
+  if (pathname === BASE || pathname === `${BASE}/`) return '/';
+  return pathname.startsWith(`${BASE}/`) ? pathname.slice(BASE.length) : pathname;
+}
+
 export function parsePath(pathname: string): Route {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const clean = withoutBase(pathname).replace(/\/+$/, '') || '/';
 
   if (clean === '/') return { name: 'home' };
   if (clean === '/trainings') return { name: 'catalog' };
@@ -39,7 +63,7 @@ export function parsePath(pathname: string): Route {
 
 /** Navigate client-side, or let the browser handle external URLs. */
 export function navigate(to: string, options: { replace?: boolean } = {}) {
-  const url = new URL(to, window.location.origin);
+  const url = new URL(withBase(to), window.location.origin);
   if (url.origin !== window.location.origin) {
     window.location.href = to;
     return;
@@ -87,7 +111,7 @@ export function Link({ to, replace, onClick, children, ...rest }: LinkProps) {
   );
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={withBase(to)} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
@@ -96,7 +120,7 @@ export function Link({ to, replace, onClick, children, ...rest }: LinkProps) {
 /** Scroll to a section on the home page, navigating there first when necessary. */
 export function goToSection(hash: string) {
   const id = hash.replace(/^#/, '');
-  if (window.location.pathname !== '/' && window.location.pathname !== '') {
+  if (parsePath(window.location.pathname).name !== 'home') {
     navigate(`/#${id}`);
     // Wait for the home route to mount before scrolling.
     requestAnimationFrame(() => {

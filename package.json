@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "npm run build:trainings && npm run build:catalog && vite",
     "dev:fast": "npm run build:catalog && vite",
-    "build": "npm run build:trainings && npm run build:catalog && vite build",
+    "build": "npm run build:trainings && npm run build:catalog && vite build && npm run build:pages",
+    "build:pages": "node scripts/build-pages.mjs",
     "build:catalog": "node scripts/build-catalog.mjs",
     "build:trainings": "node scripts/build-trainings.mjs",
     "preview": "vite preview",
