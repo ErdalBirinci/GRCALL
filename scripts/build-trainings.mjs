@@ -245,12 +245,25 @@ async function main() {
 
   fs.mkdirSync(OUT_ROOT, { recursive: true });
 
+  /**
+   * Which mount path and build config produced the bundles already in `public/t`.
+   *
+   * The per-bundle skip only looks at source mtimes, so a build for `/GRCALL-demo/` left
+   * every bundle naming that prefix, and the next build for `/` or `/GRCALL/` reported
+   * "93 already up to date" while the outputs still pointed at the old host. The stamp is a
+   * change of build inputs, not a change of source: when it differs, every bundle is rebuilt.
+   */
+  const stampFile = path.join(OUT_ROOT, '.build-stamp');
+  const stamp = `${BASE}\n${fs.statSync(CONFIG).mtimeMs}\n`;
+  const previousStamp = fs.existsSync(stampFile) ? fs.readFileSync(stampFile, 'utf8') : null;
+  const rebuildAll = FORCE || previousStamp !== stamp;
+
   const pending = [];
   const skipped = [];
   for (const slug of slugs) {
     const outDir = path.join(OUT_ROOT, slug);
     const marker = path.join(outDir, 'index.html');
-    if (!FORCE && fs.existsSync(marker) && fs.statSync(marker).mtimeMs > newestMtime(path.join(TRAININGS, slug))) {
+    if (!rebuildAll && fs.existsSync(marker) && fs.statSync(marker).mtimeMs > newestMtime(path.join(TRAININGS, slug))) {
       skipped.push(slug);
     } else {
       pending.push(slug);
@@ -309,6 +322,10 @@ async function main() {
     `\nDone in ${(Math.abs(Date.now() - startedAll) / 1000).toFixed(1)}s — ` +
       `${results.filter((r) => r.ok).length}/${results.length} ok, ${failed.length} failed`
   );
+  // Record the inputs only when every attempted bundle succeeded: after a partial failure the
+  // next run must not trust the old bundles that are still on disk.
+  if (failed.length === 0) fs.writeFileSync(stampFile, stamp);
+
   if (failed.length) {
     console.log(`Failures: ${failed.map((f) => f.slug).join(', ')}`);
     // A partial failure must not abort the whole system build: the shell degrades
